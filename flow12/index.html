@@ -248,11 +248,11 @@ ${inappBox('DAY 14에서 오늘 숫자를 그대로 불러오려면 같은 브�
 
 <section class="step" aria-labelledby="h1">
 <p class="eyebrow">STEP 01 · 코픽스</p><h2 id="h1">이번 달 신규 코픽스 찾기</h2>
-<p class="lead">변동형 주담대의 출발점이에요. 은행연합회가 매달 15일쯤 발표해요.</p>
+<p class="lead">변동형 주담대의 출발점이에요. 은행연합회가 매달 15일쯤, 발표 당일 오후 3시에 올려요.</p>
 <div class="card">
 <a class="go" href="https://portal.kfb.or.kr" target="_blank" rel="noopener">은행연합회 소비자포털 열기 ↗</a>
 <div class="path"><span>금리/수수료</span><i>›</i><span>COFIX</span><i>›</i><span>COFIX 공시</span></div>
-<p class="help">표 맨 윗줄이 가장 최근 달이에요. <b>신규취급액기준</b> 칸만 보면 돼요.</p>
+<p class="help">표 맨 윗줄이 가장 최근 달이에요. <b>신규취급액기준</b> 칸만 보면 돼요. 발표 날이라 새 달이 올라와 있어도, 맨 윗줄과 바로 아랫줄을 넣으면 돼요.</p>
 <div class="grid2" style="margin-top:18px">
 ${pf('cofix','이번 달 (맨 윗줄)','예: 3.62')}
 ${pf('cofixPrev','지난달 (바로 아랫줄)','예: 3.43')}
@@ -267,7 +267,7 @@ ${pf('cofixPrev','지난달 (바로 아랫줄)','예: 3.43')}
 <div class="card">
 <div class="path" style="margin-top:0"><span>대출금리비교</span><i>›</i><span>가계대출금리</span></div>
 <div class="path"><span>분할상환방식 주택담보대출</span><i>›</i><span>대출금리 상세보기</span><i>›</i><span>검색</span></div>
-<p class="help">은행마다 네 줄이 나와요. 내 은행 줄에서 <b>맨 오른쪽 '평균금리' 칸</b> 숫자 4개를 위에서부터 옮겨 적어요.</p>
+<p class="help">은행마다 네 줄이 나와요. 내 은행 줄에서 <b>'평균금리' 칸</b>(신용점수별 금리의 맨 끝) 숫자 4개를 위에서부터 옮겨 적어요.</p>
 <div class="field" style="margin-top:18px"><label class="label" for="f-bank">은행 이름</label><input id="f-bank" class="input" list="banks" data-f="bank" value="${esc(S.bank)}" placeholder="예: KB국민은행" autocomplete="off" style="text-align:left"></div>
 <div class="grid2" style="margin-top:18px">
 ${pf('rate','① 대출금리','예: 4.95','맨 윗줄')}
@@ -286,7 +286,7 @@ ${pf('adj','④ 가감조정금리','예: 1.35','은행이 깎아 주는 몫')}
 
 <section class="step" aria-labelledby="h4">
 <p class="eyebrow">인증</p><h2 id="h4">인증 이미지 1장</h2>
-<p class="lead">아래 인증 이미지를 저장해서 미션방에 1장만 올려주시면 돼요.</p>
+<p class="lead">아래 인증 이미지를 저장해서 미션방에 1장만 올려주시면 돼요. 이미지 저장이 안 되면 완성 문장을 타이핑, 손글씨, 녹음 중 편한 방법으로 올려도 괜찮아요.</p>
 <div class="card">
 <div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1250" aria-label="인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
 <div class="actions"><button type="button" class="btn primary" id="dl">인증 이미지 저장 ↓</button></div>
