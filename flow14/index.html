@@ -257,7 +257,7 @@ ${inappBox('어제 미션의 판단을 불러오려면 어제와 같은 브라�
 <p class="eyebrow">STEP 01 · 예금 금리 두 개</p><h2 id="h1">내 은행 정기예금, 기간별 금리</h2>
 <p class="lead">은행 앱 → 예금 → 대표 정기예금 하나 → 상품 안내의 기간별 금리에서 찾아요.</p>
 <div class="card">
-<div class="field"><label class="label" for="f-bank">은행 이름 ${D12&&D12.bank?'<small>DAY 12에서 불러왔어요</small>':''}</label><input id="f-bank" class="input" list="banks" data-f="bank" value="${esc(S.bank)}" placeholder="예: KB국민은행" autocomplete="off" style="text-align:left"></div>
+<div class="field"><label class="label" for="f-bank">은행 이름 ${D12&&D12.bank?'<small>DAY 12에서 불러왔어요 · 다른 은행으로 바꿔도 돼요</small>':''}</label><input id="f-bank" class="input" list="banks" data-f="bank" value="${esc(S.bank)}" placeholder="예: KB국민은행" autocomplete="off" style="text-align:left"></div>
 <div class="grid2" style="margin-top:18px">
 ${pf('m6','6개월','예: 2.35')}
 ${pf('y1','1년','예: 2.40')}
@@ -283,13 +283,13 @@ ${pf('y1','1년','예: 2.40')}
 
 <section class="step" aria-labelledby="h3">
 <p class="eyebrow">STEP 04 · 내 작전</p><h2 id="h3">작전 하나와 이유 하나를 골라요</h2>
-<p class="lead">표가 알려 주는 칸이 있지만, 고르는 건 내 몫이에요. 갈아타기로 굴릴 땐 예금 말고 증권사 RP, 발행어음 같은 상품도 같은 원리로 볼 수 있어요(원금 보장은 안 돼요).</p>
+<p class="lead">STEP 04는 정답이 없어요. 표가 알려 주는 칸이 있지만, 시장과 다르게 골라도 돼요. 이유가 있는 작전이면 돼요. 갈아타기로 굴릴 땐 예금 말고 증권사 RP, 발행어음 같은 상품도 같은 원리로 볼 수 있어요(원금 보장은 안 돼요).</p>
 <div class="card" id="planBox"></div>
 </section>
 
 <section class="step" aria-labelledby="h4">
 <p class="eyebrow">인증</p><h2 id="h4">인증 이미지 1장</h2>
-<p class="lead">아래 인증 이미지를 저장해서 미션방에 1장만 올려주시면 돼요.</p>
+<p class="lead">아래 인증 이미지를 저장해서 미션방에 1장만 올려주시면 돼요. 이미지 저장이 안 되면 완성 문장(예금 금리, 내 작전과 이유)을 타이핑, 손글씨, 녹음 중 편한 방법으로 올려도 괜찮아요.</p>
 <div class="card">
 <div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1560" aria-label="인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
 <div class="actions"><button type="button" class="btn primary" id="dl">인증 이미지 저장 ↓</button></div>
