@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F0">
+<meta name="description" content="머니프리랩 경제흐름반 DAY 13 미션 — 국고채 3년과 기준금리 차이로 시장의 생각을 읽어 봐요.">
+<title>MONEY FREE LAB · DAY 13 금리는 왜 오를까</title>
+<style>
+
+@font-face{font-family:"Pretendard Variable";src:url("PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+:root{
+  --bg:#F5F5F0;--card:#FFFFFF;--card2:#F5F5F0;--accent:#14FA32;--ink:#0B0B0B;
+  --fg:#111111;--muted:#5F5F59;--line:#DDDDD6;--faint:#8C8C85;--bar:#CBCBC4;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;letter-spacing:-0.035em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding-inline:20px}
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.brand{font-weight:800;font-size:15px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.5px var(--ink)}
+.day{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.hero{padding-block:44px 8px}
+.hero-title{font-size:clamp(38px,11vw,68px);font-weight:800;letter-spacing:-0.06em;line-height:.98}
+.mk{background:linear-gradient(transparent 58%,var(--accent) 58%,var(--accent) 92%,transparent 92%);padding:0 .04em}
+.hero-mission{margin-top:16px;font-size:15px;font-weight:800;color:var(--muted)}
+.hero-copy{margin-top:10px;font-size:clamp(19px,5vw,24px);font-weight:800;line-height:1.4;letter-spacing:-0.045em}
+.hero-sub{margin-top:8px;color:var(--muted);font-size:15px}
+.meta{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.meta li{font-size:13px;font-weight:600;color:var(--muted);background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:5px 12px;letter-spacing:-0.01em}
+.inapp{margin-top:16px;background:#FFFFFF;border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55}
+.inapp b{display:block;font-size:15px}
+.inapp p{margin-top:6px;font-weight:600}
+.inapp button{all:unset;cursor:pointer;margin-top:10px;display:inline-block;background:var(--ink);color:var(--accent);border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px}
+
+section.step{padding-top:36px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;color:var(--ink);background:var(--accent);border-radius:999px;padding:3px 11px;letter-spacing:0}
+.step h2{margin-top:8px;font-size:24px;font-weight:800;letter-spacing:-0.045em;line-height:1.35}
+.lead{margin-top:6px;color:var(--muted);font-size:15px}
+.howto{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.6}
+.howto b{color:var(--fg)}
+.fill{all:unset;cursor:pointer;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:3px}
+.card{background:var(--card);border:1px solid #E6E6E0;border-radius:20px;padding:20px;margin-top:14px}
+.field+.field{margin-top:26px}
+.field{border-bottom:1px solid #EFEFEA;padding-bottom:22px}
+.field:last-child{border-bottom:none;padding-bottom:0}
+.label{font-size:15px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.label small{font-weight:600;color:var(--muted);font-size:12px}
+.input{margin-top:10px;width:100%;background:var(--card2);border:1.5px solid #E2E2DC;border-radius:14px;padding:14px 14px;font-size:18px;font-weight:700;outline:none;transition:border-color .15s;min-height:54px}
+.input:focus{border-color:var(--ink)}
+.input::placeholder{color:#A3A39C;font-weight:500}
+.money{position:relative}.money .input{padding-right:52px;text-align:right}
+.money span{position:absolute;right:14px;bottom:16px;color:var(--muted);font-weight:700;font-size:15px}
+.read{margin-top:6px;text-align:right;font-size:14px;font-weight:800;min-height:1.4em;font-variant-numeric:tabular-nums}
+.help{margin-top:8px;font-size:13px;color:var(--muted)}
+.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.region{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 11px;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.region b{font-size:16px;font-weight:800;line-height:1.3}
+.region span{font-size:12px;color:var(--muted);font-weight:600;line-height:1.45}
+.region[aria-pressed="true"]{background:var(--accent);border-color:var(--ink);color:var(--ink)}
+.region[aria-pressed="true"] span{color:var(--ink)}
+.region:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.toggle{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.toggle input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.toggle span{font-size:16px;font-weight:800;display:flex;flex-direction:column}
+.toggle small{font-size:13px;font-weight:600;color:var(--muted)}
+.more{margin-top:26px;border-top:1px solid #EFEFEA;padding-top:18px}
+.more summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .field{border-bottom:none;padding-bottom:0}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--accent)}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip.off{opacity:.45}
+
+.empty{color:var(--muted);font-size:15px;text-align:center;padding:22px 0;font-weight:600}
+.ceil{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:10px 0}
+.ceil .nm b{display:block;font-size:19px;font-weight:800;letter-spacing:-0.04em;line-height:1.25}
+.ceil .nm span{display:block;font-size:12px;color:var(--muted);font-weight:600;line-height:1.4;margin-top:2px}
+.track{position:relative;height:46px;background:#EDEDE7;border-radius:14px;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:14px;display:flex;align-items:center;padding-left:14px;font-style:normal;font-weight:800;font-size:17px;white-space:nowrap;transition:width .3s;min-width:86px}
+.track.low i{background:var(--accent);box-shadow:inset 0 0 0 2px var(--ink)}
+.track .tag{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--ink);color:var(--accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.limit{margin-top:18px;border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px}
+.limit .k{font-size:14px;font-weight:800;color:var(--muted)}
+.limit .v{margin-top:4px;font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:-0.05em;line-height:1.1}
+.limit .s{margin-top:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.explain{margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.7}
+.explain b{color:var(--fg)}
+.explain .t{font-weight:800;color:var(--fg);margin-bottom:4px}
+.rows .r{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;color:var(--muted);padding:6px 0;font-variant-numeric:tabular-nums}
+.rows .r b{color:var(--fg);font-weight:800}
+.rows .r.sum{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px;font-size:17px;color:var(--fg)}
+.gapbar{margin-top:14px;border-radius:16px;padding:16px 18px;background:var(--ink);color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.gapbar b{color:var(--accent);font-size:24px;letter-spacing:-0.04em;white-space:nowrap}
+.gapbar.ok{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.gapbar.ok b{color:var(--ink)}
+.pay{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pay span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.pay b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.04em;margin-top:2px;font-variant-numeric:tabular-nums}
+.budget .k{font-size:14px;font-weight:800;color:var(--muted)}
+.budget .v{margin-top:4px;font-size:clamp(34px,10vw,48px);font-weight:800;letter-spacing:-0.05em;line-height:1.15}
+.budget .s{margin-top:10px;font-size:15px;font-weight:700;color:var(--muted)}
+.budget .s b{color:var(--fg)}
+.tips{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.8}
+.tips .t{font-weight:800;color:var(--fg)}
+.pol{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid #EFEFEA}
+.pol:last-of-type{border-bottom:none}
+.pol b{font-size:16px;font-weight:800}
+.pol .d{grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:600}
+.pol .go{grid-column:1/-1;justify-self:start;font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
+.pol .why{grid-column:1/-1;font-size:13.5px;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.yes{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pill.no{background:#EDEDE7;color:var(--muted)}
+.mask{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+.mask input{width:20px;height:20px;accent-color:var(--accent)}
+textarea.input{min-height:120px;resize:vertical;font-size:15px;font-weight:600;line-height:1.6;text-align:left}
+.linkbtn{all:unset;cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);text-decoration:underline}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:16px;padding:16px 18px;font-weight:800;font-size:16px;display:block;width:100%}
+.btn.primary{background:var(--ink);color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.actions{margin-top:14px}
+.preview{margin-top:16px}
+.preview canvas{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.preview p{margin-top:6px;font-size:12px;color:var(--faint);text-align:center}
+.saveimg{margin-top:14px;text-align:center}
+.saveimg img{width:100%;border-radius:14px;display:block;border:1.5px solid var(--ink)}
+.saveimg p{margin-top:8px;font-size:14px;font-weight:800}
+.note{font-size:13px;color:var(--faint);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--fg);color:#FFFFFF;border-radius:14px;padding:12px 16px;font-weight:800;font-size:14px;transition:transform .25s;z-index:20;max-width:calc(100% - 32px)}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint);line-height:1.7}
+[hidden]{display:none!important}
+@media (max-width:420px){.regions{grid-template-columns:1fr}.region{min-height:0}.ceil{grid-template-columns:96px 1fr}.two{grid-template-columns:1fr}}
+
+.pct{position:relative}.pct .input{padding-right:44px;text-align:right}
+.pct span{position:absolute;right:14px;bottom:16px;color:var(--muted);font-weight:700;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .field{border-bottom:none;padding-bottom:0;margin-top:0}
+.field.tight{margin-top:18px}
+.go{display:inline-block;margin-top:12px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--accent);padding-bottom:1px}
+.path{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:800}
+.path span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.path i{font-style:normal;color:var(--faint)}
+.dir{margin-top:16px;border-radius:16px;padding:16px 18px;background:var(--ink);color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.dir b{color:var(--accent);font-size:26px;letter-spacing:-0.04em;white-space:nowrap}
+.check{margin-top:16px;border-radius:16px;padding:16px 18px;font-weight:800;font-size:15px;line-height:1.55}
+.check.ok{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.check.no{background:#FFFFFF;border:2px dashed var(--ink)}
+.check small{display:block;font-weight:600;font-size:13px;margin-top:2px}
+.split{margin-top:18px}
+.split .bar2{display:flex;height:64px;border-radius:16px;overflow:hidden;border:2px solid var(--ink)}
+.split .bar2 div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:0}
+.split .bar2 .a{background:#E4E4DD}
+.split .bar2 .b{background:var(--accent);border-left:2px solid var(--ink)}
+.split .bar2 span{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.split .bar2 b{font-size:20px;font-weight:800;white-space:nowrap;letter-spacing:-0.04em}
+.split .bar2 .b span{color:var(--ink)}
+.split .eq{margin-top:10px;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.sentence{margin-top:16px;border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px;font-size:19px;font-weight:800;line-height:1.55;letter-spacing:-0.04em}
+.sentence .mk{padding:0 .1em}
+.gauge{margin-top:18px}
+.gauge .zones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.gauge .z{border-radius:14px;padding:12px 10px;background:var(--card2);border:1.5px solid var(--line);text-align:center}
+.gauge .z b{display:block;font-size:17px;font-weight:800}
+.gauge .z span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.gauge .z.on{background:var(--accent);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.gauge .z.on span{color:var(--ink)}
+.big{margin-top:6px;font-size:clamp(44px,13vw,64px);font-weight:800;letter-spacing:-0.05em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kline{font-size:14px;font-weight:800;color:var(--muted)}
+.caveat{margin-top:12px;font-size:13px;color:var(--muted);font-weight:600}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}.split .bar2 b{font-size:17px}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><span class="brand">MONEY FREE LAB</span><span class="day">DAY 13 / 시장의 생각 읽기</span></div></header>
+<main class="wrap" id="app"></main>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<footer><div class="wrap">© MONEY FREE LAB | 머니프리랩 제작<br>판단 기준은 공부를 위한 대략적인 기준이에요. 시장의 예상일 뿐 꼭 그대로 되진 않아요.<br>입력한 숫자는 서버로 보내지 않고 이 기기에만 저장되며, 60일이 지나면 자동으로 지워져요.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const UA=navigator.userAgent||'';
+const IN_KAKAO=/KAKAOTALK/i.test(UA);
+const IN_APP=IN_KAKAO||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(UA);
+const pnum=v=>{if(v===''||v==null)return NaN;const n=Number(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:NaN};
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const today=()=>{const d=new Date();return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')};
+let tt;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function copyText(t){return new Promise(res=>{const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();res(ok)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>res(true),fb);else fb()})}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function openExternal(){const u=location.href.split('#')[0];if(IN_KAKAO){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);return}copyText(u).then(()=>toast('주소를 복사했어요. 크롬, 사파리 주소창에 붙여넣어 주세요'))}
+let resetArm=0;function confirmReset(){const now=Date.now();if(now-resetArm<4000){resetArm=0;return true}resetArm=now;toast('한 번 더 누르면 입력한 숫자가 모두 지워져요');return false}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+const FT=(w,s)=>`${w} ${s}px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif`;
+function inappBox(next){return IN_APP?`<div class="inapp"><b>📌 크롬, 사파리로 열면 더 편해요</b><p>${IN_KAKAO?'카카오톡':'앱'} 안에서는 입력한 숫자가 지워지기 쉽고, 이미지 저장도 잘 안 될 수 있어요.${next?' '+next:''}</p><button type="button" id="ext">크롬, 사파리로 열기</button></div>`:''}
+async function saveCanvas(cv,name,title){
+ if(IN_APP){$('saveimg').src=cv.toDataURL('image/png');$('saveimgbox').hidden=false;$('saveimgbox').scrollIntoView({behavior:'smooth',block:'center'});return}
+ cv.toBlob(async blob=>{if(!blob)return;const file=new File([blob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(UA)){try{await navigator.share({files:[file],title});return}catch(e){if(e&&e.name==='AbortError')return}}
+  dl(blob,name)},'image/png')}
+function loadKey(key,ttl){try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&Date.now()-r.saved<ttl)return r}catch(e){}return null}
+function saveKey(key,obj){obj.saved=Date.now();try{localStorage.setItem(key,JSON.stringify(obj))}catch(e){}}
+
+(function(){
+const KEY='mfl-flow13-v1',TTL=60*24*3600*1000;
+const blank=()=>({v:1,kt3:'',base:'',dk:null,do:null,du:null});
+let S=Object.assign(blank(),loadKey(KEY,TTL)||{});
+const V={up:{n:'더 오른다',s:'0.25%p보다 많이 높다',d:'시장은 기준금리가 앞으로 더 오를 거라고 보는 쪽이에요.'},flat:{n:'그대로',s:'0 ~ 0.25%p',d:'시장은 당분간 기준금리에 큰 변화가 없을 거라고 보는 쪽이에요.'},down:{n:'내린다',s:'기준금리보다 낮다',d:'시장은 기준금리가 곧 내려갈 거라고 보는 쪽이에요.'}};
+function calc(){const k=pnum(S.kt3),b=pnum(S.base);const ok=!isNaN(k)&&!isNaN(b)&&k>0&&b>0;const d=ok?Math.round((k-b)*100)/100:0;
+ return {k,b,ok,d,v:!ok?null:d>0.25?'up':d<0?'down':'flat'}}
+function moves(){const K=S.dk==null?null:{s:S.dk},O=S.do==null?null:{s:S.do},U=S.du==null?null:{s:S.du};
+ const ready=!!(K&&O&&U);let res=null,who=[];
+ if(ready){if(K.s===0)res='flat';else{if(O.s===K.s)who.push('물가');if(U.s===K.s)who.push('미국');res=who.length?'match':'none'}}
+ return {K,O,U,ready,res,who}}
+function resultText(M){if(!M.ready)return '';if(M.res==='flat')return '한 달 동안 국고채 3년이 거의 그대로였어요. 이번 달은 금리를 크게 민 힘이 없었던 거예요.';
+ if(M.res==='none')return '숫자로 보이는 두 칸은 국고채와 반대로 움직였어요. 이번 달은 숫자로 바로 안 보이는 다른 칸(나라 빚 등)이 움직였을 수 있어요.';
+ return '국고채와 같은 쪽으로 움직인 칸은 '+M.who.map(w=>'“'+w+'”').join(', ')+'예요. 이 칸이 '+(M.K.s>0?'금리를 밀어 올린':'금리를 끌어내린')+' 힘일 가능성이 커요.'}
+function save(){const R=calc(),M=moves();S.out=R.ok?{kt3:R.k,base:R.b,diff:R.d,verdict:R.v,date:today(),who:M.ready?M.who:null}:null;saveKey(KEY,S)}
+const sg=d=>(d>0?'+':d<0?'−':'')+f2(Math.abs(d));
+const app=$('app');
+const dirPick=(k,label,tag)=>`<div class="field tight" style="margin-top:22px;border-bottom:none;padding-bottom:0"><p class="label">${label}${tag?` <small>${tag}</small>`:''}</p><div class="chips" role="group" aria-label="${label}">${[[1,'올랐다 ▲'],[-1,'내렸다 ▼'],[0,'거의 그대로']].map(([v,n])=>`<button type="button" class="chip" data-dk="${k}" data-dv="${v}" aria-pressed="${S[k]===v}">${n}</button>`).join('')}</div></div>`;
+const pf2=(id,label,ph)=>`<div class="field"><label class="label" for="f-${id}">${label}</label><div class="pct"><input id="f-${id}" class="input" inputmode="decimal" data-f="${id}" value="${esc(S[id])}" placeholder="${ph}" autocomplete="off"><span style="font-size:13px">달러</span></div></div>`;
+const pf=(id,label,ph,small)=>`<div class="field"><label class="label" for="f-${id}">${label}${small?` <small>${small}</small>`:''}</label><div class="pct"><input id="f-${id}" class="input" inputmode="decimal" data-f="${id}" value="${esc(S[id])}" placeholder="${ph}" autocomplete="off"><span>%</span></div></div>`;
+function shell(){return `
+<section class="hero">
+<h1 class="hero-title">시장의 생각<br><span class="mk">읽어 보기</span></h1>
+<p class="hero-mission">DAY 13. 금리는 왜 오를까</p>
+<p class="hero-copy">시장은 금리를 어느 쪽으로 보고,<br>한 달 새 무엇이 금리를 움직였을까요?</p>
+<p class="hero-sub">숫자만 옮겨 적으면, 계산과 비교는 이 페이지가 해 줘요.</p>
+<ul class="meta"><li>네이버 증권</li><li>숫자 2개 + 차트 3개</li><li>마지막에 인증 이미지 1장 저장</li></ul>
+${inappBox('DAY 14에서 오늘 판단을 그대로 불러오려면 같은 브라우저로 열어 주세요.')}
+</section>
+
+<section class="step" aria-labelledby="h1">
+<p class="eyebrow">STEP 01 · 숫자 두 개</p><h2 id="h1">국고채 3년과 기준금리 찾기</h2>
+<p class="lead">네이버 증권 한 화면에서 둘 다 찾을 수 있어요.</p>
+<div class="card">
+<a class="go" href="https://m.stock.naver.com" target="_blank" rel="noopener">네이버 증권 열기 ↗</a>
+<p class="help" style="margin-top:8px">링크가 안 열리면 네이버에서 ‘네이버 증권’을 검색해서 들어가요.</p>
+<div class="path"><span>지표</span><i>›</i><span>채권·금리</span><i>›</i><span>국채수익률</span><i>›</i><span>한국</span></div>
+<p class="help">'한국 국채 3년' 줄의 숫자를 적어요.</p>
+<div class="path"><span>바로 옆 버튼 기준금리</span><i>›</i><span>한국은행</span></div>
+<p class="help">기준금리는 한국은행 줄 숫자예요.</p>
+<div class="grid2" style="margin-top:18px">
+${pf('kt3','국고채 3년','예: 3.69')}
+${pf('base','기준금리','예: 3.25')}
+</div>
+</div>
+</section>
+
+<section class="step" aria-labelledby="h2">
+<p class="eyebrow">STEP 02 · 빼기 하나</p><h2 id="h2">차이로 시장의 생각 읽기</h2>
+<p class="lead">국고채 3년에서 기준금리를 빼요. 이 차이가 시장의 생각이에요.</p>
+<div class="card" id="out" aria-live="polite"></div>
+</section>
+
+<section class="step" aria-labelledby="h5">
+<p class="eyebrow">STEP 03 · 한 달 새</p><h2 id="h5">무엇이 금리를 움직였을까</h2>
+<p class="lead">국고채 3년, 국제유가, 미국 국채 10년이 한 달 새 오르고 내린 방향을 골라요. 국고채와 같은 쪽으로 움직인 칸이 금리를 움직인 힘이에요.</p>
+<div class="card">
+<div class="path" style="margin-top:0"><span>지표</span><i>›</i><span>채권·금리</span><i>›</i><span>국채수익률</span><i>›</i><span>한국</span><i>›</i><span>한국 국채 3년</span></div>
+<div class="path"><span>지표</span><i>›</i><span>주요</span><i>›</i><span>WTI</span><span>미국 국채 10년</span></div>
+<p class="help">각각 눌러서 차트를 열고, 기간을 <b>1개월</b>로 둬요. 차트 <b>맨 왼쪽이 한 달 전, 맨 오른쪽이 오늘</b>이에요. 두 점의 높이만 비교하면 돼요.</p>
+${dirPick('dk','① 국고채 3년','')}
+${dirPick('do','② 국제유가 WTI','칸 ① 물가')}
+${dirPick('du','③ 미국 국채 10년','칸 ③ 미국')}
+<div id="mvOut" aria-live="polite" style="margin-top:16px"></div>
+</div>
+</section>
+
+<section class="step" aria-labelledby="h4">
+<p class="eyebrow">인증</p><h2 id="h4">인증 이미지 1장</h2>
+<p class="lead">아래 인증 이미지를 저장해서 미션방에 1장만 올려주시면 돼요.</p>
+<div class="card">
+<div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1500" aria-label="인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
+<div class="actions"><button type="button" class="btn primary" id="dl">인증 이미지 저장 ↓</button></div>
+<div class="saveimg" id="saveimgbox" hidden><img id="saveimg" alt="저장용 인증 이미지"><p>이미지를 길게 눌러 저장해 주세요</p></div>
+</div>
+<p class="note" style="margin-top:20px"><button type="button" class="linkbtn" id="reset">처음부터 다시 하기 (입력 숫자 삭제)</button></p>
+</section>`}
+function render(){app.innerHTML=shell();bind();update()}
+function update(){
+ const R=calc(),o=$('out');
+ if(!R.ok){o.innerHTML='<p class="empty">STEP 01 숫자 두 개를 넣으면<br>차이와 시장의 생각이 나와요.</p>'}
+ else{o.innerHTML=`<p class="kline">${f2(R.k)} − ${f2(R.b)} =</p><p class="big"><span class="mk">${sg(R.d)}%p</span></p>
+ <div class="gauge"><div class="zones">${['down','flat','up'].map(k=>`<div class="z${R.v===k?' on':''}"><b>“${V[k].n}”</b><span>${V[k].s}</span></div>`).join('')}</div></div>
+ <div class="sentence">차이는 <span style="white-space:nowrap"><span class="mk">${sg(R.d)}%p</span>,</span> 시장은 <span style="white-space:nowrap"><span class="mk">“${V[R.v].n}”</span> 쪽으로</span> 보고 있다.</div>
+ <p class="caveat">${V[R.v].d} 대략적인 기준이고, 예상일 뿐 꼭 맞진 않아요.</p>`}
+ const M=moves(),mo=$('mvOut');const nm=v=>v.s>0?'올랐다 ▲':v.s<0?'내렸다 ▼':'거의 그대로';
+ const row=(n,v)=>`<div class="r"><span>${n}</span><b${v?'':' style="color:var(--faint)"'}>${v?nm(v):'골라 주세요'}</b></div>`;
+ mo.innerHTML=`<div class="rows">${row('국고채 3년',M.K)}${row('국제유가 WTI (물가)',M.O)}${row('미국 국채 10년 (미국)',M.U)}</div>`+(M.ready?`<div class="check ${M.res==='match'?'ok':'no'}">${resultText(M)}</div>`:'');
+ document.querySelectorAll('[data-dk]').forEach(b=>b.setAttribute('aria-pressed',String(S[b.dataset.dk]===Number(b.dataset.dv))));
+ save();drawSoon();
+}
+function bind(){
+ app.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;
+  let v=e.target.value.replace(/[^0-9.]/g,'');const p=v.split('.');if(p.length>2)v=p[0]+'.'+p.slice(1).join('');v=v.slice(0,6);
+  if(v!==e.target.value)e.target.value=v;S[f]=v;update()});
+ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.dk){S[b.dataset.dk]=Number(b.dataset.dv);update();return}
+  if(b.id==='reset'){if(!confirmReset())return;S=blank();try{localStorage.removeItem(KEY)}catch(_){}render();window.scrollTo({top:0,behavior:'smooth'});toast('처음 상태로 돌렸어요');return}
+  if(b.id==='ext'){openExternal();return}
+  if(b.id==='dl'){draw().then(()=>saveCanvas($('cv'),'MONEY_FREE_LAB_DAY13_시장의생각.png','DAY 13 시장의 생각 읽기'));return}
+ });
+}
+let dt;function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,150)}
+async function draw(){
+ const cv=$('cv');if(!cv)return;const c=cv.getContext('2d');try{await Promise.all([document.fonts.load(FT(800,40)),document.fonts.load(FT(600,30))])}catch(e){}
+ const R=calc(),W=1080,H=1500,P=72;const LS=v=>{if('letterSpacing' in c)c.letterSpacing=v};
+ c.fillStyle='#F5F5F0';c.fillRect(0,0,W,H);c.textBaseline='alphabetic';LS('-1px');
+ const lab=(tx,x,yy)=>{c.font=FT(800,22);const w=c.measureText(tx).width;c.fillStyle='#14FA32';rr(c,x-12,yy-28,w+24,38,19);c.fill();c.fillStyle='#0B0B0B';c.fillText(tx,x,yy)};
+ const card=(x,yy,w,h,strong)=>{c.fillStyle='#FFFFFF';rr(c,x,yy,w,h,28);c.fill();c.strokeStyle=strong?'#0B0B0B':'#E2E2DC';c.lineWidth=strong?3:2;c.stroke()};
+ c.fillStyle='#111111';c.font=FT(800,26);c.fillText('MONEY FREE LAB',P,92);
+ c.fillStyle='#5F5F59';c.font=FT(600,24);c.textAlign='right';c.fillText('DAY 13 / MISSION',W-P,92);c.textAlign='left';
+ c.fillStyle='#DDDDD6';c.fillRect(P,118,W-P*2,2);
+ LS('-3px');c.fillStyle='#111111';c.font=FT(800,76);c.fillText('시장의 생각',P,222);{const rw=c.measureText('읽어 보기').width;c.fillStyle='#14FA32';c.fillRect(P-4,272,rw+12,36)}c.fillStyle='#111111';c.fillText('읽어 보기',P,302);LS('-1px');
+ c.fillStyle='#5F5F59';c.font=FT(600,24);c.fillText('DAY 13. 금리는 왜 오를까 · '+today(),P,352);
+ let y=396;
+ if(!R.ok){card(P,y,W-P*2,200);c.fillStyle='#8C8C85';c.font=FT(700,30);c.fillText('숫자를 넣으면 여기에 결과가 나와요',P+40,y+112);return}
+ const hw=(W-P*2-20)/2;
+ [['01 국고채 3년',R.k],['02 기준금리',R.b]].forEach((t,i)=>{const x=P+i*(hw+20);card(x,y,hw,180);lab(t[0],x+40,y+58);LS('-3px');c.fillStyle='#0B0B0B';c.font=FT(800,68);c.fillText(f2(t[1])+'%',x+40,y+146);LS('-1px')});
+ y+=200;
+ card(P,y,W-P*2,330,true);lab('03 차이 = 시장의 생각',P+40,y+58);
+ LS('-4px');c.font=FT(800,96);const dt2=sg(R.d)+'%p';const dw=c.measureText(dt2).width;c.fillStyle='#14FA32';c.fillRect(P+34,y+138,dw+12,34);c.fillStyle='#0B0B0B';c.fillText(dt2,P+40,y+168);LS('-1px');
+ const zw=(W-P*2-80-24)/3;['down','flat','up'].forEach((k,i)=>{const x=P+40+i*(zw+12),yy=y+204,on=R.v===k;c.fillStyle=on?'#14FA32':'#F5F5F0';rr(c,x,yy,zw,96,18);c.fill();c.strokeStyle=on?'#0B0B0B':'#DDDDD6';c.lineWidth=on?3:2;c.stroke();
+  c.textAlign='center';c.fillStyle=on?'#0B0B0B':'#8C8C85';c.font=FT(800,32);c.fillText('“'+V[k].n+'”',x+zw/2,yy+48);c.font=FT(600,18);c.fillText(V[k].s,x+zw/2,yy+78);c.textAlign='left'});
+ y+=350;
+ const M=moves();card(P,y,W-P*2,230);lab('04 한 달 새 움직인 칸',P+40,y+58);
+ if(M.ready){const ar=v=>v.s>0?'▲':v.s<0?'▼':'–';const cols=[['국고채 3년',M.K],['유가 (물가)',M.O],['미국 10년',M.U]];const cw=(W-P*2-80)/3;
+  cols.forEach((cc,i)=>{const x=P+40+i*cw,hit=i>0&&M.who.includes(i===1?'물가':'미국');c.fillStyle=hit?'#14FA32':'#F5F5F0';rr(c,x,y+88,cw-14,110,18);c.fill();c.strokeStyle=hit||i===0?'#0B0B0B':'#DDDDD6';c.lineWidth=hit||i===0?3:2;c.stroke();
+   c.fillStyle=hit?'#0B0B0B':'#5F5F59';c.font=FT(700,22);c.fillText(cc[0],x+20,y+124);c.fillStyle='#0B0B0B';c.font=FT(800,38);c.fillText(cc[1].s>0?'▲ 올랐다':cc[1].s<0?'▼ 내렸다':'– 그대로',x+20,y+176)});}
+ else{c.fillStyle='#8C8C85';c.font=FT(700,26);c.fillText('STEP 03 숫자를 넣으면 나와요',P+40,y+150)}
+ y+=250;
+ c.fillStyle='#111111';rr(c,P,y,W-P*2,170,28);c.fill();
+ c.fillStyle='#14FA32';c.font=FT(800,22);c.fillText('05 한 문장으로',P+40,y+56);
+ c.fillStyle='#FFFFFF';c.font=FT(800,34);c.fillText('시장은 “'+V[R.v].n+'” 쪽('+sg(R.d)+'%p),',P+40,y+104);c.fillText(M.ready?(M.res==='match'?'한 달 새 금리를 움직인 칸은 '+M.who.map(w=>'“'+w+'”').join(', ')+'.':M.res==='flat'?'한 달 새 금리는 거의 그대로.':'한 달 새 숫자로 보이는 칸은 반대로 움직였다.'):'',P+40,y+148);
+ c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('네이버 증권 기준 · 대략적인 기준이라 꼭 맞진 않아요',P,H-56);c.textAlign='right';c.fillText('MONEY FREE LAB',W-P,H-56);c.textAlign='left';
+}
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F0">
+<meta name="description" content="머니프리랩 경제흐름반 DAY 12 미션 — 내 은행 주담대 금리를 출발점과 은행 몫으로 쪼개 봐요.">
+<title>MONEY FREE LAB · DAY 12 내 대출금리의 출발점</title>
+<style>
+
+@font-face{font-family:"Pretendard Variable";src:url("PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+:root{
+  --bg:#F5F5F0;--card:#FFFFFF;--card2:#F5F5F0;--accent:#14FA32;--ink:#0B0B0B;
+  --fg:#111111;--muted:#5F5F59;--line:#DDDDD6;--faint:#8C8C85;--bar:#CBCBC4;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;letter-spacing:-0.035em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding-inline:20px}
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.brand{font-weight:800;font-size:15px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.5px var(--ink)}
+.day{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.hero{padding-block:44px 8px}
+.hero-title{font-size:clamp(38px,11vw,68px);font-weight:800;letter-spacing:-0.06em;line-height:.98}
+.mk{background:linear-gradient(transparent 58%,var(--accent) 58%,var(--accent) 92%,transparent 92%);padding:0 .04em}
+.hero-mission{margin-top:16px;font-size:15px;font-weight:800;color:var(--muted)}
+.hero-copy{margin-top:10px;font-size:clamp(19px,5vw,24px);font-weight:800;line-height:1.4;letter-spacing:-0.045em}
+.hero-sub{margin-top:8px;color:var(--muted);font-size:15px}
+.meta{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.meta li{font-size:13px;font-weight:600;color:var(--muted);background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:5px 12px;letter-spacing:-0.01em}
+.inapp{margin-top:16px;background:#FFFFFF;border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55}
+.inapp b{display:block;font-size:15px}
+.inapp p{margin-top:6px;font-weight:600}
+.inapp button{all:unset;cursor:pointer;margin-top:10px;display:inline-block;background:var(--ink);color:var(--accent);border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px}
+
+section.step{padding-top:36px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;color:var(--ink);background:var(--accent);border-radius:999px;padding:3px 11px;letter-spacing:0}
+.step h2{margin-top:8px;font-size:24px;font-weight:800;letter-spacing:-0.045em;line-height:1.35}
+.lead{margin-top:6px;color:var(--muted);font-size:15px}
+.howto{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.6}
+.howto b{color:var(--fg)}
+.fill{all:unset;cursor:pointer;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:3px}
+.card{background:var(--card);border:1px solid #E6E6E0;border-radius:20px;padding:20px;margin-top:14px}
+.field+.field{margin-top:26px}
+.field{border-bottom:1px solid #EFEFEA;padding-bottom:22px}
+.field:last-child{border-bottom:none;padding-bottom:0}
+.label{font-size:15px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.label small{font-weight:600;color:var(--muted);font-size:12px}
+.input{margin-top:10px;width:100%;background:var(--card2);border:1.5px solid #E2E2DC;border-radius:14px;padding:14px 14px;font-size:18px;font-weight:700;outline:none;transition:border-color .15s;min-height:54px}
+.input:focus{border-color:var(--ink)}
+.input::placeholder{color:#A3A39C;font-weight:500}
+.money{position:relative}.money .input{padding-right:52px;text-align:right}
+.money span{position:absolute;right:14px;bottom:16px;color:var(--muted);font-weight:700;font-size:15px}
+.read{margin-top:6px;text-align:right;font-size:14px;font-weight:800;min-height:1.4em;font-variant-numeric:tabular-nums}
+.help{margin-top:8px;font-size:13px;color:var(--muted)}
+.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.region{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 11px;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.region b{font-size:16px;font-weight:800;line-height:1.3}
+.region span{font-size:12px;color:var(--muted);font-weight:600;line-height:1.45}
+.region[aria-pressed="true"]{background:var(--accent);border-color:var(--ink);color:var(--ink)}
+.region[aria-pressed="true"] span{color:var(--ink)}
+.region:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.toggle{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.toggle input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.toggle span{font-size:16px;font-weight:800;display:flex;flex-direction:column}
+.toggle small{font-size:13px;font-weight:600;color:var(--muted)}
+.more{margin-top:26px;border-top:1px solid #EFEFEA;padding-top:18px}
+.more summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .field{border-bottom:none;padding-bottom:0}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--accent)}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip.off{opacity:.45}
+
+.empty{color:var(--muted);font-size:15px;text-align:center;padding:22px 0;font-weight:600}
+.ceil{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:10px 0}
+.ceil .nm b{display:block;font-size:19px;font-weight:800;letter-spacing:-0.04em;line-height:1.25}
+.ceil .nm span{display:block;font-size:12px;color:var(--muted);font-weight:600;line-height:1.4;margin-top:2px}
+.track{position:relative;height:46px;background:#EDEDE7;border-radius:14px;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:14px;display:flex;align-items:center;padding-left:14px;font-style:normal;font-weight:800;font-size:17px;white-space:nowrap;transition:width .3s;min-width:86px}
+.track.low i{background:var(--accent);box-shadow:inset 0 0 0 2px var(--ink)}
+.track .tag{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--ink);color:var(--accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.limit{margin-top:18px;border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px}
+.limit .k{font-size:14px;font-weight:800;color:var(--muted)}
+.limit .v{margin-top:4px;font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:-0.05em;line-height:1.1}
+.limit .s{margin-top:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.explain{margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.7}
+.explain b{color:var(--fg)}
+.explain .t{font-weight:800;color:var(--fg);margin-bottom:4px}
+.rows .r{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;color:var(--muted);padding:6px 0;font-variant-numeric:tabular-nums}
+.rows .r b{color:var(--fg);font-weight:800}
+.rows .r.sum{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px;font-size:17px;color:var(--fg)}
+.gapbar{margin-top:14px;border-radius:16px;padding:16px 18px;background:var(--ink);color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.gapbar b{color:var(--accent);font-size:24px;letter-spacing:-0.04em;white-space:nowrap}
+.gapbar.ok{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.gapbar.ok b{color:var(--ink)}
+.pay{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pay span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.pay b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.04em;margin-top:2px;font-variant-numeric:tabular-nums}
+.budget .k{font-size:14px;font-weight:800;color:var(--muted)}
+.budget .v{margin-top:4px;font-size:clamp(34px,10vw,48px);font-weight:800;letter-spacing:-0.05em;line-height:1.15}
+.budget .s{margin-top:10px;font-size:15px;font-weight:700;color:var(--muted)}
+.budget .s b{color:var(--fg)}
+.tips{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.8}
+.tips .t{font-weight:800;color:var(--fg)}
+.pol{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid #EFEFEA}
+.pol:last-of-type{border-bottom:none}
+.pol b{font-size:16px;font-weight:800}
+.pol .d{grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:600}
+.pol .go{grid-column:1/-1;justify-self:start;font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
+.pol .why{grid-column:1/-1;font-size:13.5px;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.yes{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pill.no{background:#EDEDE7;color:var(--muted)}
+.mask{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+.mask input{width:20px;height:20px;accent-color:var(--accent)}
+textarea.input{min-height:120px;resize:vertical;font-size:15px;font-weight:600;line-height:1.6;text-align:left}
+.linkbtn{all:unset;cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);text-decoration:underline}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:16px;padding:16px 18px;font-weight:800;font-size:16px;display:block;width:100%}
+.btn.primary{background:var(--ink);color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.actions{margin-top:14px}
+.preview{margin-top:16px}
+.preview canvas{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.preview p{margin-top:6px;font-size:12px;color:var(--faint);text-align:center}
+.saveimg{margin-top:14px;text-align:center}
+.saveimg img{width:100%;border-radius:14px;display:block;border:1.5px solid var(--ink)}
+.saveimg p{margin-top:8px;font-size:14px;font-weight:800}
+.note{font-size:13px;color:var(--faint);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--fg);color:#FFFFFF;border-radius:14px;padding:12px 16px;font-weight:800;font-size:14px;transition:transform .25s;z-index:20;max-width:calc(100% - 32px)}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint);line-height:1.7}
+[hidden]{display:none!important}
+@media (max-width:420px){.regions{grid-template-columns:1fr}.region{min-height:0}.ceil{grid-template-columns:96px 1fr}.two{grid-template-columns:1fr}}
+
+.pct{position:relative}.pct .input{padding-right:44px;text-align:right}
+.pct span{position:absolute;right:14px;bottom:16px;color:var(--muted);font-weight:700;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .field{border-bottom:none;padding-bottom:0;margin-top:0}
+.field.tight{margin-top:18px}
+.go{display:inline-block;margin-top:12px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--accent);padding-bottom:1px}
+.path{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:800}
+.path span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.path i{font-style:normal;color:var(--faint)}
+.dir{margin-top:16px;border-radius:16px;padding:16px 18px;background:var(--ink);color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.dir b{color:var(--accent);font-size:26px;letter-spacing:-0.04em;white-space:nowrap}
+.check{margin-top:16px;border-radius:16px;padding:16px 18px;font-weight:800;font-size:15px;line-height:1.55}
+.check.ok{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.check.no{background:#FFFFFF;border:2px dashed var(--ink)}
+.check small{display:block;font-weight:600;font-size:13px;margin-top:2px}
+.split{margin-top:18px}
+.split .bar2{display:flex;height:64px;border-radius:16px;overflow:hidden;border:2px solid var(--ink)}
+.split .bar2 div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:0}
+.split .bar2 .a{background:#E4E4DD}
+.split .bar2 .b{background:var(--accent);border-left:2px solid var(--ink)}
+.split .bar2 span{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.split .bar2 b{font-size:20px;font-weight:800;white-space:nowrap;letter-spacing:-0.04em}
+.split .bar2 .b span{color:var(--ink)}
+.split .eq{margin-top:10px;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.sentence{margin-top:16px;border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px;font-size:19px;font-weight:800;line-height:1.55;letter-spacing:-0.04em}
+.sentence .mk{padding:0 .1em}
+.gauge{margin-top:18px}
+.gauge .zones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.gauge .z{border-radius:14px;padding:12px 10px;background:var(--card2);border:1.5px solid var(--line);text-align:center}
+.gauge .z b{display:block;font-size:17px;font-weight:800}
+.gauge .z span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.gauge .z.on{background:var(--accent);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.gauge .z.on span{color:var(--ink)}
+.big{margin-top:6px;font-size:clamp(44px,13vw,64px);font-weight:800;letter-spacing:-0.05em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kline{font-size:14px;font-weight:800;color:var(--muted)}
+.caveat{margin-top:12px;font-size:13px;color:var(--muted);font-weight:600}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}.split .bar2 b{font-size:17px}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><span class="brand">MONEY FREE LAB</span><span class="day">DAY 12 / 내 금리 쪼개기</span></div></header>
+<main class="wrap" id="app"></main>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<footer><div class="wrap">© MONEY FREE LAB | 머니프리랩 제작<br>예시와 화면 속 은행은 설명을 위한 것이며 추천이 아니에요.<br>입력한 숫자는 서버로 보내지 않고 이 기기에만 저장되며, 60일이 지나면 자동으로 지워져요.</div></footer>
+<datalist id="banks"><option value="KB국민은행"><option value="신한은행"><option value="하나은행"><option value="우리은행"><option value="NH농협은행"><option value="IBK기업은행"><option value="SC제일은행"><option value="카카오뱅크"><option value="케이뱅크"><option value="토스뱅크"><option value="iM뱅크"><option value="부산은행"><option value="경남은행"><option value="광주은행"><option value="전북은행"><option value="제주은행"><option value="수협은행"></datalist>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const UA=navigator.userAgent||'';
+const IN_KAKAO=/KAKAOTALK/i.test(UA);
+const IN_APP=IN_KAKAO||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(UA);
+const pnum=v=>{if(v===''||v==null)return NaN;const n=Number(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:NaN};
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const today=()=>{const d=new Date();return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')};
+let tt;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function copyText(t){return new Promise(res=>{const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();res(ok)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>res(true),fb);else fb()})}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function openExternal(){const u=location.href.split('#')[0];if(IN_KAKAO){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);return}copyText(u).then(()=>toast('주소를 복사했어요. 크롬, 사파리 주소창에 붙여넣어 주세요'))}
+let resetArm=0;function confirmReset(){const now=Date.now();if(now-resetArm<4000){resetArm=0;return true}resetArm=now;toast('한 번 더 누르면 입력한 숫자가 모두 지워져요');return false}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+const FT=(w,s)=>`${w} ${s}px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif`;
+function inappBox(next){return IN_APP?`<div class="inapp"><b>📌 크롬, 사파리로 열면 더 편해요</b><p>${IN_KAKAO?'카카오톡':'앱'} 안에서는 입력한 숫자가 지워지기 쉽고, 이미지 저장도 잘 안 될 수 있어요.${next?' '+next:''}</p><button type="button" id="ext">크롬, 사파리로 열기</button></div>`:''}
+async function saveCanvas(cv,name,title){
+ if(IN_APP){$('saveimg').src=cv.toDataURL('image/png');$('saveimgbox').hidden=false;$('saveimgbox').scrollIntoView({behavior:'smooth',block:'center'});return}
+ cv.toBlob(async blob=>{if(!blob)return;const file=new File([blob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(UA)){try{await navigator.share({files:[file],title});return}catch(e){if(e&&e.name==='AbortError')return}}
+  dl(blob,name)},'image/png')}
+function loadKey(key,ttl){try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&Date.now()-r.saved<ttl)return r}catch(e){}return null}
+function saveKey(key,obj){obj.saved=Date.now();try{localStorage.setItem(key,JSON.stringify(obj))}catch(e){}}
+
+(function(){
+const KEY='mfl-flow12-v1',TTL=60*24*3600*1000;
+const blank=()=>({v:1,cofix:'',cofixPrev:'',bank:'',rate:'',base:'',add:'',adj:''});
+let S=Object.assign(blank(),loadKey(KEY,TTL)||{});
+function save(){S.out=calc().ok?{cofix:pnum(S.cofix),cofixPrev:pnum(S.cofixPrev),bank:S.bank,rate:pnum(S.rate),base:pnum(S.base),share:calc().share}:null;saveKey(KEY,S)}
+
+function calc(){
+ const c=pnum(S.cofix),cp=pnum(S.cofixPrev);
+ const cOk=!isNaN(c)&&!isNaN(cp);const dC=cOk?Math.round((c-cp)*100)/100:0;
+ const r=pnum(S.rate),b=pnum(S.base),a=pnum(S.add),j=Math.abs(pnum(S.adj));
+ const ok=[r,b,a,j].every(x=>!isNaN(x))&&r>0;
+ const sum=ok?b+a-j:0,diff=ok?Math.round((sum-r)*100)/100:0;
+ const share=ok?Math.round((a-j)*100)/100:0;
+ return {c,cp,cOk,dC,r,b,a,j,ok,sum,diff,match:ok&&Math.abs(diff)<=0.015,share,pctBase:ok&&r?Math.round(b/r*100):0};
+}
+const dirWord=d=>d>0?'올랐다':d<0?'내렸다':'그대로다';
+const dirWord2=d=>d>0?'올랐어요 ▲':d<0?'내렸어요 ▼':'그대로예요';
+const bankName=()=>(S.bank||'').trim()||'내 은행';
+
+const app=$('app');
+const pf=(id,label,ph,small)=>`<div class="field"><label class="label" for="f-${id}">${label}${small?` <small>${small}</small>`:''}</label><div class="pct"><input id="f-${id}" class="input" inputmode="decimal" data-f="${id}" value="${esc(S[id])}" placeholder="${ph}" autocomplete="off"><span>%</span></div></div>`;
+function shell(){return `
+<section class="hero">
+<h1 class="hero-title">내 대출금리<br><span class="mk">쪼개 보기</span></h1>
+<p class="hero-mission">DAY 12. 내 대출금리의 출발점</p>
+<p class="hero-copy">내 은행 주담대 금리를<br>출발점과 은행 몫으로 쪼개 봐요.</p>
+<p class="hero-sub">사이트 하나에서 숫자만 옮겨 적으면, 계산은 이 페이지가 해 줘요.</p>
+<ul class="meta"><li>은행연합회 소비자포털</li><li>숫자 6개</li><li>마지막에 인증 이미지 1장 저장</li></ul>
+${inappBox('DAY 14에서 오늘 숫자를 그대로 불러오려면 같은 브라우저로 열어 주세요.')}
+</section>
+
+<section class="step" aria-labelledby="h1">
+<p class="eyebrow">STEP 01 · 코픽스</p><h2 id="h1">이번 달 신규 코픽스 찾기</h2>
+<p class="lead">변동형 주담대의 출발점이에요. 은행연합회가 매달 15일쯤 발표해요.</p>
+<div class="card">
+<a class="go" href="https://portal.kfb.or.kr" target="_blank" rel="noopener">은행연합회 소비자포털 열기 ↗</a>
+<div class="path"><span>금리/수수료</span><i>›</i><span>COFIX</span><i>›</i><span>COFIX 공시</span></div>
+<p class="help">표 맨 윗줄이 가장 최근 달이에요. <b>신규취급액기준</b> 칸만 보면 돼요.</p>
+<div class="grid2" style="margin-top:18px">
+${pf('cofix','이번 달 (맨 윗줄)','예: 3.62')}
+${pf('cofixPrev','지난달 (바로 아랫줄)','예: 3.43')}
+</div>
+<div id="cofixOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="step" aria-labelledby="h2">
+<p class="eyebrow">STEP 02 · 내 은행</p><h2 id="h2">내 은행 주담대 숫자 4개</h2>
+<p class="lead">같은 사이트에서 이어서 해요. 주거래은행이 없으면 아무 은행이나 하나 골라도 돼요.</p>
+<div class="card">
+<div class="path" style="margin-top:0"><span>대출금리비교</span><i>›</i><span>가계대출금리</span></div>
+<div class="path"><span>분할상환방식 주택담보대출</span><i>›</i><span>대출금리 상세보기</span><i>›</i><span>검색</span></div>
+<p class="help">은행마다 네 줄이 나와요. 내 은행 줄에서 <b>맨 오른쪽 '평균금리' 칸</b> 숫자 4개를 위에서부터 옮겨 적어요.</p>
+<div class="field" style="margin-top:18px"><label class="label" for="f-bank">은행 이름</label><input id="f-bank" class="input" list="banks" data-f="bank" value="${esc(S.bank)}" placeholder="예: KB국민은행" autocomplete="off" style="text-align:left"></div>
+<div class="grid2" style="margin-top:18px">
+${pf('rate','① 대출금리','예: 4.95','맨 윗줄')}
+${pf('base','② 기준금리','예: 3.17','출발점')}
+${pf('add','③ 가산금리','예: 3.13','은행이 얹는 몫')}
+${pf('adj','④ 가감조정금리','예: 1.35','은행이 깎아 주는 몫')}
+</div>
+</div>
+</section>
+
+<section class="step" aria-labelledby="h3">
+<p class="eyebrow">STEP 03 · 검산</p><h2 id="h3">출발점 + 은행 몫 = 내 금리</h2>
+<p class="lead">기준금리에 가산금리를 더하고, 가감조정금리를 빼면 대출금리가 나와야 해요.</p>
+<div class="card" id="splitOut" aria-live="polite"></div>
+</section>
+
+<section class="step" aria-labelledby="h4">
+<p class="eyebrow">인증</p><h2 id="h4">인증 이미지 1장</h2>
+<p class="lead">아래 인증 이미지를 저장해서 미션방에 1장만 올려주시면 돼요.</p>
+<div class="card">
+<div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1250" aria-label="인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
+<div class="actions"><button type="button" class="btn primary" id="dl">인증 이미지 저장 ↓</button></div>
+<div class="saveimg" id="saveimgbox" hidden><img id="saveimg" alt="저장용 인증 이미지"><p>이미지를 길게 눌러 저장해 주세요</p></div>
+</div>
+<p class="note" style="margin-top:20px"><button type="button" class="linkbtn" id="reset">처음부터 다시 하기 (입력 숫자 삭제)</button></p>
+</section>`}
+
+function render(){app.innerHTML=shell();bind();update()}
+function update(){
+ const R=calc();
+ const co=$('cofixOut');
+ co.innerHTML=R.cOk?`<div class="dir"><span>지난달 ${f2(R.cp)}%보다 ${R.dC?f2(Math.abs(R.dC))+'%p':''}</span><b>${dirWord2(R.dC)}</b></div><p class="help">${R.dC>0?'코픽스가 오르면 변동형 대출 이자도 다음 변동일에 따라 올라요. 은행이 예금 금리를 올리고 있다는 신호이기도 해요.':R.dC<0?'코픽스가 내리면 변동형 대출 이자도 다음 변동일에 따라 내려요.':'이번 달은 출발점이 그대로예요.'}</p>`:'';
+ const so=$('splitOut');
+ if(!R.ok){so.innerHTML='<p class="empty">STEP 02 숫자 4개를 넣으면<br>내 금리가 두 조각으로 나뉘어 보여요.</p>'}
+ else{
+  const tot=Math.max(R.b+R.share,0.01),wa=Math.max(22,Math.min(78,R.b/tot*100));
+  so.innerHTML=(R.match?`<div class="check ok" style="margin-top:0">검산 완료! ${f2(R.b)} + ${f2(R.a)} − ${f2(R.j)} = ${f2(R.sum)}% ✓<small>사이트의 대출금리 ${f2(R.r)}%와 딱 맞아요.</small></div>`
+   :`<div class="check no" style="margin-top:0">${f2(R.b)} + ${f2(R.a)} − ${f2(R.j)} = ${f2(R.sum)}%<small>사이트의 대출금리 ${f2(R.r)}%와 ${f2(Math.abs(R.diff))}%p 차이 나요. 같은 은행 줄의 평균금리 칸이 맞는지 한 번 더 확인해 보세요.</small></div>`)
+  +`<div class="split"><div class="bar2"><div class="a" style="width:${wa}%"><span>출발점 (기준금리)</span><b>${f2(R.b)}%</b></div><div class="b" style="width:${100-wa}%"><span>은행 몫</span><b>${f2(R.share)}%</b></div></div>
+   <p class="eq">= 내 대출금리 ${f2(R.r)}%</p></div>
+   <div class="explain"><p class="t">은행 몫은 이렇게 나와요</p>가산금리 ${f2(R.a)}% − 가감조정금리 ${f2(R.j)}% = <b>${f2(R.share)}%</b><br>내 금리 중 출발점이 <b>${R.pctBase}%</b>, 은행 몫이 <b>${100-R.pctBase}%</b>예요.</div>
+   <div class="sentence">${esc(bankName())} 주담대는 출발점 <span style="white-space:nowrap"><span class="mk">${f2(R.b)}%</span>에</span> 은행 몫 <span style="white-space:nowrap"><span class="mk">${f2(R.share)}%</span>를</span> 더해 <span style="white-space:nowrap"><span class="mk">${f2(R.r)}%</span>다.</span></div>`;
+ }
+ save();drawSoon();
+}
+function bind(){
+ app.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;
+  if(f==='bank'){S.bank=e.target.value.slice(0,20);update();return}
+  let v=e.target.value.replace(/[^0-9.]/g,'');const p=v.split('.');if(p.length>2)v=p[0]+'.'+p.slice(1).join('');v=v.slice(0,6);
+  if(v!==e.target.value)e.target.value=v;S[f]=v;update()});
+ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='reset'){if(!confirmReset())return;S=blank();try{localStorage.removeItem(KEY)}catch(_){}render();window.scrollTo({top:0,behavior:'smooth'});toast('처음 상태로 돌렸어요');return}
+  if(b.id==='ext'){openExternal();return}
+  if(b.id==='dl'){draw().then(()=>saveCanvas($('cv'),'MONEY_FREE_LAB_DAY12_내금리쪼개기.png','DAY 12 내 금리 쪼개기'));return}
+ });
+}
+
+let dt;function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,150)}
+async function draw(){
+ const cv=$('cv');if(!cv)return;const c=cv.getContext('2d');try{await Promise.all([document.fonts.load(FT(800,40)),document.fonts.load(FT(600,30))])}catch(e){}
+ const R=calc(),W=1080,H=1250,P=72;const LS=v=>{if('letterSpacing' in c)c.letterSpacing=v};
+ c.fillStyle='#F5F5F0';c.fillRect(0,0,W,H);c.textBaseline='alphabetic';LS('-1px');
+ const lab=(tx,x,yy)=>{c.font=FT(800,22);const w=c.measureText(tx).width;c.fillStyle='#14FA32';rr(c,x-12,yy-28,w+24,38,19);c.fill();c.fillStyle='#0B0B0B';c.fillText(tx,x,yy)};
+ const card=(x,yy,w,h,strong)=>{c.fillStyle='#FFFFFF';rr(c,x,yy,w,h,28);c.fill();c.strokeStyle=strong?'#0B0B0B':'#E2E2DC';c.lineWidth=strong?3:2;c.stroke()};
+ c.fillStyle='#111111';c.font=FT(800,26);c.fillText('MONEY FREE LAB',P,92);
+ c.fillStyle='#5F5F59';c.font=FT(600,24);c.textAlign='right';c.fillText('DAY 12 / MISSION',W-P,92);c.textAlign='left';
+ c.fillStyle='#DDDDD6';c.fillRect(P,118,W-P*2,2);
+ LS('-3px');c.fillStyle='#111111';c.font=FT(800,76);c.fillText('내 대출금리',P,222);{const rw=c.measureText('쪼개 보기').width;c.fillStyle='#14FA32';c.fillRect(P-4,272,rw+12,36)}c.fillStyle='#111111';c.fillText('쪼개 보기',P,302);LS('-1px');
+ c.fillStyle='#5F5F59';c.font=FT(600,24);c.fillText('DAY 12. 내 대출금리의 출발점 · '+today(),P,352);
+ let y=396;
+ // 01 코픽스
+ card(P,y,W-P*2,190);lab('01 이번 달 신규 코픽스',P+40,y+58);
+ if(R.cOk){LS('-3px');c.fillStyle='#0B0B0B';c.font=FT(800,72);c.fillText(f2(R.c)+'%',P+40,y+150);LS('-1px');
+  c.textAlign='right';c.font=FT(800,34);c.fillText(R.dC?(R.dC>0?'▲ ':'▼ ')+f2(Math.abs(R.dC))+'%p '+dirWord(R.dC):'지난달과 그대로',W-P-40,y+120);
+  c.fillStyle='#5F5F59';c.font=FT(600,22);c.fillText('지난달 '+f2(R.cp)+'%',W-P-40,y+156);c.textAlign='left'}
+ else{c.fillStyle='#8C8C85';c.font=FT(700,28);c.fillText('STEP 01 숫자를 넣으면 나와요',P+40,y+135)}
+ y+=210;
+ // 02 쪼개기
+ card(P,y,W-P*2,330,true);lab('02 '+bankName()+' 주담대 쪼개기',P+40,y+58);
+ if(R.ok){const bx=P+40,bw=W-P*2-80,by=y+100,bh=110;const tot=Math.max(R.b+R.share,0.01),wa=Math.max(0.24,Math.min(0.76,R.b/tot))*bw;
+  c.fillStyle='#E4E4DD';rr(c,bx,by,bw,bh,20);c.fill();c.fillStyle='#14FA32';c.save();rr(c,bx,by,bw,bh,20);c.clip();c.fillRect(bx+wa,by,bw-wa,bh);c.restore();
+  c.strokeStyle='#0B0B0B';c.lineWidth=3;rr(c,bx,by,bw,bh,20);c.stroke();c.beginPath();c.moveTo(bx+wa,by);c.lineTo(bx+wa,by+bh);c.stroke();
+  c.fillStyle='#5F5F59';c.font=FT(800,22);c.fillText('출발점 (기준금리)',bx+22,by+40);c.fillStyle='#0B0B0B';c.fillText('은행 몫',bx+wa+22,by+40);
+  c.font=FT(800,46);c.fillText(f2(R.b)+'%',bx+22,by+92);c.fillText(f2(R.share)+'%',bx+wa+22,by+92);
+  c.font=FT(800,34);c.textAlign='right';c.fillText('= 내 대출금리 '+f2(R.r)+'%',W-P-40,by+bh+62);c.textAlign='left';
+  c.fillStyle='#5F5F59';c.font=FT(600,22);c.fillText(R.match?'검산 ✓ '+f2(R.b)+' + '+f2(R.a)+' − '+f2(R.j)+' = '+f2(R.sum):'검산 '+f2(R.sum)+'% (사이트와 '+f2(Math.abs(R.diff))+'%p 차이)',bx,by+bh+62)}
+ else{c.fillStyle='#8C8C85';c.font=FT(700,28);c.fillText('STEP 02 숫자 4개를 넣으면 나와요',P+40,y+190)}
+ y+=350;
+ // 03 한 문장
+ c.fillStyle='#111111';rr(c,P,y,W-P*2,200,28);c.fill();
+ c.fillStyle='#14FA32';c.font=FT(800,22);c.fillText('03 한 문장으로',P+40,y+56);
+ c.fillStyle='#FFFFFF';c.font=FT(800,36);
+ if(R.ok){const l1=bankName()+' 주담대는 출발점 '+f2(R.b)+'%에',l2='은행 몫 '+f2(R.share)+'%를 더해 '+f2(R.r)+'%다.';c.fillText(l1,P+40,y+112);c.fillText(l2,P+40,y+162)}
+ else{c.fillStyle='#8C8C85';c.font=FT(700,28);c.fillText('숫자를 넣으면 문장이 완성돼요',P+40,y+130)}
+ c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('은행연합회 소비자포털 공시 기준 · 은행 추천 아님',P,H-56);c.textAlign='right';c.fillText('MONEY FREE LAB',W-P,H-56);c.textAlign='left';
+}
+render();
+})();
+</script>
+</body>
+</html>

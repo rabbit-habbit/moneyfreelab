@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F0">
+<meta name="description" content="머니프리랩 경제흐름반 DAY 15 복습 — 3주차 금리 단어와 퀴즈로 한 주를 정리해요.">
+<title>MONEY FREE LAB · DAY 15 3주차 금리 복습</title>
+<style>
+
+@font-face{font-family:"Pretendard Variable";src:url("PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+:root{
+  --bg:#F5F5F0;--card:#FFFFFF;--card2:#F5F5F0;--accent:#14FA32;--ink:#0B0B0B;
+  --fg:#111111;--muted:#5F5F59;--line:#DDDDD6;--faint:#8C8C85;--bar:#CBCBC4;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;letter-spacing:-0.035em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding-inline:20px}
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.brand{font-weight:800;font-size:15px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.5px var(--ink)}
+.day{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.hero{padding-block:44px 8px}
+.hero-title{font-size:clamp(38px,11vw,68px);font-weight:800;letter-spacing:-0.06em;line-height:.98}
+.mk{background:linear-gradient(transparent 58%,var(--accent) 58%,var(--accent) 92%,transparent 92%);padding:0 .04em}
+.hero-mission{margin-top:16px;font-size:15px;font-weight:800;color:var(--muted)}
+.hero-copy{margin-top:10px;font-size:clamp(19px,5vw,24px);font-weight:800;line-height:1.4;letter-spacing:-0.045em}
+.hero-sub{margin-top:8px;color:var(--muted);font-size:15px}
+.meta{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.meta li{font-size:13px;font-weight:600;color:var(--muted);background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:5px 12px;letter-spacing:-0.01em}
+.inapp{margin-top:16px;background:#FFFFFF;border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55}
+.inapp b{display:block;font-size:15px}
+.inapp p{margin-top:6px;font-weight:600}
+.inapp button{all:unset;cursor:pointer;margin-top:10px;display:inline-block;background:var(--ink);color:var(--accent);border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px}
+
+section.step{padding-top:36px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;color:var(--ink);background:var(--accent);border-radius:999px;padding:3px 11px;letter-spacing:0}
+.step h2{margin-top:8px;font-size:24px;font-weight:800;letter-spacing:-0.045em;line-height:1.35}
+.lead{margin-top:6px;color:var(--muted);font-size:15px}
+.howto{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.6}
+.howto b{color:var(--fg)}
+.fill{all:unset;cursor:pointer;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:3px}
+.card{background:var(--card);border:1px solid #E6E6E0;border-radius:20px;padding:20px;margin-top:14px}
+.field+.field{margin-top:26px}
+.field{border-bottom:1px solid #EFEFEA;padding-bottom:22px}
+.field:last-child{border-bottom:none;padding-bottom:0}
+.label{font-size:15px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.label small{font-weight:600;color:var(--muted);font-size:12px}
+.input{margin-top:10px;width:100%;background:var(--card2);border:1.5px solid #E2E2DC;border-radius:14px;padding:14px 14px;font-size:18px;font-weight:700;outline:none;transition:border-color .15s;min-height:54px}
+.input:focus{border-color:var(--ink)}
+.input::placeholder{color:#A3A39C;font-weight:500}
+.money{position:relative}.money .input{padding-right:52px;text-align:right}
+.money span{position:absolute;right:14px;bottom:16px;color:var(--muted);font-weight:700;font-size:15px}
+.read{margin-top:6px;text-align:right;font-size:14px;font-weight:800;min-height:1.4em;font-variant-numeric:tabular-nums}
+.help{margin-top:8px;font-size:13px;color:var(--muted)}
+.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.region{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 11px;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.region b{font-size:16px;font-weight:800;line-height:1.3}
+.region span{font-size:12px;color:var(--muted);font-weight:600;line-height:1.45}
+.region[aria-pressed="true"]{background:var(--accent);border-color:var(--ink);color:var(--ink)}
+.region[aria-pressed="true"] span{color:var(--ink)}
+.region:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.toggle{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.toggle input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.toggle span{font-size:16px;font-weight:800;display:flex;flex-direction:column}
+.toggle small{font-size:13px;font-weight:600;color:var(--muted)}
+.more{margin-top:26px;border-top:1px solid #EFEFEA;padding-top:18px}
+.more summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .field{border-bottom:none;padding-bottom:0}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--accent)}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip.off{opacity:.45}
+
+.empty{color:var(--muted);font-size:15px;text-align:center;padding:22px 0;font-weight:600}
+.ceil{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:10px 0}
+.ceil .nm b{display:block;font-size:19px;font-weight:800;letter-spacing:-0.04em;line-height:1.25}
+.ceil .nm span{display:block;font-size:12px;color:var(--muted);font-weight:600;line-height:1.4;margin-top:2px}
+.track{position:relative;height:46px;background:#EDEDE7;border-radius:14px;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:14px;display:flex;align-items:center;padding-left:14px;font-style:normal;font-weight:800;font-size:17px;white-space:nowrap;transition:width .3s;min-width:86px}
+.track.low i{background:var(--accent);box-shadow:inset 0 0 0 2px var(--ink)}
+.track .tag{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--ink);color:var(--accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.limit{margin-top:18px;border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px}
+.limit .k{font-size:14px;font-weight:800;color:var(--muted)}
+.limit .v{margin-top:4px;font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:-0.05em;line-height:1.1}
+.limit .s{margin-top:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.explain{margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.7}
+.explain b{color:var(--fg)}
+.explain .t{font-weight:800;color:var(--fg);margin-bottom:4px}
+.rows .r{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;color:var(--muted);padding:6px 0;font-variant-numeric:tabular-nums}
+.rows .r b{color:var(--fg);font-weight:800}
+.rows .r.sum{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px;font-size:17px;color:var(--fg)}
+.gapbar{margin-top:14px;border-radius:16px;padding:16px 18px;background:var(--ink);color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.gapbar b{color:var(--accent);font-size:24px;letter-spacing:-0.04em;white-space:nowrap}
+.gapbar.ok{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.gapbar.ok b{color:var(--ink)}
+.pay{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pay span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.pay b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.04em;margin-top:2px;font-variant-numeric:tabular-nums}
+.budget .k{font-size:14px;font-weight:800;color:var(--muted)}
+.budget .v{margin-top:4px;font-size:clamp(34px,10vw,48px);font-weight:800;letter-spacing:-0.05em;line-height:1.15}
+.budget .s{margin-top:10px;font-size:15px;font-weight:700;color:var(--muted)}
+.budget .s b{color:var(--fg)}
+.tips{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.8}
+.tips .t{font-weight:800;color:var(--fg)}
+.pol{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid #EFEFEA}
+.pol:last-of-type{border-bottom:none}
+.pol b{font-size:16px;font-weight:800}
+.pol .d{grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:600}
+.pol .go{grid-column:1/-1;justify-self:start;font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
+.pol .why{grid-column:1/-1;font-size:13.5px;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.yes{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pill.no{background:#EDEDE7;color:var(--muted)}
+.mask{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+.mask input{width:20px;height:20px;accent-color:var(--accent)}
+textarea.input{min-height:120px;resize:vertical;font-size:15px;font-weight:600;line-height:1.6;text-align:left}
+.linkbtn{all:unset;cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);text-decoration:underline}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:16px;padding:16px 18px;font-weight:800;font-size:16px;display:block;width:100%}
+.btn.primary{background:var(--ink);color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.actions{margin-top:14px}
+.preview{margin-top:16px}
+.preview canvas{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.preview p{margin-top:6px;font-size:12px;color:var(--faint);text-align:center}
+.saveimg{margin-top:14px;text-align:center}
+.saveimg img{width:100%;border-radius:14px;display:block;border:1.5px solid var(--ink)}
+.saveimg p{margin-top:8px;font-size:14px;font-weight:800}
+.note{font-size:13px;color:var(--faint);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--fg);color:#FFFFFF;border-radius:14px;padding:12px 16px;font-weight:800;font-size:14px;transition:transform .25s;z-index:20;max-width:calc(100% - 32px)}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint);line-height:1.7}
+[hidden]{display:none!important}
+@media (max-width:420px){.regions{grid-template-columns:1fr}.region{min-height:0}.ceil{grid-template-columns:96px 1fr}.two{grid-template-columns:1fr}}
+
+.pct{position:relative}.pct .input{padding-right:44px;text-align:right}
+.pct span{position:absolute;right:14px;bottom:16px;color:var(--muted);font-weight:700;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .field{border-bottom:none;padding-bottom:0;margin-top:0}
+.field.tight{margin-top:18px}
+.go{display:inline-block;margin-top:12px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--accent);padding-bottom:1px}
+.path{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:800}
+.path span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.path i{font-style:normal;color:var(--faint)}
+.dir{margin-top:16px;border-radius:16px;padding:16px 18px;background:var(--ink);color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.dir b{color:var(--accent);font-size:26px;letter-spacing:-0.04em;white-space:nowrap}
+.check{margin-top:16px;border-radius:16px;padding:16px 18px;font-weight:800;font-size:15px;line-height:1.55}
+.check.ok{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.check.no{background:#FFFFFF;border:2px dashed var(--ink)}
+.check small{display:block;font-weight:600;font-size:13px;margin-top:2px}
+.split{margin-top:18px}
+.split .bar2{display:flex;height:64px;border-radius:16px;overflow:hidden;border:2px solid var(--ink)}
+.split .bar2 div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:0}
+.split .bar2 .a{background:#E4E4DD}
+.split .bar2 .b{background:var(--accent);border-left:2px solid var(--ink)}
+.split .bar2 span{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.split .bar2 b{font-size:20px;font-weight:800;white-space:nowrap;letter-spacing:-0.04em}
+.split .bar2 .b span{color:var(--ink)}
+.split .eq{margin-top:10px;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.sentence{margin-top:16px;border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px;font-size:19px;font-weight:800;line-height:1.55;letter-spacing:-0.04em}
+.sentence .mk{padding:0 .1em}
+.gauge{margin-top:18px}
+.gauge .zones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.gauge .z{border-radius:14px;padding:12px 10px;background:var(--card2);border:1.5px solid var(--line);text-align:center}
+.gauge .z b{display:block;font-size:17px;font-weight:800}
+.gauge .z span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.gauge .z.on{background:var(--accent);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.gauge .z.on span{color:var(--ink)}
+.big{margin-top:6px;font-size:clamp(44px,13vw,64px);font-weight:800;letter-spacing:-0.05em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kline{font-size:14px;font-weight:800;color:var(--muted)}
+.caveat{margin-top:12px;font-size:13px;color:var(--muted);font-weight:600}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}.split .bar2 b{font-size:17px}}
+
+.wl{display:flex;flex-direction:column;gap:10px}
+.wd{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.wd>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px}
+.wd>button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.wd .tg{flex:none;font-size:12px;font-weight:800;color:var(--muted);background:var(--card2);border-radius:999px;padding:3px 9px}
+.wd .nm{flex:1;font-size:17px;font-weight:800}
+.wd .nm small{font-weight:600;color:var(--muted);font-size:13px;margin-left:4px}
+.wd .ar{flex:none;color:var(--faint);font-weight:800}
+.wd .bd{padding:0 16px 16px}
+.wd .df{font-size:16px;font-weight:700;margin-bottom:6px}
+.wd .mr{font-size:14px;color:var(--muted);margin-bottom:12px}
+.wd.unsure{border-color:#E0A800}
+.wd.known{border-color:var(--ink)}
+.mini{display:flex;gap:8px}
+.mini .chip{padding:8px 12px;font-size:14px}
+.dayh{font-size:14px;font-weight:800;color:var(--muted);margin:14px 0 2px}
+.prog{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:12px}
+.qz{display:flex;flex-direction:column;gap:14px}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.q .qh{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px}
+.q .qt{font-size:17px;font-weight:800;margin-bottom:12px;line-height:1.5}
+.q .op{display:flex;flex-direction:column;gap:8px}
+.q .op button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.45}
+.q .op button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.q .op button.ok{background:#E3FFE7;border-color:#0B8A1E}
+.q .op button.no{background:#FFECE8;border-color:#C0392B}
+.q .op button[disabled]{cursor:default}
+.q .fb{margin-top:12px;font-size:14px;line-height:1.6;background:var(--card2);border-radius:12px;padding:12px 14px}
+.q .fb b.r{color:#0B8A1E}.q .fb b.w{color:#C0392B}
+.score{font-size:clamp(40px,12vw,60px);font-weight:800;line-height:1}
+.wk{display:flex;flex-direction:column;gap:10px}
+.wk .ln{background:var(--card2);border-radius:12px;padding:12px 14px}
+.wk .ln p:first-child{font-size:13px;font-weight:800;color:var(--muted)}
+.wk .ln p:last-child{font-size:16px;font-weight:700}
+.wk .ln.none p:last-child{color:var(--faint);font-weight:600}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><span class="brand">MONEY FREE LAB</span><span class="day">DAY 15 / 3주차 복습</span></div></header>
+<main class="wrap" id="app"></main>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<footer><div class="wrap">© MONEY FREE LAB | 머니프리랩 제작<br>공부를 위한 복습이에요. 특정 은행이나 상품을 추천하지 않아요.<br>고른 답은 서버로 보내지 않고 이 기기에만 저장되며, 60일이 지나면 자동으로 지워져요.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const UA=navigator.userAgent||'';
+const IN_KAKAO=/KAKAOTALK/i.test(UA);
+const IN_APP=IN_KAKAO||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(UA);
+const pnum=v=>{if(v===''||v==null)return NaN;const n=Number(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:NaN};
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const today=()=>{const d=new Date();return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')};
+let tt;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function copyText(t){return new Promise(res=>{const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();res(ok)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>res(true),fb);else fb()})}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function openExternal(){const u=location.href.split('#')[0];if(IN_KAKAO){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);return}copyText(u).then(()=>toast('주소를 복사했어요. 크롬, 사파리 주소창에 붙여넣어 주세요'))}
+let resetArm=0;function confirmReset(){const now=Date.now();if(now-resetArm<4000){resetArm=0;return true}resetArm=now;toast('한 번 더 누르면 입력한 숫자가 모두 지워져요');return false}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+const FT=(w,s)=>`${w} ${s}px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif`;
+function inappBox(next){return IN_APP?`<div class="inapp"><b>📌 크롬, 사파리로 열면 더 편해요</b><p>${IN_KAKAO?'카카오톡':'앱'} 안에서는 입력한 숫자가 지워지기 쉽고, 이미지 저장도 잘 안 될 수 있어요.${next?' '+next:''}</p><button type="button" id="ext">크롬, 사파리로 열기</button></div>`:''}
+async function saveCanvas(cv,name,title){
+ if(IN_APP){$('saveimg').src=cv.toDataURL('image/png');$('saveimgbox').hidden=false;$('saveimgbox').scrollIntoView({behavior:'smooth',block:'center'});return}
+ cv.toBlob(async blob=>{if(!blob)return;const file=new File([blob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(UA)){try{await navigator.share({files:[file],title});return}catch(e){if(e&&e.name==='AbortError')return}}
+  dl(blob,name)},'image/png')}
+function loadKey(key,ttl){try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&Date.now()-r.saved<ttl)return r}catch(e){}return null}
+function saveKey(key,obj){obj.saved=Date.now();try{localStorage.setItem(key,JSON.stringify(obj))}catch(e){}}
+
+(function(){
+const KEY='mfl-flow15-v1',TTL=60*24*3600*1000;
+const D12=(loadKey('mfl-flow12-v1',TTL)||{}).out||null;
+const D13=(loadKey('mfl-flow13-v1',TTL)||{}).out||null;
+const D14=(loadKey('mfl-flow14-v1',TTL)||{}).out||null;
+
+const W=[{"id": "mkt", "d": 11, "t": "시장금리", "df": "은행이 돈을 빌려오는 값. 한국은행이 아니라 시장이 정해요.", "mr": "금융채, 코픽스, 그리고 그 바닥인 국고채까지 통틀어 시장금리라고 불러요."}, {"id": "pre", "d": 11, "t": "선반영", "df": "일이 생기기 전에 예상만으로 가격에 먼저 들어가는 것.", "mr": "2024년 10월 기준금리 인하 전, 금융채 5년물은 4월 말 3.93%에서 미리 내려와 있었어요."}, {"id": "bond", "d": 11, "t": "금융채", "df": "은행이 돈을 빌리려고 파는 채권. 금융채 5년물은 고정형, 주기형 주담대의 출발점이에요.", "mr": "5년 동안 금리를 고정해 주려면, 은행도 5년짜리로 빌려와야 해요.", "s": "은행채"}, {"id": "add", "d": 11, "t": "가산금리", "df": "출발점 금리 위에 은행이 얹는 몫.", "mr": "은행 비용, 떼일 위험, 은행 이익, 정부의 입김이 들어가요. 2024년 여름엔 정부 입김에 주담대 금리를 20번 넘게 올렸어요."}, {"id": "cyc", "d": 11, "t": "변동주기", "df": "내 대출 이자를 다시 계산하는 간격.", "mr": "6개월, 12개월, 주기형은 5년. 기준금리가 오늘 바뀌어도 내 이자는 다음 변동일에야 바뀌어요."}, {"id": "cofix", "d": 12, "t": "코픽스", "df": "은행 8곳이 돈을 모아 온 평균 비용. 변동형 주담대의 출발점이에요.", "mr": "은행연합회가 매달 15일쯤 발표해요. 2026년 11월 공시 신규 코픽스는 3.62%였어요.", "s": "COFIX, 자금조달비용지수"}, {"id": "cofix2", "d": 12, "t": "신규 코픽스, 신잔액 코픽스", "df": "신규는 지난달 새로 모은 돈, 신잔액은 지금까지 모아 둔 돈 전체의 평균 비용.", "mr": "2026년 10월 신규 3.62%, 신잔액 2.93%. 예전에 싸게 모은 돈이 섞인 신잔액은 천천히 움직여요."}, {"id": "disc", "d": 12, "t": "가감조정금리", "df": "은행이 깎아 주는 몫. 우대금리와 은행 재량 할인을 합친 값이에요.", "mr": "3.17% + 3.13% − 1.35% = 4.95%. 출발점 + 가산금리 − 가감조정금리가 내 대출금리예요."}, {"id": "pref", "d": 12, "t": "우대금리", "df": "급여이체, 카드 실적처럼 조건을 채우면 깎아 주는 금리.", "mr": "가감조정금리에 들어가는 대표적인 할인이에요. 조건은 은행마다 달라요."}, {"id": "ktb", "d": 13, "t": "국고채", "df": "나라가 돈을 빌리려고 파는 채권. 가장 싸게 빌려서 모든 금리의 바닥이에요.", "mr": "국고채 3년은 시장금리의 대표 선수예요. 2026년 1~5월, 기준금리는 그대로인데 2.94%에서 3.73%로 올랐어요."}, {"id": "supp", "d": 13, "t": "추경", "s": "추가경정예산", "df": "한 해 예산을 정한 뒤, 돈을 더 쓰려고 예산을 다시 짜는 것.", "mr": "더 쓰려면 국채를 더 찍어야 해서 금리를 밀어 올릴 수 있어요. 2020년 코로나 때는 네 번이나 했어요."}, {"id": "us10", "d": 13, "t": "미국 10년 국채금리", "df": "미국이 10년 동안 돈을 빌리는 값. 미국이 이자를 더 주면 우리 채권도 더 줘야 해요.", "mr": "2026년 2월 말 3.97%에서 9월 5% 돌파. 같은 달 우리 국고채 3년도 4%를 넘었어요."}, {"id": "swap", "d": 14, "t": "갈아타기", "df": "예금을 6개월만 넣고, 그때 금리로 다시 고르기. 오를 것 같을 때 써요.", "mr": "대신 6개월은 보통 1년보다 금리가 조금 낮아요. 그래서 (1년 − 6개월) × 2보다 더 올라야 이득이에요."}, {"id": "lock", "d": 14, "t": "묶어두기", "df": "지금 금리로 1년을 한 번에 넣기. 내릴 것 같을 때 써요.", "mr": "이미 든 예금을 중간에 깨면 중도해지 이율이 붙어 이자가 확 줄어요. 만기 때나 새로 넣을 때 골라요."}, {"id": "split", "d": 14, "t": "나눠담기", "df": "반은 묶어두기, 반은 갈아타기. 신호가 엇갈릴 때 써요.", "mr": "오르면 6개월짜리가, 내리면 1년짜리가 받쳐 줘요. 어느 쪽으로 가도 반은 맞아요."}, {"id": "fee", "d": 14, "t": "중도상환수수료", "df": "대출 받고 3년 안에 갚으면 붙는 수수료.", "mr": "2025년 개편 때 5대 은행 주담대 평균 0.65%. 은행마다 달라요. 아낄 이자가 수수료보다 클 때만 갈아타요."}, {"id": "ask", "d": 14, "t": "금리인하요구권", "df": "대출 받은 뒤 내 신용이 좋아지면, 금리를 낮춰 달라고 요구할 수 있는 권리.", "mr": "연소득 증가, 승진, 급여이체, 대출 일부 상환 때 신청해요. 은행은 10영업일 안에 결과와 이유를 알려 줘요."}];
+const WT=Object.fromEntries(W.map(w=>[w.id,w]));
+
+const Q=[
+{d:11,q:'변동주기 6개월짜리 변동금리 대출이 있어요. 오늘 기준금리가 내렸다면, 내 이자는 언제 바뀔까요?',o:['오늘 바로','다음 달 1일','대출 약정서에 적힌 다음 변동일','1년 뒤'],a:2,e:'기준금리가 오늘 바뀌어도, 내 이자는 약정서에 적힌 다음 변동일에야 바뀌어요.',w:['cyc']},
+{d:12,q:'은행은 <u>변동형</u> 주담대 금리를 정할 때, 어떤 금리 위에 은행 몫(가산금리)을 얹을까요?',o:['금융채 5년물','코픽스','미국 10년 국채금리','가감조정금리'],a:1,e:'변동형은 코픽스 위에, 고정형과 주기형은 금융채 5년물 위에 은행 몫을 얹어요. 한국은행 기준금리는 이 금리들을 움직이는 출발 신호예요.',w:['cofix','bond']},
+{d:12,q:'2026년 10월, 변동형 주담대는 0.14%p, 고정형은 0.02%p 올랐어요. 오른 폭이 다른 이유는?',o:['출발점이 달라서. 코픽스는 오르고 금융채 5년물은 내렸다','고정형에는 가산금리가 없어서','고정형 금리는 한국은행이 따로 정해서','변동형만 정부 입김을 받아서'],a:0,e:'변동형의 출발점인 코픽스는 한은의 인상을 따라 올랐고, 고정형의 출발점인 금융채 5년물은 주식시장이 흔들리며 안전한 채권으로 돈이 몰려 내렸어요.',w:['cofix','bond']},
+{d:12,q:'은행 공시에서 한 은행 주담대가 기준금리 3.50%, 가산금리 2.80%, 가감조정금리 1.10%예요. 평균 대출금리는?',o:['7.40%','6.30%','5.20%','1.70%'],a:2,e:'출발점 + 가산금리 − 가감조정금리 = 3.50 + 2.80 − 1.10 = 5.20%. 은행 몫은 2.80 − 1.10 = 1.70%예요.',w:['disc']},
+{d:12,q:'신규 코픽스를 따라가는 변동형 주담대가 있어요. 이번 달 신규 코픽스가 올랐다면, 내 이자는?',o:['오늘 바로 오른다','코픽스와는 상관없다','오히려 내려간다','다음 변동일에 오를 수 있다'],a:3,e:'코픽스는 변동형의 출발점이라, 오르면 내 금리도 따라 오를 수 있어요. 다만 실제로 바뀌는 건 약정서에 적힌 다음 변동일이에요.',w:['cofix','cyc']},
+{d:13,q:'국고채 금리가 모든 금리의 바닥인 이유는?',o:['나라는 떼일 걱정이 거의 없어서, 가장 싸게 빌리니까','한국은행이 국고채 금리를 정하니까','국고채는 사려는 사람이 없으니까','은행이 국고채에 은행 몫을 얹으니까'],a:0,e:'나라는 돈을 떼일 걱정이 거의 없어서 가장 싸게 빌려요. 그 위에 은행이 빌려오는 값, 맨 위에 내 대출금리가 쌓여요. 그래서 바닥이 움직이면 위 칸이 다 따라 움직여요.',w:['ktb']},
+{d:13,q:'물가가 크게 오를 것 같으면, 국고채 금리는?',o:['내려간다','그대로다','오를 수 있다','물가와는 상관없다'],a:2,e:'물가가 오르면 돌려받을 돈의 값어치가 줄어요. 그래서 나라에 돈을 빌려주는 쪽이 이자를 더 달라고 해서 국고채 금리가 올라요.',w:['ktb']},
+{d:13,q:'국고채 3년 금리가 기준금리보다 꽤 높아요. 시장은 앞으로 금리를 어느 쪽으로 보는 걸까요?',o:['“내린다” 쪽','“더 오른다” 쪽','“그대로” 쪽'],a:1,e:'시장이 금리가 더 오를 거라고 보면, 국고채 금리가 기준금리보다 먼저 올라가 있어요. 그래서 차이가 클수록 “더 오른다” 쪽이에요.',w:['ktb']},
+{d:14,q:'금리가 오를 것 같을 때, 맞게 짝지은 것은?',o:['예금은 묶어두기, 새 대출은 고정형 쪽','예금은 갈아타기, 새 대출은 변동형 쪽','예금은 갈아타기, 새 대출은 고정형 쪽','예금은 묶어두기, 새 대출은 변동형 쪽'],a:2,e:'예금은 6개월만 넣고 오른 금리로 갈아타고, 대출은 금리가 안 바뀌는 고정형으로 지금 금리를 묶어 두는 게 유리해요.',w:['swap','lock']},
+{d:14,q:'대출 받은 뒤 연봉이 오르고 신용점수도 올랐어요. 갈아타기 전에 먼저 해 볼 만한 것은?',o:['중도상환수수료 내고 바로 갈아타기','금리인하요구권 신청하기','다음 변동일까지 기다리기','예금을 깨서 대출 갚기'],a:1,e:'내 신용이 좋아지면 은행 몫이 줄어들 수 있어요. 은행은 10영업일 안에 받아들일지와 그 이유를 알려 줘요.',w:['ask']}
+];
+const HABIT={gap:'국고채 3년과 기준금리 차이',cofix:'신규 코픽스 방향',cyc:'내 대출의 다음 변동일',bank:'은행 대출금리와 대출 규제'};
+const DIRL={up:'더 오른다',flat:'그대로',down:'내린다'};
+const PLANL={short:'갈아타기',long:'묶어두기',half:'나눠담기'};
+
+const blank=()=>({v:1,open:{},mark:{},ans:{},habit:''});
+let S=Object.assign(blank(),loadKey(KEY,TTL)||{});
+function save(){saveKey(KEY,S)}
+const app=$('app');
+
+function shell(){return `
+<section class="hero">
+<h1 class="hero-title">3주차 금리<br><span class="mk">한 번에 복습</span></h1>
+<p class="hero-mission">DAY 15. 이번 주 금리 복습</p>
+<p class="hero-copy">단어 카드로 한 바퀴 돌고,<br>퀴즈 10문제로 확인해요.</p>
+<p class="hero-sub">이번 주 미션 기록이 이 기기에 있으면, 나의 3주차 한 장도 자동으로 채워져요.</p>
+<ul class="meta"><li>단어 카드 ${W.length}장</li><li>퀴즈 ${Q.length}문제</li><li>나의 3주차 한 장</li><li>마지막에 인증 이미지 1장 저장</li></ul>
+${inappBox('이번 주 미션 기록을 불러오려면 미션을 한 브라우저로 열어 주세요.')}
+</section>
+
+<section class="step" aria-labelledby="h1">
+<p class="eyebrow">STEP 01 · 단어 카드</p><h2 id="h1">이번 주 단어 ${W.length}개</h2>
+<p class="lead">단어를 누르면 뜻이 펼쳐져요. 다 펼쳐 보고, 아는지 헷갈리는지 하나씩 표시해요. 헷갈린 단어는 인증 이미지에 같이 들어가요. 종이로 하고 싶다면 맨 아래 '자료 받기'에서 인쇄용 PDF를 받아요.</p>
+<div class="card"><div class="prog" id="wprog"></div><div id="wlist"></div></div>
+</section>
+
+<section class="step" aria-labelledby="h2">
+<p class="eyebrow">STEP 02 · 퀴즈</p><h2 id="h2">퀴즈 ${Q.length}문제</h2>
+<p class="lead">하나 고르면 바로 정답과 풀이가 나와요. 다 풀면 점수가 나와요.</p>
+<div class="qz" id="qz"></div>
+<div class="card" id="qsum" style="margin-top:14px"></div>
+</section>
+
+<section class="step" aria-labelledby="h3">
+<p class="eyebrow">STEP 03 · 나의 3주차 한 장</p><h2 id="h3">이번 주 미션을 한 장으로</h2>
+<p class="lead">DAY 12, 13, 14 미션에서 넣은 내 숫자를 불러와요. 마지막으로, 다음에 금리 뉴스가 뜨면 제일 먼저 볼 것 하나를 골라요.</p>
+<div class="card"><div class="wk" id="wk"></div>
+<p class="label" style="margin-top:20px">금리 뉴스가 뜨면, 나는 제일 먼저</p>
+<div id="habit" style="margin-top:8px;display:flex;flex-direction:column;gap:8px"></div>
+<div id="habitOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="step" aria-labelledby="h4">
+<p class="eyebrow">인증</p><h2 id="h4">인증 이미지 1장</h2>
+<p class="lead">아래 인증 이미지를 저장해서 미션방에 1장만 올려주시면 돼요.</p>
+<div class="card">
+<div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1540" aria-label="인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
+<div class="actions"><button type="button" class="btn primary" id="dl">인증 이미지 저장 ↓</button></div>
+<div class="saveimg" id="saveimgbox" hidden><img id="saveimg" alt="저장용 인증 이미지"><p>이미지를 길게 눌러 저장해 주세요</p></div>
+</div>
+<p class="note" style="margin-top:20px"><button type="button" class="linkbtn" id="reset">처음부터 다시 하기 (고른 답 삭제)</button></p>
+</section>
+
+<section class="step" aria-labelledby="h5">
+<p class="eyebrow">자료 받기</p><h2 id="h5">인쇄용 단어 복습</h2>
+<div class="card" style="display:flex;flex-direction:column;gap:10px">
+<a class="btn" href="week3-words.pdf" download="MONEY_FREE_LAB_3주차_단어복습.pdf" style="text-decoration:none;border:1.5px solid var(--ink)">3주차 단어 복습 PDF<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">핵심 단어 17개 + 복습 퀴즈 16문제, 인쇄와 아이패드용 7쪽</small></a>
+</div>
+</section>`}
+
+const answered=()=>Q.filter((_,i)=>S.ans[i]!=null).length;
+const correct=()=>Q.filter((q,i)=>S.ans[i]===q.a).length;
+function unsureList(){const set=new Set(W.filter(w=>S.mark[w.id]==='no').map(w=>w.id));Q.forEach((q,i)=>{if(S.ans[i]!=null&&S.ans[i]!==q.a)q.w.forEach(id=>set.add(id))});return W.filter(w=>set.has(w.id))}
+
+function renderWords(){
+ let h='',last=0;
+ W.forEach(w=>{if(w.d!==last){h+=`<p class="dayh">DAY ${w.d}</p>`;last=w.d}
+  const op=!!S.open[w.id],m=S.mark[w.id]||'';
+  h+=`<div class="wd ${m==='yes'?'known':m==='no'?'unsure':''}"><button type="button" data-w="${w.id}" aria-expanded="${op}"><span class="tg">DAY ${w.d}</span><span class="nm">${esc(w.t)}${w.s?`<small>${esc(w.s)}</small>`:''}</span><span class="ar">${op?'−':'+'}</span></button>${op?`<div class="bd"><p class="df">${esc(w.df)}</p><p class="mr">${esc(w.mr)}</p><div class="mini"><button type="button" class="chip" data-m="${w.id}:yes" aria-pressed="${m==='yes'}">알아요</button><button type="button" class="chip" data-m="${w.id}:no" aria-pressed="${m==='no'}">헷갈려요</button></div></div>`:''}</div>`});
+ $('wlist').innerHTML=`<div class="wl">${h}</div>`;
+ const seen=W.filter(w=>S.open[w.id]).length,no=W.filter(w=>S.mark[w.id]==='no').length,yes=W.filter(w=>S.mark[w.id]==='yes').length;
+ $('wprog').innerHTML=`<span>펼쳐 본 단어 ${seen} / ${W.length}</span><span>알아요 ${yes} · 헷갈려요 ${no}</span>`.replace(' · ',', ');
+}
+function renderQuiz(){
+ $('qz').innerHTML=Q.map((q,i)=>{const p=S.ans[i],done=p!=null;
+  return `<div class="q"><p class="qh">Q${i+1} · DAY ${q.d}</p><p class="qt">${q.q}</p><div class="op">${q.o.map((o,j)=>`<button type="button" data-q="${i}:${j}" ${done?'disabled':''} class="${done&&j===q.a?'ok':done&&j===p?'no':''}">${done&&j===q.a?'✓ ':done&&j===p?'✗ ':''}${esc(o)}</button>`).join('')}</div>${done?`<div class="fb">${p===q.a?'<b class="r">정답이에요.</b>':'<b class="w">아쉬워요.</b>'} ${esc(q.e)}<br><span style="color:var(--muted)">관련 단어: ${q.w.map(id=>WT[id].t).join(', ')}</span></div>`:''}</div>`}).join('');
+ const n=answered(),c=correct();
+ $('qsum').innerHTML=n<Q.length?`<p class="kline">${n} / ${Q.length}문제 풀었어요</p><p class="help" style="margin-top:6px">다 풀면 점수가 여기에 나와요.</p>`
+  :`<p class="kline">내 점수</p><p class="score">${c} <span style="font-size:.5em;color:var(--muted)">/ ${Q.length}</span></p><p style="margin-top:10px;font-weight:700">${c===Q.length?'이번 주 금리, 완벽하게 따라오셨어요.':c>=9?'거의 다 잡았어요. 틀린 문제 풀이만 한 번 더 읽어 봐요.':c>=6?'절반 넘게 맞혔어요. 틀린 문제의 관련 단어를 STEP 01에서 다시 펼쳐 봐요.':'헷갈리는 게 당연한 주였어요. 틀린 문제의 관련 단어부터 다시 봐요.'}</p><div class="actions"><button type="button" class="btn" id="retry">퀴즈 다시 풀기</button></div>`;
+}
+function weekLines(){
+ const L=[];
+ L.push({h:'DAY 12 · 내 대출금리의 출발점',t:D12?`${D12.bank||'내 은행'} 주담대는 출발점 ${f2(D12.base)}%에 은행 몫 ${f2(D12.share)}%`:null});
+ L.push({h:'DAY 13 · 시장의 생각',t:D13?`국고채 3년 − 기준금리 = ${(D13.diff>0?'+':D13.diff<0?'−':'')+f2(Math.abs(D13.diff))}%p, “${DIRL[D13.verdict]||''}” 쪽`:null});
+ L.push({h:'DAY 14 · 내 작전',t:D14?`예금은 “${PLANL[D14.plan]||''}”로`:null});
+ return L}
+function renderWeek(){
+ $('wk').innerHTML=weekLines().map(l=>`<div class="ln ${l.t?'':'none'}"><p>${l.h}</p><p>${l.t?esc(l.t):'이 기기에 미션 기록이 없어요'}</p></div>`).join('')+(weekLines().some(l=>!l.t)?`<p class="help">기록이 없는 날은 비워 둬도 괜찮아요. 미션을 다른 휴대폰이나 브라우저에서 했다면 그 브라우저로 열면 불러와요.</p>`:'');
+ $('habit').innerHTML=Object.keys(HABIT).map(k=>`<button type="button" class="chip" style="width:100%" data-h="${k}" aria-pressed="${S.habit===k}">${HABIT[k]}</button>`).join('');
+ $('habitOut').innerHTML=S.habit?`<div class="sentence" style="margin-top:16px">금리 뉴스가 뜨면, 나는 <span class="mk">${HABIT[S.habit]}</span>부터 본다.</div>`:'';
+}
+function render(){app.innerHTML=shell();renderWords();renderQuiz();renderWeek();bind();drawSoon()}
+function bind(){
+ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.w){const id=b.dataset.w;S.open[id]=!S.open[id];save();renderWords();drawSoon();return}
+  if(b.dataset.m){const [id,v]=b.dataset.m.split(':');S.mark[id]=S.mark[id]===v?'':v;save();renderWords();drawSoon();return}
+  if(b.dataset.q){const [i,j]=b.dataset.q.split(':').map(Number);if(S.ans[i]!=null)return;S.ans[i]=j;save();renderQuiz();drawSoon();
+   if(answered()===Q.length)setTimeout(()=>$('qsum').scrollIntoView({behavior:'smooth',block:'center'}),80);return}
+  if(b.id==='retry'){S.ans={};save();renderQuiz();drawSoon();$('qz').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.h){S.habit=S.habit===b.dataset.h?'':b.dataset.h;save();renderWeek();drawSoon();return}
+  if(b.id==='dl'){draw().then(()=>saveCanvas($('cv'),'MFL_DAY15_'+today().replace(/\./g,'')+'.png','DAY 15 인증'));return}
+  if(b.id==='reset'){if(!confirmReset())return;S=blank();save();render();window.scrollTo({top:0,behavior:'smooth'});toast('처음 상태로 돌렸어요');return}
+  if(b.id==='ext'){openExternal();return}
+ })}
+
+let dt;function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,150)}
+function wrapText(c,t,x,y,maxW,lh){const words=t.split(' ');let line='',yy=y;for(const w of words){const test=line?line+' '+w:w;if(c.measureText(test).width>maxW&&line){c.fillText(line,x,yy);line=w;yy+=lh}else line=test}if(line)c.fillText(line,x,yy);return yy}
+async function draw(){
+ const cv=$('cv');if(!cv)return;const c=cv.getContext('2d');try{await Promise.all([document.fonts.load(FT(800,40)),document.fonts.load(FT(600,30))])}catch(e){}
+ const U=unsureList();const ul=U.slice(0,6);const uh=ul.length?120+Math.ceil(ul.length/2)*64:170;
+ const Wd=1080,P=72,H=280+280+uh+30+400+180+120;if(cv.height!==H)cv.height=H;const LS=v=>{if('letterSpacing' in c)c.letterSpacing=v};
+ c.fillStyle='#F5F5F0';c.fillRect(0,0,Wd,H);c.textBaseline='alphabetic';LS('-1px');
+ c.fillStyle='#0B0B0B';c.font=FT(800,26);c.fillText('MONEY FREE LAB',P,96);
+ c.fillStyle='#5F5F59';c.font=FT(700,26);c.textAlign='right';c.fillText('DAY 15  ·  '+today(),Wd-P,96);c.textAlign='left';
+ c.fillStyle='#0B0B0B';c.font=FT(800,64);c.fillText('3주차 금리 복습',P,196);
+ c.fillStyle='#14FA32';c.fillRect(P,222,170,10);
+ let y=280;
+ const card=(h)=>{c.fillStyle='#FFFFFF';rr(c,P,y,Wd-2*P,h,28);c.fill()};
+ const head=(n,t)=>{c.fillStyle='#8C8C85';c.font=FT(800,24);c.fillText(n+'  '+t,P+40,y+56)};
+ // 01 quiz
+ const n=answered(),cr=correct();card(250);head('01','퀴즈 점수');
+ c.fillStyle='#0B0B0B';c.font=FT(800,96);const sc=n<Q.length?n+'':cr+'';c.fillText(sc,P+40,y+176);const sw=c.measureText(sc).width;
+ c.fillStyle='#8C8C85';c.font=FT(800,44);c.fillText(n<Q.length?' / '+Q.length+' 풀었어요':' / '+Q.length,P+40+sw,y+176);
+ const bx=P+40,bw=Wd-2*P-80,by=y+206;c.fillStyle='#EAEAE3';rr(c,bx,by,bw,14,7);c.fill();
+ const fr=n<Q.length?n/Q.length:cr/Q.length;if(fr>0){c.fillStyle='#14FA32';rr(c,bx,by,Math.max(14,bw*fr),14,7);c.fill()}
+ y+=280;
+ // 02 unsure
+ card(uh);head('02','다시 볼 단어');
+ if(!ul.length){c.fillStyle='#5F5F59';c.font=FT(700,32);c.fillText(n||Object.keys(S.mark).length?'헷갈린 단어가 없어요':'단어 카드와 퀴즈를 하면 채워져요',P+40,y+124)}
+ else{c.font=FT(800,30);ul.forEach((w,i)=>{const cx=P+40+(i%2)*((Wd-2*P-80)/2+0),cy=y+90+Math.floor(i/2)*64;const lw=(Wd-2*P-100)/2;c.fillStyle='#F5F5F0';rr(c,cx,cy,lw,50,25);c.fill();c.fillStyle='#0B0B0B';let t=w.t;while(c.measureText(t).width>lw-40&&t.length>2)t=t.slice(0,-1);if(t!==w.t)t=t.slice(0,-1)+'…';c.fillText(t,cx+22,cy+36)});
+  if(U.length>6){c.fillStyle='#8C8C85';c.font=FT(700,24);c.textAlign='right';c.fillText('외 '+(U.length-6)+'개',Wd-P-40,y+56);c.textAlign='left'}}
+ y+=uh+30;
+ // 03 week
+ const L=weekLines();card(370);head('03','나의 3주차 한 장');
+ L.forEach((l,i)=>{const ly=y+112+i*86;c.fillStyle='#8C8C85';c.font=FT(800,22);c.fillText(l.h,P+40,ly);c.fillStyle=l.t?'#111111':'#AAAAA3';c.font=FT(l.t?700:600,30);let t=l.t||'기록 없음';while(c.measureText(t).width>Wd-2*P-80&&t.length>4)t=t.slice(0,-2)+'…';c.fillText(t,P+40,ly+42)});
+ y+=400;
+ // 04 habit
+ c.fillStyle='#111111';rr(c,P,y,Wd-2*P,180,28);c.fill();
+ c.fillStyle='#14FA32';c.font=FT(800,24);c.fillText('04  금리 뉴스가 뜨면',P+40,y+56);
+ c.fillStyle='#FFFFFF';c.font=FT(800,38);c.fillText(S.habit?'나는 “'+HABIT[S.habit]+'”부터 본다.':'제일 먼저 볼 것을 골라 주세요',P+40,y+124);
+ c.fillStyle='#8C8C85';c.font=FT(600,22);c.fillText('공부를 위한 복습 · 은행, 상품 추천 아님',P,H-56);c.textAlign='right';c.font=FT(800,22);c.fillText('MONEY FREE LAB',Wd-P,H-56);c.textAlign='left';
+}
+render();
+})();
+</script>
+</body>
+</html>

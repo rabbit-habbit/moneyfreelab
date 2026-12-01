@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F0">
+<meta name="description" content="머니프리랩 경제흐름반 DAY 14 미션 — 시장 방향과 내 예금 금리로 내 작전 한 줄을 세워요.">
+<title>MONEY FREE LAB · DAY 14 금리, 내 편으로 만들기</title>
+<style>
+
+@font-face{font-family:"Pretendard Variable";src:url("PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+:root{
+  --bg:#F5F5F0;--card:#FFFFFF;--card2:#F5F5F0;--accent:#14FA32;--ink:#0B0B0B;
+  --fg:#111111;--muted:#5F5F59;--line:#DDDDD6;--faint:#8C8C85;--bar:#CBCBC4;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;letter-spacing:-0.035em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding-inline:20px}
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.brand{font-weight:800;font-size:15px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.5px var(--ink)}
+.day{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.hero{padding-block:44px 8px}
+.hero-title{font-size:clamp(38px,11vw,68px);font-weight:800;letter-spacing:-0.06em;line-height:.98}
+.mk{background:linear-gradient(transparent 58%,var(--accent) 58%,var(--accent) 92%,transparent 92%);padding:0 .04em}
+.hero-mission{margin-top:16px;font-size:15px;font-weight:800;color:var(--muted)}
+.hero-copy{margin-top:10px;font-size:clamp(19px,5vw,24px);font-weight:800;line-height:1.4;letter-spacing:-0.045em}
+.hero-sub{margin-top:8px;color:var(--muted);font-size:15px}
+.meta{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.meta li{font-size:13px;font-weight:600;color:var(--muted);background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:5px 12px;letter-spacing:-0.01em}
+.inapp{margin-top:16px;background:#FFFFFF;border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55}
+.inapp b{display:block;font-size:15px}
+.inapp p{margin-top:6px;font-weight:600}
+.inapp button{all:unset;cursor:pointer;margin-top:10px;display:inline-block;background:var(--ink);color:var(--accent);border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px}
+
+section.step{padding-top:36px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;color:var(--ink);background:var(--accent);border-radius:999px;padding:3px 11px;letter-spacing:0}
+.step h2{margin-top:8px;font-size:24px;font-weight:800;letter-spacing:-0.045em;line-height:1.35}
+.lead{margin-top:6px;color:var(--muted);font-size:15px}
+.howto{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.6}
+.howto b{color:var(--fg)}
+.fill{all:unset;cursor:pointer;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:3px}
+.card{background:var(--card);border:1px solid #E6E6E0;border-radius:20px;padding:20px;margin-top:14px}
+.field+.field{margin-top:26px}
+.field{border-bottom:1px solid #EFEFEA;padding-bottom:22px}
+.field:last-child{border-bottom:none;padding-bottom:0}
+.label{font-size:15px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.label small{font-weight:600;color:var(--muted);font-size:12px}
+.input{margin-top:10px;width:100%;background:var(--card2);border:1.5px solid #E2E2DC;border-radius:14px;padding:14px 14px;font-size:18px;font-weight:700;outline:none;transition:border-color .15s;min-height:54px}
+.input:focus{border-color:var(--ink)}
+.input::placeholder{color:#A3A39C;font-weight:500}
+.money{position:relative}.money .input{padding-right:52px;text-align:right}
+.money span{position:absolute;right:14px;bottom:16px;color:var(--muted);font-weight:700;font-size:15px}
+.read{margin-top:6px;text-align:right;font-size:14px;font-weight:800;min-height:1.4em;font-variant-numeric:tabular-nums}
+.help{margin-top:8px;font-size:13px;color:var(--muted)}
+.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.region{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 11px;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.region b{font-size:16px;font-weight:800;line-height:1.3}
+.region span{font-size:12px;color:var(--muted);font-weight:600;line-height:1.45}
+.region[aria-pressed="true"]{background:var(--accent);border-color:var(--ink);color:var(--ink)}
+.region[aria-pressed="true"] span{color:var(--ink)}
+.region:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.toggle{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.toggle input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.toggle span{font-size:16px;font-weight:800;display:flex;flex-direction:column}
+.toggle small{font-size:13px;font-weight:600;color:var(--muted)}
+.more{margin-top:26px;border-top:1px solid #EFEFEA;padding-top:18px}
+.more summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .field{border-bottom:none;padding-bottom:0}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--accent)}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip.off{opacity:.45}
+
+.empty{color:var(--muted);font-size:15px;text-align:center;padding:22px 0;font-weight:600}
+.ceil{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:10px 0}
+.ceil .nm b{display:block;font-size:19px;font-weight:800;letter-spacing:-0.04em;line-height:1.25}
+.ceil .nm span{display:block;font-size:12px;color:var(--muted);font-weight:600;line-height:1.4;margin-top:2px}
+.track{position:relative;height:46px;background:#EDEDE7;border-radius:14px;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:14px;display:flex;align-items:center;padding-left:14px;font-style:normal;font-weight:800;font-size:17px;white-space:nowrap;transition:width .3s;min-width:86px}
+.track.low i{background:var(--accent);box-shadow:inset 0 0 0 2px var(--ink)}
+.track .tag{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--ink);color:var(--accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.limit{margin-top:18px;border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px}
+.limit .k{font-size:14px;font-weight:800;color:var(--muted)}
+.limit .v{margin-top:4px;font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:-0.05em;line-height:1.1}
+.limit .s{margin-top:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.explain{margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.7}
+.explain b{color:var(--fg)}
+.explain .t{font-weight:800;color:var(--fg);margin-bottom:4px}
+.rows .r{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;color:var(--muted);padding:6px 0;font-variant-numeric:tabular-nums}
+.rows .r b{color:var(--fg);font-weight:800}
+.rows .r.sum{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px;font-size:17px;color:var(--fg)}
+.gapbar{margin-top:14px;border-radius:16px;padding:16px 18px;background:var(--ink);color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.gapbar b{color:var(--accent);font-size:24px;letter-spacing:-0.04em;white-space:nowrap}
+.gapbar.ok{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.gapbar.ok b{color:var(--ink)}
+.pay{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pay span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.pay b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.04em;margin-top:2px;font-variant-numeric:tabular-nums}
+.budget .k{font-size:14px;font-weight:800;color:var(--muted)}
+.budget .v{margin-top:4px;font-size:clamp(34px,10vw,48px);font-weight:800;letter-spacing:-0.05em;line-height:1.15}
+.budget .s{margin-top:10px;font-size:15px;font-weight:700;color:var(--muted)}
+.budget .s b{color:var(--fg)}
+.tips{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.8}
+.tips .t{font-weight:800;color:var(--fg)}
+.pol{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid #EFEFEA}
+.pol:last-of-type{border-bottom:none}
+.pol b{font-size:16px;font-weight:800}
+.pol .d{grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:600}
+.pol .go{grid-column:1/-1;justify-self:start;font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
+.pol .why{grid-column:1/-1;font-size:13.5px;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.yes{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pill.no{background:#EDEDE7;color:var(--muted)}
+.mask{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+.mask input{width:20px;height:20px;accent-color:var(--accent)}
+textarea.input{min-height:120px;resize:vertical;font-size:15px;font-weight:600;line-height:1.6;text-align:left}
+.linkbtn{all:unset;cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);text-decoration:underline}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:16px;padding:16px 18px;font-weight:800;font-size:16px;display:block;width:100%}
+.btn.primary{background:var(--ink);color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.actions{margin-top:14px}
+.preview{margin-top:16px}
+.preview canvas{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.preview p{margin-top:6px;font-size:12px;color:var(--faint);text-align:center}
+.saveimg{margin-top:14px;text-align:center}
+.saveimg img{width:100%;border-radius:14px;display:block;border:1.5px solid var(--ink)}
+.saveimg p{margin-top:8px;font-size:14px;font-weight:800}
+.note{font-size:13px;color:var(--faint);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--fg);color:#FFFFFF;border-radius:14px;padding:12px 16px;font-weight:800;font-size:14px;transition:transform .25s;z-index:20;max-width:calc(100% - 32px)}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint);line-height:1.7}
+[hidden]{display:none!important}
+@media (max-width:420px){.regions{grid-template-columns:1fr}.region{min-height:0}.ceil{grid-template-columns:96px 1fr}.two{grid-template-columns:1fr}}
+
+.pct{position:relative}.pct .input{padding-right:44px;text-align:right}
+.pct span{position:absolute;right:14px;bottom:16px;color:var(--muted);font-weight:700;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .field{border-bottom:none;padding-bottom:0;margin-top:0}
+.field.tight{margin-top:18px}
+.go{display:inline-block;margin-top:12px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--accent);padding-bottom:1px}
+.path{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:800}
+.path span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.path i{font-style:normal;color:var(--faint)}
+.dir{margin-top:16px;border-radius:16px;padding:16px 18px;background:var(--ink);color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.dir b{color:var(--accent);font-size:26px;letter-spacing:-0.04em;white-space:nowrap}
+.check{margin-top:16px;border-radius:16px;padding:16px 18px;font-weight:800;font-size:15px;line-height:1.55}
+.check.ok{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.check.no{background:#FFFFFF;border:2px dashed var(--ink)}
+.check small{display:block;font-weight:600;font-size:13px;margin-top:2px}
+.split{margin-top:18px}
+.split .bar2{display:flex;height:64px;border-radius:16px;overflow:hidden;border:2px solid var(--ink)}
+.split .bar2 div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:0}
+.split .bar2 .a{background:#E4E4DD}
+.split .bar2 .b{background:var(--accent);border-left:2px solid var(--ink)}
+.split .bar2 span{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.split .bar2 b{font-size:20px;font-weight:800;white-space:nowrap;letter-spacing:-0.04em}
+.split .bar2 .b span{color:var(--ink)}
+.split .eq{margin-top:10px;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.sentence{margin-top:16px;border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px;font-size:19px;font-weight:800;line-height:1.55;letter-spacing:-0.04em}
+.sentence .mk{padding:0 .1em}
+.gauge{margin-top:18px}
+.gauge .zones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.gauge .z{border-radius:14px;padding:12px 10px;background:var(--card2);border:1.5px solid var(--line);text-align:center}
+.gauge .z b{display:block;font-size:17px;font-weight:800}
+.gauge .z span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.gauge .z.on{background:var(--accent);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.gauge .z.on span{color:var(--ink)}
+.big{margin-top:6px;font-size:clamp(44px,13vw,64px);font-weight:800;letter-spacing:-0.05em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kline{font-size:14px;font-weight:800;color:var(--muted)}
+.caveat{margin-top:12px;font-size:13px;color:var(--muted);font-weight:600}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}.split .bar2 b{font-size:17px}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><span class="brand">MONEY FREE LAB</span><span class="day">DAY 14 / 내 작전 세우기</span></div></header>
+<main class="wrap" id="app"></main>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<footer><div class="wrap">© MONEY FREE LAB | 머니프리랩 제작<br>공부를 위한 연습이에요. 특정 은행이나 상품을 추천하지 않으며, 실제로 넣기 전엔 상품 조건을 꼭 확인하세요.<br>입력한 숫자는 서버로 보내지 않고 이 기기에만 저장되며, 60일이 지나면 자동으로 지워져요.</div></footer>
+<datalist id="banks"><option value="KB국민은행"><option value="신한은행"><option value="하나은행"><option value="우리은행"><option value="NH농협은행"><option value="IBK기업은행"><option value="SC제일은행"><option value="카카오뱅크"><option value="케이뱅크"><option value="토스뱅크"><option value="iM뱅크"><option value="부산은행"><option value="경남은행"><option value="광주은행"><option value="전북은행"><option value="제주은행"><option value="수협은행"></datalist>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const UA=navigator.userAgent||'';
+const IN_KAKAO=/KAKAOTALK/i.test(UA);
+const IN_APP=IN_KAKAO||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(UA);
+const pnum=v=>{if(v===''||v==null)return NaN;const n=Number(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:NaN};
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const today=()=>{const d=new Date();return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')};
+let tt;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function copyText(t){return new Promise(res=>{const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();res(ok)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>res(true),fb);else fb()})}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function openExternal(){const u=location.href.split('#')[0];if(IN_KAKAO){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);return}copyText(u).then(()=>toast('주소를 복사했어요. 크롬, 사파리 주소창에 붙여넣어 주세요'))}
+let resetArm=0;function confirmReset(){const now=Date.now();if(now-resetArm<4000){resetArm=0;return true}resetArm=now;toast('한 번 더 누르면 입력한 숫자가 모두 지워져요');return false}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+const FT=(w,s)=>`${w} ${s}px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif`;
+function inappBox(next){return IN_APP?`<div class="inapp"><b>📌 크롬, 사파리로 열면 더 편해요</b><p>${IN_KAKAO?'카카오톡':'앱'} 안에서는 입력한 숫자가 지워지기 쉽고, 이미지 저장도 잘 안 될 수 있어요.${next?' '+next:''}</p><button type="button" id="ext">크롬, 사파리로 열기</button></div>`:''}
+async function saveCanvas(cv,name,title){
+ if(IN_APP){$('saveimg').src=cv.toDataURL('image/png');$('saveimgbox').hidden=false;$('saveimgbox').scrollIntoView({behavior:'smooth',block:'center'});return}
+ cv.toBlob(async blob=>{if(!blob)return;const file=new File([blob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(UA)){try{await navigator.share({files:[file],title});return}catch(e){if(e&&e.name==='AbortError')return}}
+  dl(blob,name)},'image/png')}
+function loadKey(key,ttl){try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&Date.now()-r.saved<ttl)return r}catch(e){}return null}
+function saveKey(key,obj){obj.saved=Date.now();try{localStorage.setItem(key,JSON.stringify(obj))}catch(e){}}
+
+(function(){
+const KEY='mfl-flow14-v1',TTL=60*24*3600*1000;
+const D13=(loadKey('mfl-flow13-v1',TTL)||{}).out||null;
+const D12=(loadKey('mfl-flow12-v1',TTL)||{}).out||null;
+const blank=()=>({v:1,bank:(D12&&D12.bank)||'',m6:'',y1:'',amt:'1000',move:(D13&&D13.diff>=0.375)?0.5:0.25,qBE:'',dir:D13?D13.verdict:'',dirManual:false,plan:'',why:''});
+let S=Object.assign(blank(),loadKey(KEY,TTL)||{});
+if(D13&&!S.dirManual)S.dir=D13.verdict;
+const DIR={up:'더 오른다',flat:'그대로',down:'내린다'};
+const SUG={up:'short',flat:'half',down:'long'};
+const okWhy=(w,p,d)=>w==='dir'?p===SUG[d]:w==='safe'?p==='half':w==='contra'?(p!=='half'&&p!==SUG[d]):w==='small'?p==='long':w==='soon'?p==='short':false;
+const link=()=>S.plan===SUG[S.dir]?'쪽이니,':'쪽이지만,';
+const PLAN={short:{n:'갈아타기',d:'6개월만 넣고, 오르면 갈아타기',s:'“갈아타기”로 가겠다.'},long:{n:'묶어두기',d:'지금 금리로 1년 묶어두기',s:'“묶어두기”로 가겠다.'},half:{n:'나눠담기',d:'반은 묶어두고, 반은 갈아타기',s:'“나눠담기”로 가겠다.'}};
+function calc(){const a=pnum(S.m6),b=pnum(S.y1);const ok=!isNaN(a)&&!isNaN(b)&&a>0&&b>0;const g=ok?Math.round((b-a)*100)/100:0;return {a,b,ok,g}}
+function sim(){const R=calc(),A=pnum(S.amt);if(!R.ok||!(A>0))return null;const m=S.move,a=R.a,b=R.b,W=A*10000;
+ const half=r=>W*r/100/2;const res={up:{},down:{}};
+ for(const [k,dv] of [['up',m],['down',-m]]){const a2=Math.max(0,a+dv);res[k].short=half(a)+half(a2);res[k].long=W*b/100;res[k].half=(half(a)+half(a2))/2+W*b/100/2}
+ const best=k=>['short','long','half'].reduce((x,y)=>res[k][y]>res[k][x]?y:x,'short');
+ const worst=k=>['short','long','half'].reduce((x,y)=>res[k][y]<res[k][x]?y:x,'short');
+ const be=Math.max(0,Math.round(2*(b-a)*100)/100);const beIdx=be<=0.15?0:be<=0.375?1:be<=0.75?2:3;
+ return {a,b,res,bestUp:best('up'),bestDown:best('down'),worstUp:worst('up'),worstDown:worst('down'),A,be,beIdx,gap:Math.round((b-a)*100)/100}}
+const BE=['0.1%p 이하','0.25%p 정도','0.5%p 정도','1%p 이상'];
+const sman=v=>Math.abs(v)<1?'같아요':man(Math.abs(v))+(v>0?' 더':' 덜');
+const WHY={dir:'시장 방향을 따라서',contra:'시장 예상이 빗나갈 것 같아서',safe:'예상이 빗나가도 손해를 줄이려고',small:'갈아타도 더 받는 이자가 적어서',soon:'곧 쓸 돈이라서'};
+const won=v=>Math.round(v/1000)*1000;const man=v=>{const x=won(v);return x>=10000?(Math.round(x/1000)/10).toLocaleString('ko-KR')+'만 원':x.toLocaleString('ko-KR')+'원'};
+function save(){const R=calc();S.out=R.ok&&S.dir&&S.plan?{bank:S.bank,m6:R.a,y1:R.b,dir:S.dir,plan:S.plan,why:S.why}:null;saveKey(KEY,S)}
+const bankName=()=>(S.bank||'').trim()||'내 은행';
+const app=$('app');
+const pf=(id,label,ph,small)=>`<div class="field"><label class="label" for="f-${id}">${label}${small?` <small>${small}</small>`:''}</label><div class="pct"><input id="f-${id}" class="input" inputmode="decimal" data-f="${id}" value="${esc(S[id])}" placeholder="${ph}" autocomplete="off"><span>%</span></div></div>`;
+function shell(){return `
+<section class="hero">
+<h1 class="hero-title">내 금리 작전<br><span class="mk">한 줄 세우기</span></h1>
+<p class="hero-mission">DAY 14. 금리, 내 편으로 만들기</p>
+<p class="hero-copy">시장 방향과 내 예금 금리로<br>내 돈을 어떻게 넣을지 정해요.</p>
+<p class="hero-sub">대출이 없어도 괜찮아요. 다음에 목돈이 생기면 이렇게 고르겠다, 하는 연습이에요.</p>
+<ul class="meta"><li>내 은행 앱</li><li>숫자 2개 + 넣을 돈</li><li>작전 시뮬레이션</li><li>마지막에 인증 이미지 1장 저장</li></ul>
+${inappBox('어제 미션의 판단을 불러오려면 어제와 같은 브라우저로 열어 주세요.')}
+</section>
+
+<section class="step" aria-labelledby="h1">
+<p class="eyebrow">STEP 01 · 예금 금리 두 개</p><h2 id="h1">내 은행 정기예금, 기간별 금리</h2>
+<p class="lead">은행 앱 → 예금 → 대표 정기예금 하나 → 상품 안내의 기간별 금리에서 찾아요.</p>
+<div class="card">
+<div class="field"><label class="label" for="f-bank">은행 이름 ${D12&&D12.bank?'<small>DAY 12에서 불러왔어요</small>':''}</label><input id="f-bank" class="input" list="banks" data-f="bank" value="${esc(S.bank)}" placeholder="예: KB국민은행" autocomplete="off" style="text-align:left"></div>
+<div class="grid2" style="margin-top:18px">
+${pf('m6','6개월','예: 2.35')}
+${pf('y1','1년','예: 2.40')}
+</div>
+<p class="help">우대금리 말고 기본금리로 적어요. 둘 중 하나가 없으면 가장 가까운 기간으로 적어도 돼요.</p>
+<div class="field" style="margin-top:18px"><label class="label" for="f-amt">넣을 돈 <small>없으면 1,000만 원으로 연습</small></label><div class="money"><input id="f-amt" class="input" inputmode="numeric" data-f="amt" value="${esc(S.amt)}" placeholder="예: 1000" autocomplete="off"><span>만원</span></div></div>
+<div id="gapOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="step" aria-labelledby="h2">
+<p class="eyebrow">STEP 02 · 시장 방향</p><h2 id="h2">시장은 어느 쪽을 보나</h2>
+<div class="card" id="dirBox"></div>
+</section>
+
+<section class="step" aria-labelledby="h5">
+<p class="eyebrow">STEP 03 · 미리 돌려 보기</p><h2 id="h5">얼마나 올라야 “갈아타기”가 이길까</h2>
+<p class="lead">같은 돈을 1년 동안 넣어 두는 방법은 세 가지예요. 이 세 가지를 이 미션에서 “작전”이라고 불러요. 새로 넣을 돈이나 만기가 된 돈에 쓰는 작전이에요. 이미 든 예금을 중간에 깨면 중도해지 이율이 적용돼 이자가 확 줄어요.</p>
+<div class="card" style="padding-top:8px;padding-bottom:8px"><div style="padding:12px 0;border-bottom:1px solid #EAEAE3"><p style="margin:0 0 4px;font-size:18px;font-weight:800">“갈아타기”</p><p style="margin:0 0 8px;font-size:14px;color:var(--muted)">6개월만 넣고, 끝나면 그때 금리로 다시 넣어요</p><div style="display:flex;gap:4px"><span style="flex:1;height:34px;border-radius:9px;background:#E6E6DE;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#0B0B0B;white-space:nowrap">6개월: 지금 금리</span><span style="flex:1;height:34px;border-radius:9px;background:#14FA32;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#0B0B0B;white-space:nowrap">6개월: 그때 금리</span></div></div><div style="padding:12px 0;border-bottom:1px solid #EAEAE3"><p style="margin:0 0 4px;font-size:18px;font-weight:800">“묶어두기”</p><p style="margin:0 0 8px;font-size:14px;color:var(--muted)">지금 금리로 1년을 한 번에 넣어요</p><div style="display:flex;gap:4px"><span style="flex:1;height:34px;border-radius:9px;background:#0B0B0B;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;white-space:nowrap">1년: 지금 금리</span></div></div><div style="padding:12px 0;border-bottom:none"><p style="margin:0 0 4px;font-size:18px;font-weight:800">“나눠담기”</p><p style="margin:0 0 8px;font-size:14px;color:var(--muted)">반은 갈아타기, 반은 묶어두기로 넣어요</p><div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:4px"><span style="flex:1;height:34px;border-radius:9px;background:#E6E6DE;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#0B0B0B;white-space:nowrap">반: 6개월</span><span style="flex:1;height:34px;border-radius:9px;background:#14FA32;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#0B0B0B;white-space:nowrap">반: 6개월</span></div><div style="display:flex;gap:4px"><span style="flex:1;height:34px;border-radius:9px;background:#0B0B0B;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;white-space:nowrap">반: 1년</span></div></div></div></div>
+<p class="lead" style="margin-top:22px">이제 내 은행 숫자로 “갈아타기”가 이기는 조건을 맞혀 보고, 금리가 오를 때와 내릴 때 세 작전의 1년 이자를 비교해요.</p>
+<div class="card" id="simBox"></div>
+</section>
+
+<section class="step" aria-labelledby="h3">
+<p class="eyebrow">STEP 04 · 내 작전</p><h2 id="h3">작전 하나와 이유 하나를 골라요</h2>
+<p class="lead">표가 알려 주는 칸이 있지만, 고르는 건 내 몫이에요. 갈아타기로 굴릴 땐 예금 말고 증권사 RP, 발행어음 같은 상품도 같은 원리로 볼 수 있어요(원금 보장은 안 돼요).</p>
+<div class="card" id="planBox"></div>
+</section>
+
+<section class="step" aria-labelledby="h4">
+<p class="eyebrow">인증</p><h2 id="h4">인증 이미지 1장</h2>
+<p class="lead">아래 인증 이미지를 저장해서 미션방에 1장만 올려주시면 돼요.</p>
+<div class="card">
+<div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1560" aria-label="인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
+<div class="actions"><button type="button" class="btn primary" id="dl">인증 이미지 저장 ↓</button></div>
+<div class="saveimg" id="saveimgbox" hidden><img id="saveimg" alt="저장용 인증 이미지"><p>이미지를 길게 눌러 저장해 주세요</p></div>
+</div>
+<p class="note" style="margin-top:20px"><button type="button" class="linkbtn" id="reset">처음부터 다시 하기 (입력 숫자 삭제)</button></p>
+</section>`}
+function render(){app.innerHTML=shell();bind();update()}
+function update(){
+ const R=calc();
+ $('gapOut').innerHTML=R.ok?`<div class="explain"><p class="t">6개월과 1년, 얼마나 차이 날까</p>${R.g>0?`1년이 6개월보다 <b>${f2(R.g)}%p</b> 높아요. ${(pnum(S.amt)>0?pnum(S.amt):1000).toLocaleString('ko-KR')}만 원을 6개월만 넣으면, 같은 6개월 동안 이자가 약 <b>${Math.round((pnum(S.amt)>0?pnum(S.amt):1000)*10000*R.g/100/2).toLocaleString('ko-KR')}원</b> 적어요(세전). 대신 반년 뒤 갈아탈 기회가 생겨요.`:R.g<0?`6개월이 1년보다 <b>${f2(-R.g)}%p</b> 높아요. 6개월만 넣어도 덜 받지 않아요.`:'6개월과 1년 금리가 같아요. 6개월만 넣어도 덜 받지 않아요.'}</div>`:'';
+ const db=$('dirBox');
+ const src=D13&&!S.dirManual?`<p class="kline">DAY 13 미션에서 불러왔어요 (${esc(D13.date||'')})</p><p class="big" style="font-size:clamp(34px,10vw,48px)">${(D13.diff>0?'+':D13.diff<0?'−':'')+f2(Math.abs(D13.diff))}%p → <span class="mk" style="white-space:nowrap">“${DIR[D13.verdict]}”</span></p>`
+  :`<p class="kline">${D13?'직접 고르는 중이에요':'DAY 13 미션 기록이 이 기기에 없어요. 그날 판단을 직접 골라 주세요.'}</p>`;
+ db.innerHTML=src+`<div class="gauge"><div class="zones">${['down','flat','up'].map(k=>`<button type="button" class="z" data-dir="${k}" aria-pressed="${S.dir===k}" style="all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;padding:12px 10px;text-align:center;border:1.5px solid ${S.dir===k?'#0B0B0B':'#DDDDD6'};background:${S.dir===k?'#14FA32':'#F5F5F0'}"><b style="display:block;font-size:17px;font-weight:800">“${DIR[k]}”</b></button>`).join('')}</div></div>`+(D13&&S.dirManual?'<p class="note" style="margin-top:12px"><button type="button" class="linkbtn" id="useD13">DAY 13 판단으로 되돌리기</button></p>':'');
+ const sb=$('simBox'),M=sim();
+ if(!M){sb.innerHTML='<p class="empty">STEP 01 예금 금리 두 개를 넣으면<br>세 작전의 1년 이자를 미리 돌려 볼 수 있어요.</p>'}
+ else{const done=S.qBE!=='';const ok=done&&Number(S.qBE)===M.beIdx;
+  const hint=D13?`어제 미션의 차이는 <b>${(D13.diff>0?'+':D13.diff<0?'−':'')+f2(Math.abs(D13.diff))}%p</b>였어요. 차이가 클수록 시장은 더 많이 오를 걸 본다는 뜻이라, ${D13.diff>=0.375?'두 번쯤':D13.diff>0?'한 번쯤':'오르기보다 그대로나 내림'} 쪽에 가까울 수 있어요.`:'DAY 13 미션의 차이(국고채 3년 − 기준금리)가 클수록 시장은 더 많이 오를 걸 본다는 뜻이에요.';
+  sb.innerHTML=`<p class="label" style="margin-top:0">Q. 내 은행 숫자로는, 6개월 뒤 금리가 얼마나 올라야 “갈아타기”가 “묶어두기”를 이길까?</p>
+  <div class="chips" role="group" style="flex-wrap:wrap">${BE.map((t,i)=>`<button type="button" class="chip" data-be="${i}" aria-pressed="${String(i)===String(S.qBE)}">${t}</button>`).join('')}</div>
+  ${done?`<div class="check ${ok?'ok':'no'}">${ok?'정답!':'정답은 “'+BE[M.beIdx]+'”'}<small>${M.gap>0?`1년이 6개월보다 ${f2(M.gap)}%p 높으니, 갈아타기가 이기려면 6개월 뒤 금리가 그 두 배인 <b>${f2(M.be)}%p</b>보다 더 올라야 해요. 뒤 6개월에 더 받아서, 앞 6개월에 덜 받은 걸 메워야 하거든요.`:'6개월 금리가 1년보다 낮지 않아서, 금리가 조금만 올라도 갈아타기가 유리해요.'}</small></div>`:''}
+  <p class="label" style="margin-top:22px">그럼 6개월 뒤 금리는 얼마나 바뀔까요?</p>
+  <div class="chips" role="group">${[[0.25,'한 번 (0.25%p)'],[0.5,'두 번 (0.5%p)']].map(([v,t])=>`<button type="button" class="chip" data-move="${v}" aria-pressed="${S.move===v}">${t}</button>`).join('')}</div>
+  <p class="help">한은은 보통 한 번에 0.25%p씩 움직여요. ${hint}</p>
+  <p class="label" style="margin-top:20px">${man(M.A*10000)}을 넣으면, “묶어두기”(1년)보다 이자를 얼마나 더 받을까?</p>
+  <table style="width:100%;margin-top:6px;border-collapse:separate;border-spacing:0 6px;font-variant-numeric:tabular-nums"><tr style="font-size:13px;color:var(--muted)"><th></th><th style="text-align:right">금리가 ${S.move}%p 오르면</th><th style="text-align:right">금리가 ${S.move}%p 내리면</th></tr>
+  ${['short','half'].map(k=>`<tr style="font-weight:800;font-size:17px"><td>“${PLAN[k].n}”로<br>넣으면</td>${['up','down'].map(c=>{const d=M.res[c][k]-M.res[c].long;return `<td style="text-align:right;padding:8px 8px;border-radius:8px;${d>0?'background:var(--accent)':'color:#9A3B2E'}">${sman(d)}</td>`}).join('')}</tr>`).join('')}
+  <tr style="font-size:14px;color:var(--muted);font-weight:700"><td>“묶어두기”의 이자</td><td style="text-align:right;padding:4px 8px">${man(M.res.up.long)}</td><td style="text-align:right;padding:4px 8px">${man(M.res.down.long)}</td></tr></table>
+  ${(()=>{const W=M.A*10000,base=W*(M.a-M.b)/100,eu=M.res.up.short-W*M.a/100,ed=M.res.down.short-W*M.a/100;const ph=v=>Math.abs(v)<1?'0원':sman(v).replace('같아요','0원');
+ const l1=Math.abs(base)<1?'6개월과 1년 금리가 같아서, 금리가 그대로면 둘의 이자가 같아요.':base<0?`오늘 새로 넣어도, 6개월짜리 금리가 1년짜리보다 ${f2(M.b-M.a)}%p 낮아요. 그래서 금리가 그대로면 6개월씩 두 번 넣어도 1년짜리보다 <b>${sman(base)}</b> 받아요.`:`오늘 새로 넣을 때 6개월짜리 금리가 1년짜리보다 ${f2(M.a-M.b)}%p 높아요. 그래서 금리가 그대로면 6개월씩 두 번 넣는 쪽이 <b>${sman(base)}</b> 받아요.`;
+ const eq=(t,e)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-variant-numeric:tabular-nums"><span style="font-weight:800;white-space:nowrap">${t}</span><span style="text-align:right">${ph(base)} ${e>=0?'+':'−'} ${man(Math.abs(e))} = <b>${sman(base+e)}</b></span></div>`;
+ return `<div class="explain" style="margin-top:12px"><p class="t">왜 오를 때랑 내릴 때가 다를까</p><p style="margin:0 0 6px">① <b>상품 금리 차이</b> ${l1}</p><p style="margin:0 0 8px">② <b>금리 변화</b> 뒤 6개월 금리가 ${S.move}%p 움직이면, <b>${man(Math.abs(eu))}</b>이 더해지거나 빠져요.</p>${eq('오르면',eu)}${eq('내리면',ed)}<p style="margin:8px 0 0">금리 변화는 양쪽이 같은 크기인데, 상품 금리 차이가 늘 한쪽으로 붙어서 달라져요. “나눠담기”는 이 결과의 절반쯤이라, 어느 쪽이 와도 덜 흔들릴 수 있어요.</p></div>`})()}
+  <p class="help">세전, 단리 기준 대략 계산이에요.</p>`;
+ }
+ if(S.why&&S.plan&&S.dir&&!okWhy(S.why,S.plan,S.dir))S.why='';
+ const pb=$('planBox');
+ if(!S.dir){pb.innerHTML='<p class="empty">STEP 02에서 시장 방향을 고르면<br>표가 알려 주는 칸이 보여요.</p>'}
+ else{const sug=SUG[S.dir];
+  pb.innerHTML=`<div class="regions" role="group" aria-label="내 작전">${['short','long','half'].map(k=>`<button type="button" class="region" data-plan="${k}" aria-pressed="${S.plan===k}"><b>“${PLAN[k].n}”${k===sug?' ✓':''}</b><span>${PLAN[k].d}${k===sug?'<br>표가 알려 주는 칸':''}</span></button>`).join('')}</div>`
+  +(S.plan?`<div class="field" style="border-bottom:none;padding-bottom:0;margin-top:18px"><p class="label">고른 이유</p><p class="help" style="margin:-4px 0 10px">고른 작전에 맞는 이유만 보여요.</p><div class="chips" role="group" style="flex-wrap:wrap">${Object.keys(WHY).filter(k=>okWhy(k,S.plan,S.dir)).map(k=>`<button type="button" class="chip" data-why="${k}" aria-pressed="${S.why===k}">${WHY[k]}</button>`).join('')}</div></div>`:'')+(S.plan&&R.ok?`<div class="sentence">시장은 <span style="white-space:nowrap"><span class="mk">“${DIR[S.dir]}”</span> ${link()}</span> 나는 ${PLAN[S.plan].s.replace(PLAN[S.plan].n,'<span class="mk">'+PLAN[S.plan].n+'</span>')}${S.why?` <span style="color:var(--muted)">(${WHY[S.why]})</span>`:''}</div>`:S.plan?'<p class="help" style="margin-top:14px">STEP 01 예금 금리 두 개를 넣으면 문장이 완성돼요.</p>':'')}
+ save();drawSoon();
+}
+function bind(){
+ app.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;
+  if(f==='bank'){S.bank=e.target.value.slice(0,20);update();return}
+  if(f==='amt'){const v=e.target.value.replace(/[^0-9]/g,'').slice(0,6);if(v!==e.target.value)e.target.value=v;S.amt=v;update();return}
+  let v=e.target.value.replace(/[^0-9.]/g,'');const p=v.split('.');if(p.length>2)v=p[0]+'.'+p.slice(1).join('');v=v.slice(0,6);
+  if(v!==e.target.value)e.target.value=v;S[f]=v;update()});
+ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.dir){S.dir=b.dataset.dir;S.dirManual=!!D13&&b.dataset.dir!==D13.verdict;update();return}
+  if(b.id==='useD13'){S.dir=D13.verdict;S.dirManual=false;update();return}
+  if(b.dataset.plan){S.plan=b.dataset.plan;update();return}
+  if(b.dataset.be){S.qBE=b.dataset.be;update();return}
+  if(b.dataset.move){S.move=Number(b.dataset.move);update();return}
+  if(b.dataset.why){S.why=b.dataset.why;update();return}
+  if(b.id==='reset'){if(!confirmReset())return;S=blank();try{localStorage.removeItem(KEY)}catch(_){}render();window.scrollTo({top:0,behavior:'smooth'});toast('처음 상태로 돌렸어요');return}
+  if(b.id==='ext'){openExternal();return}
+  if(b.id==='dl'){draw().then(()=>saveCanvas($('cv'),'MONEY_FREE_LAB_DAY14_내금리작전.png','DAY 14 내 금리 작전'));return}
+ });
+}
+let dt;function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,150)}
+async function draw(){
+ const cv=$('cv');if(!cv)return;const c=cv.getContext('2d');try{await Promise.all([document.fonts.load(FT(800,40)),document.fonts.load(FT(600,30))])}catch(e){}
+ const R=calc(),W=1080,H=1560,P=72;const LS=v=>{if('letterSpacing' in c)c.letterSpacing=v};
+ c.fillStyle='#F5F5F0';c.fillRect(0,0,W,H);c.textBaseline='alphabetic';LS('-1px');
+ const lab=(tx,x,yy)=>{c.font=FT(800,22);const w=c.measureText(tx).width;c.fillStyle='#14FA32';rr(c,x-12,yy-28,w+24,38,19);c.fill();c.fillStyle='#0B0B0B';c.fillText(tx,x,yy)};
+ const card=(x,yy,w,h,strong)=>{c.fillStyle='#FFFFFF';rr(c,x,yy,w,h,28);c.fill();c.strokeStyle=strong?'#0B0B0B':'#E2E2DC';c.lineWidth=strong?3:2;c.stroke()};
+ c.fillStyle='#111111';c.font=FT(800,26);c.fillText('MONEY FREE LAB',P,92);
+ c.fillStyle='#5F5F59';c.font=FT(600,24);c.textAlign='right';c.fillText('DAY 14 / MISSION',W-P,92);c.textAlign='left';
+ c.fillStyle='#DDDDD6';c.fillRect(P,118,W-P*2,2);
+ LS('-3px');c.fillStyle='#111111';c.font=FT(800,76);c.fillText('내 금리 작전',P,222);{const rw=c.measureText('한 줄 세우기').width;c.fillStyle='#14FA32';c.fillRect(P-4,272,rw+12,36)}c.fillStyle='#111111';c.fillText('한 줄 세우기',P,302);LS('-1px');
+ c.fillStyle='#5F5F59';c.font=FT(600,24);c.fillText('DAY 14. 금리, 내 편으로 만들기 · '+today(),P,352);
+ let y=396;
+ if(!(R.ok&&S.dir&&S.plan&&sim())){card(P,y,W-P*2,200);c.fillStyle='#8C8C85';c.font=FT(700,30);c.fillText('STEP 01~03을 채우면 여기에 결과가 나와요',P+40,y+112);return}
+ const hw=(W-P*2-20)/2;
+ card(P,y,hw,200);lab('01 '+bankName()+' 예금',P+40,y+58);
+ c.fillStyle='#5F5F59';c.font=FT(700,26);c.fillText('6개월',P+40,y+118);c.fillText('1년',P+40,y+168);
+ c.fillStyle='#0B0B0B';c.font=FT(800,44);c.textAlign='right';c.fillText(f2(R.a)+'%',P+hw-40,y+122);c.fillText(f2(R.b)+'%',P+hw-40,y+172);c.textAlign='left';
+ const x2=P+hw+20;card(x2,y,hw,200);lab('02 시장 방향',x2+40,y+58);
+ LS('-2px');c.font=FT(800,56);const dtx='“'+DIR[S.dir]+'”';const dw=c.measureText(dtx).width;c.fillStyle='#14FA32';c.fillRect(x2+36,y+136,dw+12,26);c.fillStyle='#0B0B0B';c.fillText(dtx,x2+40,y+156);LS('-1px');
+ if(D13&&!S.dirManual){c.fillStyle='#5F5F59';c.font=FT(600,22);c.fillText('국고채 3년 − 기준금리 '+(D13.diff>0?'+':'')+f2(D13.diff)+'%p',x2+40,y+188)}
+ y+=220;
+ card(P,y,W-P*2,300,true);lab('03 내 작전',P+40,y+58);
+ const zw=(W-P*2-80-24)/3;['short','long','half'].forEach((k,i)=>{const x=P+40+i*(zw+12),yy=y+96,on=S.plan===k;c.fillStyle=on?'#14FA32':'#F5F5F0';rr(c,x,yy,zw,170,18);c.fill();c.strokeStyle=on?'#0B0B0B':'#DDDDD6';c.lineWidth=on?3:2;c.stroke();
+  c.textAlign='center';c.fillStyle=on?'#0B0B0B':'#8C8C85';c.font=FT(800,44);c.fillText('“'+PLAN[k].n+'”',x+zw/2,yy+76);c.font=FT(600,20);const d=PLAN[k].d.split(', ');c.fillText(d[0]+(d[1]?',':''),x+zw/2,yy+116);if(d[1])c.fillText(d[1],x+zw/2,yy+144);c.textAlign='left'});
+ y+=320;
+ const M=sim();card(P,y,W-P*2,280);lab('04 “묶어두기”(1년)보다 이자를 얼마나 더 받을까 ('+man(M.A*10000)+')',P+40,y+58);
+ c.fillStyle='#5F5F59';c.font=FT(700,20);c.fillText(M.gap>0?'“갈아타기”가 이기려면 '+f2(M.be)+'%p보다 더 올라야':'조금만 올라도 “갈아타기”가 유리',P+40,y+104);
+ c.textAlign='right';c.fillText('금리 '+S.move+'%p 오르면',P+640,y+104);c.fillText('금리 '+S.move+'%p 내리면',W-P-40,y+104);c.textAlign='left';
+ ['short','half'].forEach((k,i)=>{const yy=y+132+i*52;c.fillStyle=S.plan===k?'#0B0B0B':'#5F5F59';c.font=FT(800,30);c.fillText('“'+PLAN[k].n+'”로 넣으면',P+40,yy+26);
+  [['up',P+640],['down',W-P-40]].forEach(([cc,x])=>{const d=M.res[cc][k]-M.res[cc].long;const t=sman(d);c.font=FT(800,30);const w=c.measureText(t).width;if(d>0){c.fillStyle='#14FA32';rr(c,x-w-14,yy-8,w+28,46,10);c.fill()}c.fillStyle=d>0?'#0B0B0B':'#9A3B2E';c.textAlign='right';c.fillText(t,x,yy+26);c.textAlign='left'})});
+ c.fillStyle='#8C8C85';c.font=FT(700,22);c.fillText('“묶어두기”의 이자',P+40,y+258);c.textAlign='right';c.fillText(man(M.res.up.long),P+640,y+258);c.fillText(man(M.res.down.long),W-P-40,y+258);c.textAlign='left';
+ y+=300;
+ c.fillStyle='#111111';rr(c,P,y,W-P*2,190,28);c.fill();
+ c.fillStyle='#14FA32';c.font=FT(800,22);c.fillText('05 한 문장으로'+(S.why?'  ·  이유: '+WHY[S.why]:''),P+40,y+56);
+ c.fillStyle='#FFFFFF';c.font=FT(800,36);c.fillText('시장은 “'+DIR[S.dir]+'” '+link(),P+40,y+110);c.fillText('나는 '+PLAN[S.plan].s,P+40,y+158);
+ c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('공부를 위한 연습 · 은행, 상품 추천 아님',P,H-56);c.textAlign='right';c.fillText('MONEY FREE LAB',W-P,H-56);c.textAlign='left';
+}
+render();
+})();
+</script>
+</body>
+</html>
