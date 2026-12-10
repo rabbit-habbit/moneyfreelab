@@ -218,9 +218,9 @@ function saveKey(key,obj){obj.saved=Date.now();try{localStorage.setItem(key,JSON
 const KEY='mfl-flow13-v1',TTL=60*24*3600*1000;
 const blank=()=>({v:1,kt3:'',base:'',dk:null,do:null,du:null});
 let S=Object.assign(blank(),loadKey(KEY,TTL)||{});
-const V={up:{n:'더 오른다',s:'0.25%p보다 많이 높다',d:'시장은 기준금리가 앞으로 더 오를 거라고 보는 쪽이에요.'},flat:{n:'그대로',s:'0 ~ 0.25%p',d:'시장은 당분간 기준금리에 큰 변화가 없을 거라고 보는 쪽이에요.'},down:{n:'내린다',s:'기준금리보다 낮다',d:'시장은 기준금리가 곧 내려갈 거라고 보는 쪽이에요.'}};
+const V={up:{n:'더 오른다',s:'+0.25%p보다 높다',d:'시장은 기준금리가 앞으로 더 오를 거라고 보는 쪽이에요.'},flat:{n:'그대로',s:'−0.25 ~ +0.25%p',d:'시장은 당분간 기준금리에 큰 변화가 없을 거라고 보는 쪽이에요.'},down:{n:'내린다',s:'−0.25%p보다 낮다',d:'시장은 기준금리가 곧 내려갈 거라고 보는 쪽이에요.'}};
 function calc(){const k=pnum(S.kt3),b=pnum(S.base);const ok=!isNaN(k)&&!isNaN(b)&&k>0&&b>0;const d=ok?Math.round((k-b)*100)/100:0;
- return {k,b,ok,d,v:!ok?null:d>0.25?'up':d<0?'down':'flat'}}
+ return {k,b,ok,d,v:!ok?null:d>0.25?'up':d<-0.25?'down':'flat'}}
 function moves(){const K=S.dk==null?null:{s:S.dk},O=S.do==null?null:{s:S.do},U=S.du==null?null:{s:S.du};
  const ready=!!(K&&O&&U);let res=null,who=[];
  if(ready){if(K.s===0)res='flat';else{if(O.s===K.s)who.push('물가');if(U.s===K.s)who.push('미국');res=who.length?'match':'none'}}
