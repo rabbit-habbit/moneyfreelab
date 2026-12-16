@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F0">
+<meta name="description" content="머니프리랩 경제흐름반 DAY 17 미션 — 장단기 금리차와 신용스프레드, 경고등 두 개의 색을 확인해요.">
+<title>MONEY FREE LAB · DAY 17 위기 전에 켜지는 경고등</title>
+<style>
+
+@font-face{font-family:"Pretendard Variable";src:url("PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+:root{
+  --bg:#F5F5F0;--card:#FFFFFF;--card2:#F5F5F0;--accent:#14FA32;--ink:#0B0B0B;
+  --fg:#111111;--muted:#5F5F59;--line:#DDDDD6;--faint:#8C8C85;--bar:#CBCBC4;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;letter-spacing:-0.035em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding-inline:20px}
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.brand{font-weight:800;font-size:15px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.5px var(--ink)}
+.day{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.hero{padding-block:44px 8px}
+.hero-title{font-size:clamp(38px,11vw,68px);font-weight:800;letter-spacing:-0.06em;line-height:.98}
+.mk{background:linear-gradient(transparent 58%,var(--accent) 58%,var(--accent) 92%,transparent 92%);padding:0 .04em}
+.hero-mission{margin-top:16px;font-size:15px;font-weight:800;color:var(--muted)}
+.hero-copy{margin-top:10px;font-size:clamp(19px,5vw,24px);font-weight:800;line-height:1.4;letter-spacing:-0.045em}
+.hero-sub{margin-top:8px;color:var(--muted);font-size:15px}
+.meta{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.meta li{font-size:13px;font-weight:600;color:var(--muted);background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:5px 12px;letter-spacing:-0.01em}
+.inapp{margin-top:16px;background:#FFFFFF;border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55}
+.inapp b{display:block;font-size:15px}
+.inapp p{margin-top:6px;font-weight:600}
+.inapp button{all:unset;cursor:pointer;margin-top:10px;display:inline-block;background:var(--ink);color:var(--accent);border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px}
+
+section.step{padding-top:36px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;color:var(--ink);background:var(--accent);border-radius:999px;padding:3px 11px;letter-spacing:0}
+.step h2{margin-top:8px;font-size:24px;font-weight:800;letter-spacing:-0.045em;line-height:1.35}
+.lead{margin-top:6px;color:var(--muted);font-size:15px}
+.howto{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.6}
+.howto b{color:var(--fg)}
+.fill{all:unset;cursor:pointer;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:3px}
+.card{background:var(--card);border:1px solid #E6E6E0;border-radius:20px;padding:20px;margin-top:14px}
+.field+.field{margin-top:26px}
+.field{border-bottom:1px solid #EFEFEA;padding-bottom:22px}
+.field:last-child{border-bottom:none;padding-bottom:0}
+.label{font-size:15px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.label small{font-weight:600;color:var(--muted);font-size:12px}
+.input{margin-top:10px;width:100%;background:var(--card2);border:1.5px solid #E2E2DC;border-radius:14px;padding:14px 14px;font-size:18px;font-weight:700;outline:none;transition:border-color .15s;min-height:54px}
+.input:focus{border-color:var(--ink)}
+.input::placeholder{color:#A3A39C;font-weight:500}
+.money{position:relative}.money .input{padding-right:52px;text-align:right}
+.money span{position:absolute;right:14px;bottom:16px;color:var(--muted);font-weight:700;font-size:15px}
+.read{margin-top:6px;text-align:right;font-size:14px;font-weight:800;min-height:1.4em;font-variant-numeric:tabular-nums}
+.help{margin-top:8px;font-size:13px;color:var(--muted)}
+.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.region{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:12px 11px;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.region b{font-size:16px;font-weight:800;line-height:1.3}
+.region span{font-size:12px;color:var(--muted);font-weight:600;line-height:1.45}
+.region[aria-pressed="true"]{background:var(--accent);border-color:var(--ink);color:var(--ink)}
+.region[aria-pressed="true"] span{color:var(--ink)}
+.region:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.toggle{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.toggle input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.toggle span{font-size:16px;font-weight:800;display:flex;flex-direction:column}
+.toggle small{font-size:13px;font-weight:600;color:var(--muted)}
+.more{margin-top:26px;border-top:1px solid #EFEFEA;padding-top:18px}
+.more summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .field{border-bottom:none;padding-bottom:0}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--accent)}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip.off{opacity:.45}
+
+.empty{color:var(--muted);font-size:15px;text-align:center;padding:22px 0;font-weight:600}
+.ceil{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:10px 0}
+.ceil .nm b{display:block;font-size:19px;font-weight:800;letter-spacing:-0.04em;line-height:1.25}
+.ceil .nm span{display:block;font-size:12px;color:var(--muted);font-weight:600;line-height:1.4;margin-top:2px}
+.track{position:relative;height:46px;background:#EDEDE7;border-radius:14px;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:14px;display:flex;align-items:center;padding-left:14px;font-style:normal;font-weight:800;font-size:17px;white-space:nowrap;transition:width .3s;min-width:86px}
+.track.low i{background:var(--accent);box-shadow:inset 0 0 0 2px var(--ink)}
+.track .tag{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--ink);color:var(--accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.limit{margin-top:18px;border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px}
+.limit .k{font-size:14px;font-weight:800;color:var(--muted)}
+.limit .v{margin-top:4px;font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:-0.05em;line-height:1.1}
+.limit .s{margin-top:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.explain{margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.7}
+.explain b{color:var(--fg)}
+.explain .t{font-weight:800;color:var(--fg);margin-bottom:4px}
+.rows .r{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;color:var(--muted);padding:6px 0;font-variant-numeric:tabular-nums}
+.rows .r b{color:var(--fg);font-weight:800}
+.rows .r.sum{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px;font-size:17px;color:var(--fg)}
+.gapbar{margin-top:14px;border-radius:16px;padding:16px 18px;background:var(--ink);color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.gapbar b{color:var(--accent);font-size:24px;letter-spacing:-0.04em;white-space:nowrap}
+.gapbar.ok{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.gapbar.ok b{color:var(--ink)}
+.pay{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pay span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.pay b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.04em;margin-top:2px;font-variant-numeric:tabular-nums}
+.budget .k{font-size:14px;font-weight:800;color:var(--muted)}
+.budget .v{margin-top:4px;font-size:clamp(34px,10vw,48px);font-weight:800;letter-spacing:-0.05em;line-height:1.15}
+.budget .s{margin-top:10px;font-size:15px;font-weight:700;color:var(--muted)}
+.budget .s b{color:var(--fg)}
+.tips{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.8}
+.tips .t{font-weight:800;color:var(--fg)}
+.pol{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid #EFEFEA}
+.pol:last-of-type{border-bottom:none}
+.pol b{font-size:16px;font-weight:800}
+.pol .d{grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:600}
+.pol .go{grid-column:1/-1;justify-self:start;font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
+.pol .why{grid-column:1/-1;font-size:13.5px;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.yes{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pill.no{background:#EDEDE7;color:var(--muted)}
+.mask{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+.mask input{width:20px;height:20px;accent-color:var(--accent)}
+textarea.input{min-height:120px;resize:vertical;font-size:15px;font-weight:600;line-height:1.6;text-align:left}
+.linkbtn{all:unset;cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);text-decoration:underline}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:16px;padding:16px 18px;font-weight:800;font-size:16px;display:block;width:100%}
+.btn.primary{background:var(--ink);color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.actions{margin-top:14px}
+.preview{margin-top:16px}
+.preview canvas{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.preview p{margin-top:6px;font-size:12px;color:var(--faint);text-align:center}
+.saveimg{margin-top:14px;text-align:center}
+.saveimg img{width:100%;border-radius:14px;display:block;border:1.5px solid var(--ink)}
+.saveimg p{margin-top:8px;font-size:14px;font-weight:800}
+.note{font-size:13px;color:var(--faint);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--fg);color:#FFFFFF;border-radius:14px;padding:12px 16px;font-weight:800;font-size:14px;transition:transform .25s;z-index:20;max-width:calc(100% - 32px)}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint);line-height:1.7}
+[hidden]{display:none!important}
+@media (max-width:420px){.regions{grid-template-columns:1fr}.region{min-height:0}.ceil{grid-template-columns:96px 1fr}.two{grid-template-columns:1fr}}
+
+.pct{position:relative}.pct .input{padding-right:44px;text-align:right}
+.pct span{position:absolute;right:14px;bottom:16px;color:var(--muted);font-weight:700;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .field{border-bottom:none;padding-bottom:0;margin-top:0}
+.field.tight{margin-top:18px}
+.go{display:inline-block;margin-top:12px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--accent);padding-bottom:1px}
+.path{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;font-weight:800}
+.path span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.path i{font-style:normal;color:var(--faint)}
+.dir{margin-top:16px;border-radius:16px;padding:16px 18px;background:var(--ink);color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.dir b{color:var(--accent);font-size:26px;letter-spacing:-0.04em;white-space:nowrap}
+.check{margin-top:16px;border-radius:16px;padding:16px 18px;font-weight:800;font-size:15px;line-height:1.55}
+.check.ok{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.check.no{background:#FFFFFF;border:2px dashed var(--ink)}
+.check small{display:block;font-weight:600;font-size:13px;margin-top:2px}
+.split{margin-top:18px}
+.split .bar2{display:flex;height:64px;border-radius:16px;overflow:hidden;border:2px solid var(--ink)}
+.split .bar2 div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:0}
+.split .bar2 .a{background:#E4E4DD}
+.split .bar2 .b{background:var(--accent);border-left:2px solid var(--ink)}
+.split .bar2 span{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.split .bar2 b{font-size:20px;font-weight:800;white-space:nowrap;letter-spacing:-0.04em}
+.split .bar2 .b span{color:var(--ink)}
+.split .eq{margin-top:10px;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.sentence{margin-top:16px;border:2.5px solid var(--ink);border-radius:20px;padding:18px 20px;font-size:19px;font-weight:800;line-height:1.55;letter-spacing:-0.04em}
+.sentence .mk{padding:0 .1em}
+.gauge{margin-top:18px}
+.gauge .zones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.gauge .z{border-radius:14px;padding:12px 10px;background:var(--card2);border:1.5px solid var(--line);text-align:center}
+.gauge .z b{display:block;font-size:17px;font-weight:800}
+.gauge .z span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.gauge .z.on{background:var(--accent);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.gauge .z.on span{color:var(--ink)}
+.big{margin-top:6px;font-size:clamp(44px,13vw,64px);font-weight:800;letter-spacing:-0.05em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kline{font-size:14px;font-weight:800;color:var(--muted)}
+.caveat{margin-top:12px;font-size:13px;color:var(--muted);font-weight:600}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}.split .bar2 b{font-size:17px}}
+
+.lt{padding:6px 0 18px;border-bottom:1px solid #EFEFEA;margin-bottom:16px}
+.lt-h{display:flex;gap:16px;align-items:center}
+.dot{width:58px;height:58px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.lt-v{font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-0.05em;line-height:1.15;font-variant-numeric:tabular-nums}
+.lt-v em{font-style:normal;font-size:16px;letter-spacing:-0.02em;margin-left:6px;vertical-align:middle}
+.lt-f{font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.lt .gauge .z.on{border-color:var(--ink)}
+.lt .gauge .z b{font-size:14px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><span class="brand">MONEY FREE LAB</span><span class="day">DAY 17 / 위기 전 경고등</span></div></header>
+<main class="wrap" id="app"></main>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<footer><div class="wrap">© MONEY FREE LAB | 머니프리랩 제작<br>머프랩 눈금은 공부를 위한 대략적인 기준이에요. 경고등은 위기 확정이 아니라 점검 신호예요.<br>입력한 숫자와 글은 서버로 보내지 않고 이 기기에만 저장되며, 60일이 지나면 자동으로 지워져요.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const UA=navigator.userAgent||'';
+const IN_KAKAO=/KAKAOTALK/i.test(UA);
+const IN_APP=IN_KAKAO||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(UA);
+const pnum=v=>{if(v===''||v==null)return NaN;const n=Number(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:NaN};
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const f3=n=>(Math.round(n*1000)/1000).toFixed(3);
+const today=()=>{const d=new Date();return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')};
+let tt;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function copyText(t){return new Promise(res=>{const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();res(ok)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>res(true),fb);else fb()})}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function openExternal(){const u=location.href.split('#')[0];if(IN_KAKAO){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);return}copyText(u).then(()=>toast('주소를 복사했어요. 크롬, 사파리 주소창에 붙여넣어 주세요'))}
+let resetArm=0;function confirmReset(){const now=Date.now();if(now-resetArm<4000){resetArm=0;return true}resetArm=now;toast('한 번 더 누르면 입력한 숫자가 모두 지워져요');return false}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+const FT=(w,s)=>`${w} ${s}px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif`;
+function inappBox(next){return IN_APP?`<div class="inapp"><b>📌 크롬, 사파리로 열면 더 편해요</b><p>${IN_KAKAO?'카카오톡':'앱'} 안에서는 입력한 숫자가 지워지기 쉽고, 이미지 저장도 잘 안 될 수 있어요.${next?' '+next:''}</p><button type="button" id="ext">크롬, 사파리로 열기</button></div>`:''}
+async function saveCanvas(cv,name,title){
+ if(IN_APP){$('saveimg').src=cv.toDataURL('image/png');$('saveimgbox').hidden=false;$('saveimgbox').scrollIntoView({behavior:'smooth',block:'center'});return}
+ cv.toBlob(async blob=>{if(!blob)return;const file=new File([blob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(UA)){try{await navigator.share({files:[file],title});return}catch(e){if(e&&e.name==='AbortError')return}}
+  dl(blob,name)},'image/png')}
+function loadKey(key,ttl){try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&Date.now()-r.saved<ttl)return r}catch(e){}return null}
+function saveKey(key,obj){obj.saved=Date.now();try{localStorage.setItem(key,JSON.stringify(obj))}catch(e){}}
+
+const NICK_KEY='mfl-nick';
+function getNick(){try{return (localStorage.getItem(NICK_KEY)||'').trim()}catch(e){return ''}}
+function setNick(v){try{localStorage.setItem(NICK_KEY,v)}catch(e){}}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function nickField(){return `<div class="field" style="margin:0 0 18px;border-bottom:none;padding-bottom:0"><label class="label" for="f-nick">닉네임 <small>톡방에서 쓰는 이름, 인증 이미지에 들어가요</small></label><input id="f-nick" class="input" maxlength="12" value="${esc(getNick())}" placeholder="예: 래빗해빛" autocomplete="nickname" style="text-align:left"></div>`}
+function nickOk(){if(getNick())return true;toast('닉네임을 먼저 넣어 주세요');const i=document.getElementById('f-nick');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}return false}
+function drawNick(c,x,y,size){const n=getNick();c.save();c.textAlign='right';c.font=FT(800,size||30);c.fillStyle=n?'#0B0B0B':'#B5B5AE';c.fillText(n?n+'님의 미션':'닉네임을 넣어 주세요',x,y);c.restore()}
+
+(function(){
+const KEY='mfl-flow17-v1',TTL=60*24*3600*1000;
+const blank=()=>({v:1,kt3:'',kt10:'',aa:'',pick:null,note:''});
+let S=Object.assign(blank(),loadKey(KEY,TTL)||{});
+const COL={g:'#14FA32',y:'#FFD43B',r:'#FF5A4E'};
+const LN={g:'초록불',y:'노란불',r:'빨간불'};
+const EM={g:'🟢',y:'🟡',r:'🔴'};
+const Z1=[['g','+0.3%p 이상','평소'],['y','0 ~ +0.3%p','좁아지는 중'],['r','마이너스','역전']];
+const Z2=[['g','0.8%p 미만','돈이 잘 돌아요'],['y','0.8 ~ 1.2%p','벌어지는 중'],['r','1.2%p 이상','레고랜드 수준']];
+const PICK={cash:{e:'💵',n:'기회 자금',y:'투자 안 한 현금, 얼마나 남았나?',r:'떨어질 때 살 돈 조금 남겨 두기'},
+ debt:{e:'💳',n:'빚',y:'내 대출, 변동금리인가?',r:'새 빚은 잠깐 미루기'},
+ big:{e:'🧺',n:'큰돈',y:'이번에 넣으려던 돈이 있나?',r:'몇 번에 나눠 넣기'}};
+const r3=n=>Math.round(n*1000)/1000;
+function calc(){const a=pnum(S.kt3),b=pnum(S.kt10),c=pnum(S.aa);
+ const ok=[a,b,c].every(x=>!isNaN(x)&&x>0&&x<30);
+ if(!ok)return {ok:false,a,b,c};
+ const d1=r3(b-a),d2=r3(c-a);
+ const l1=d1>=0.3?'g':d1>=0?'y':'r';
+ const l2=d2<0.8?'g':d2<1.2?'y':'r';
+ const lv=(l1==='r'||l2==='r')?'r':(l1==='y'||l2==='y')?'y':'g';
+ return {ok,a,b,c,d1,d2,l1,l2,lv,odd:c<a}}
+function mood(R){const w1=R.l1!=='g',w2=R.l2!=='g';
+ if(!w1&&!w2)return '경기 걱정도, 돈줄 걱정도 아직 크지 않아요.';
+ if(w1&&!w2)return '경기 걱정은 커지는데, 돈은 아직 잘 돌고 있어요.';
+ if(!w1&&w2)return '경기 걱정은 크지 않은데, 회사로 가는 돈줄이 조금씩 막히고 있어요.';
+ return '경기 걱정도 커지고, 돈줄도 막히고 있어요. 둘 다 켜지면 더 조심해야 해요.'}
+const LVTXT={g:'🟢 둘 다 초록불이에요. 평소대로 가면 돼요.',y:'🟡 노란불이 있어요. 점검할 때예요.',r:'🔴 빨간불이 있어요. 대비할 때예요.'};
+const noteOk=()=>String(S.note||'').trim().length>=5;
+function save(){const R=calc();S.out=R.ok?{kt3:R.a,kt10:R.b,aa:R.c,d1:R.d1,d2:R.d2,l1:R.l1,l2:R.l2,pick:S.pick,note:String(S.note||'').trim(),date:today()}:null;saveKey(KEY,S)}
+const sg=d=>(d>0?'+':d<0?'−':'')+f2(Math.abs(d));
+const app=$('app');
+const pf=(id,label,ph,small)=>`<div class="field"><label class="label" for="f-${id}">${label}${small?` <small>${small}</small>`:''}</label><div class="pct"><input id="f-${id}" class="input" inputmode="decimal" data-f="${id}" value="${esc(S[id])}" placeholder="${ph}" autocomplete="off"><span>%</span></div></div>`;
+function shell(){return `
+<section class="hero">
+<h1 class="hero-title">경고등 두 개,<br><span class="mk">지금 무슨 색?</span></h1>
+<p class="hero-mission">DAY 17. 위기 전에 켜지는 경고등</p>
+<p class="hero-copy">장단기 금리차와 신용스프레드,<br>지금 무슨 불이 켜져 있을까요?</p>
+<p class="hero-sub">숫자 세 개만 옮겨 적으면 계산은 이 페이지가 해 줘요. 마지막엔 내 생각 한 줄을 적어요.</p>
+<ul class="meta"><li>금융투자협회 채권정보센터</li><li>숫자 3개 + 내 생각 한 줄</li><li>마지막에 인증 이미지 1장 저장</li></ul>
+${inappBox('DAY 19에서 오늘 경고등을 그대로 불러오려면 같은 브라우저로 열어 주세요.')}
+</section>
+
+<section class="step" aria-labelledby="h1">
+<p class="eyebrow">STEP 01 · 숫자 세 개</p><h2 id="h1">채권 금리표에서 세 줄 찾기</h2>
+<p class="lead">‘최종호가수익률’ 표 하나에 세 줄이 다 있어요.</p>
+<div class="card">
+<a class="go" href="https://www.kofiabond.or.kr" target="_blank" rel="noopener">금융투자협회 채권정보센터 열기 ↗</a>
+<p class="help" style="margin-top:8px">들어가는 길은 강의노트 미션 가이드에 사진으로 정리해 뒀어요.</p>
+<div class="path"><span>국고채권(3년)</span><span>국고채권(10년)</span><span>회사채(무보증3년)AA-</span></div>
+<p class="help">세 줄의 <b>당일 ‘오후’ 칸</b> 숫자를 적어요. 오후 3시 반 전이라 오후 칸이 비어 있으면 ‘오전’ 칸을 적어도 돼요.</p>
+<div class="grid2" style="margin-top:18px">
+${pf('kt3','국고채 3년','예: 3.558')}
+${pf('kt10','국고채 10년','예: 3.623')}
+</div>
+<div class="field tight" style="border-bottom:none;padding-bottom:0">${pf('aa','회사채 AA- (3년)','예: 4.249').replace('<div class="field">','<div>')}</div>
+<p class="help" id="warn" style="color:var(--ink);font-weight:800" hidden></p>
+</div>
+</section>
+
+<section class="step" aria-labelledby="h2">
+<p class="eyebrow">STEP 02 · 빼기 두 번</p><h2 id="h2">경고등 색 확인하기</h2>
+<p class="lead">머프랩 눈금으로 색을 정해요. 경고등은 확정이 아니라 점검 신호예요.</p>
+<div class="card" id="out" aria-live="polite"></div>
+</section>
+
+<section class="step" aria-labelledby="h3">
+<p class="eyebrow">STEP 03 · 내 생각 한 줄</p><h2 id="h3">그래서 내 돈은?</h2>
+<p class="lead">정답은 없어요. 내 상황에 맞게 골라서, 내 생각을 한 줄로 적어요.</p>
+<div class="card">
+<p class="label">무엇부터 점검할까요?</p>
+<div class="regions" role="group" aria-label="점검할 것">${Object.entries(PICK).map(([k,p])=>`<button type="button" class="region" data-pick="${k}" aria-pressed="${S.pick===k}"><b>${p.e} ${p.n}</b><span>🟡 ${p.y}<br>🔴 ${p.r}</span></button>`).join('')}</div>
+<div id="pickOut" aria-live="polite"></div>
+<div class="field" style="margin-top:22px;border-bottom:none;padding-bottom:0"><label class="label" for="f-note">💬 내 생각 한 줄 <small><span id="cnt">0</span>/50</small></label>
+<textarea id="f-note" class="input" maxlength="50" rows="2" style="min-height:84px" placeholder="예: 금리차가 거의 0이라 놀랐다. 마통 늘리려던 건 잠깐 미뤄야겠다">${esc(S.note)}</textarea>
+<p class="help">숫자를 보고 든 생각, 내 돈에 해 볼 일, 무엇이든 좋아요. 인증 이미지에 그대로 들어가요.</p></div>
+</div>
+</section>
+
+<section class="step" aria-labelledby="h4">
+<p class="eyebrow">인증</p><h2 id="h4">경고등 카드 1장</h2>
+<p class="lead">아래 경고등 카드를 저장해서 미션방에 1장만 올려주시면 돼요. 이미지 저장이 안 되면 STEP 02 문장과 내 생각 한 줄을 타이핑해서 올려도 괜찮아요.</p>
+<div class="card">
+${nickField()}<div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1500" aria-label="경고등 카드 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
+<div class="actions"><button type="button" class="btn primary" id="dl">경고등 카드 저장 ↓</button></div>
+<div class="saveimg" id="saveimgbox" hidden><img id="saveimg" alt="저장용 경고등 카드"><p>이미지를 길게 눌러 저장해 주세요</p></div>
+</div>
+<p class="note" style="margin-top:20px"><button type="button" class="linkbtn" id="reset">처음부터 다시 하기 (입력 내용 삭제)</button></p>
+</section>`}
+function render(){app.innerHTML=shell();bind();update()}
+function lightBox(no,name,formula,d,l,Z){
+ return `<div class="lt"><div class="lt-h"><span class="dot" style="background:${COL[l]}"></span><div><p class="kline">${no} ${name}</p><p class="lt-v">${sg(d)}%p <em>${EM[l]} ${LN[l]}</em></p><p class="lt-f">${formula}</p></div></div>
+ <div class="gauge"><div class="zones">${Z.map(z=>`<div class="z${z[0]===l?' on':''}"${z[0]===l?` style="background:${COL[l]}"`:''}><b>${EM[z[0]]} ${z[2]}</b><span>${z[1]}</span></div>`).join('')}</div></div></div>`}
+function update(){
+ const R=calc(),o=$('out'),w=$('warn');
+ if(R.ok&&R.odd){w.hidden=false;w.textContent='⚠️ 회사채 AA-는 보통 국고채 3년보다 높아요. 줄을 한 번 더 확인해 주세요.'}else w.hidden=true;
+ if(!R.ok){o.innerHTML='<p class="empty">STEP 01 숫자 세 개를 넣으면<br>경고등 두 개의 색이 나와요.</p>'}
+ else{o.innerHTML=lightBox('①','장단기 금리차',`국고채 10년 ${f3(R.b)} − 3년 ${f3(R.a)}`,R.d1,R.l1,Z1)
+  +lightBox('②','신용스프레드',`회사채 AA- ${f3(R.c)} − 국고채 3년 ${f3(R.a)}`,R.d2,R.l2,Z2)
+  +`<div class="sentence">오늘 경고등은 ① <span class="mk">${LN[R.l1]}</span>, ② <span class="mk">${LN[R.l2]}</span>.<br><span style="font-size:16px;color:var(--muted)">${mood(R)}</span></div>
+  <div class="check ${R.lv==='g'?'ok':'no'}">${LVTXT[R.lv]}<small>머프랩 눈금은 공부를 위한 대략적인 기준이에요.</small></div>`}
+ document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(S.pick===b.dataset.pick)));
+ const po=$('pickOut');
+ if(S.pick){const p=PICK[S.pick],lv=R.ok?R.lv:null;
+  po.innerHTML=`<div class="sentence" style="font-size:17px">그래서 나는 ${p.e} <span class="mk">${p.n}</span>부터 점검한다.<br><span style="font-size:15px;color:var(--muted)">${lv==='r'?'🔴 빨간불이니까: '+p.r:lv==='y'?'🟡 노란불이니까: '+p.y:'🟡 점검: '+p.y+' / 🔴 대비: '+p.r}</span></div>`}
+ else po.innerHTML='';
+ $('cnt').textContent=String((S.note||'').length);
+ save();drawSoon();
+}
+function bind(){
+ app.addEventListener('input',e=>{
+  if(e.target.id==='f-note'){S.note=e.target.value.slice(0,50);$('cnt').textContent=String(S.note.length);save();drawSoon();return}
+  const f=e.target.dataset&&e.target.dataset.f;if(!f)return;
+  let v=e.target.value.replace(/[^0-9.]/g,'');const p=v.split('.');if(p.length>2)v=p[0]+'.'+p.slice(1).join('');v=v.slice(0,6);
+  if(v!==e.target.value)e.target.value=v;S[f]=v;update()});
+ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pick){S.pick=b.dataset.pick;update();return}
+  if(b.id==='reset'){if(!confirmReset())return;S=blank();try{localStorage.removeItem(KEY)}catch(_){}render();window.scrollTo({top:0,behavior:'smooth'});toast('처음 상태로 돌렸어요');return}
+  if(b.id==='ext'){openExternal();return}
+  if(b.id==='dl'){
+   if(!calc().ok){toast('STEP 01 숫자 세 개를 먼저 넣어 주세요');$('f-kt3').focus();return}
+   if(!S.pick){toast('STEP 03에서 점검할 것을 골라 주세요');$('h3').scrollIntoView({behavior:'smooth',block:'start'});return}
+   if(!noteOk()){toast('한 줄 생각을 5자 이상 적어 주세요');const n=$('f-note');n.focus();n.scrollIntoView({behavior:'smooth',block:'center'});return}
+   if(!nickOk())return;
+   draw().then(()=>saveCanvas($('cv'),'MONEY_FREE_LAB_DAY17_경고등.png','DAY 17 경고등 카드'));return}
+ });
+}
+let dt;function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,150)}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='f-nick'){setNick(e.target.value.trim().slice(0,12));drawSoon()}});
+function wrap(c,text,maxW){const out=[];let line='';for(const w of String(text).split(' ')){const t=line?line+' '+w:w;if(c.measureText(t).width<=maxW){line=t;continue}if(line)out.push(line);if(c.measureText(w).width<=maxW){line=w;continue}line='';for(const ch of w){if(c.measureText(line+ch).width>maxW&&line){out.push(line);line=ch}else line+=ch}}if(line)out.push(line);return out}
+async function draw(){
+ const cv=$('cv');if(!cv)return;const c=cv.getContext('2d');try{await Promise.all([document.fonts.load(FT(800,40)),document.fonts.load(FT(600,30))])}catch(e){}
+ const R=calc(),W=1080,H=1500,P=72;const LS=v=>{if('letterSpacing' in c)c.letterSpacing=v};
+ c.fillStyle='#F5F5F0';c.fillRect(0,0,W,H);c.textBaseline='alphabetic';LS('-1px');
+ const lab=(tx,x,yy)=>{c.font=FT(800,22);const w=c.measureText(tx).width;c.fillStyle='#14FA32';rr(c,x-12,yy-28,w+24,38,19);c.fill();c.fillStyle='#0B0B0B';c.fillText(tx,x,yy)};
+ const card=(x,yy,w,h,strong)=>{c.fillStyle='#FFFFFF';rr(c,x,yy,w,h,28);c.fill();c.strokeStyle=strong?'#0B0B0B':'#E2E2DC';c.lineWidth=strong?3:2;c.stroke()};
+ c.fillStyle='#111111';c.font=FT(800,26);c.fillText('MONEY FREE LAB',P,92);
+ drawNick(c,W-P,94,30);
+ c.fillStyle='#DDDDD6';c.fillRect(P,118,W-P*2,2);
+ LS('-3px');c.fillStyle='#111111';c.font=FT(800,76);c.fillText('경고등 두 개,',P,222);{const rw=c.measureText('지금 무슨 색?').width;c.fillStyle='#14FA32';c.fillRect(P-4,272,rw+12,36)}c.fillStyle='#111111';c.fillText('지금 무슨 색?',P,302);LS('-1px');
+ c.fillStyle='#5F5F59';c.font=FT(600,24);c.fillText('DAY 17. 위기 전에 켜지는 경고등 · '+today(),P,352);
+ let y=396;
+ if(!R.ok){card(P,y,W-P*2,200);c.fillStyle='#8C8C85';c.font=FT(700,30);c.fillText('숫자 세 개를 넣으면 여기에 경고등이 나와요',P+40,y+112);return}
+ const hw=(W-P*2-20)/2;
+ [['① 장단기 금리차',R.d1,R.l1,'10년 '+f3(R.b)+' − 3년 '+f3(R.a)],['② 신용스프레드',R.d2,R.l2,'AA- '+f3(R.c)+' − 3년 '+f3(R.a)]].forEach((t,i)=>{
+  const x=P+i*(hw+20);card(x,y,hw,400,true);lab(t[0],x+40,y+62);
+  const cx=x+hw/2,cy=y+170;c.fillStyle=COL[t[2]];c.beginPath();c.arc(cx,cy,64,0,Math.PI*2);c.fill();c.strokeStyle='#0B0B0B';c.lineWidth=3;c.stroke();
+  c.textAlign='center';c.fillStyle='#0B0B0B';c.font=FT(800,30);c.fillText(LN[t[2]],cx,cy+11);
+  LS('-3px');c.font=FT(800,64);c.fillText(sg(t[1])+'%p',cx,y+318);LS('-1px');
+  c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText(t[3],cx,y+364);c.textAlign='left'});
+ y+=420;
+ card(P,y,W-P*2,150);lab('03 오늘 경고등 한 문장',P+40,y+58);
+ c.fillStyle='#0B0B0B';c.font=FT(800,30);const mw=wrap(c,mood(R),W-P*2-80);mw.slice(0,2).forEach((l,i)=>c.fillText(l,P+40,y+104+i*40));
+ y+=170;
+ const p=S.pick?PICK[S.pick]:null;
+ card(P,y,W-P*2,130);lab('04 그래서 나는',P+40,y+58);
+ c.font=FT(800,36);if(p){c.fillStyle='#0B0B0B';const t1=p.n+'부터 점검한다';c.fillText(t1,P+40,y+106)}else{c.fillStyle='#B5B5AE';c.fillText('STEP 03에서 골라 주세요',P+40,y+106)}
+ y+=150;
+ c.fillStyle='#111111';rr(c,P,y,W-P*2,220,28);c.fill();
+ c.fillStyle='#14FA32';c.font=FT(800,24);c.fillText('05 내 생각 한 줄',P+40,y+58);
+ const note=String(S.note||'').trim();c.font=FT(800,36);
+ if(note){c.fillStyle='#FFFFFF';wrap(c,'“'+note+'”',W-P*2-80).slice(0,3).forEach((l,i)=>c.fillText(l,P+40,y+112+i*46))}
+ else{c.fillStyle='#6F6F6A';c.fillText('STEP 03에서 한 줄 적어 주세요',P+40,y+120)}
+ c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('채권정보센터 최종호가수익률 기준 · 머프랩 눈금은 공부용 기준',P,H-56);c.textAlign='right';c.fillText('만든 시간 '+stamp(),W-P,H-56);c.textAlign='left';
+}
+render();
+})();
+
+
+</script>
+</body>
+</html>
