@@ -215,6 +215,14 @@ async function saveCanvas(cv,name,title){
 function loadKey(key,ttl){try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&Date.now()-r.saved<ttl)return r}catch(e){}return null}
 function saveKey(key,obj){obj.saved=Date.now();try{localStorage.setItem(key,JSON.stringify(obj))}catch(e){}}
 
+const NICK_KEY='mfl-nick';
+function getNick(){try{return (localStorage.getItem(NICK_KEY)||'').trim()}catch(e){return ''}}
+function setNick(v){try{localStorage.setItem(NICK_KEY,v)}catch(e){}}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function nickField(){return `<div class="field" style="margin:0 0 18px;border-bottom:none;padding-bottom:0"><label class="label" for="f-nick">닉네임 <small>톡방에서 쓰는 이름, 인증 이미지에 들어가요</small></label><input id="f-nick" class="input" maxlength="12" value="${esc(getNick())}" placeholder="예: 래빗해빛" autocomplete="nickname" style="text-align:left"></div>`}
+function nickOk(){if(getNick())return true;toast('닉네임을 먼저 넣어 주세요');const i=document.getElementById('f-nick');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}return false}
+function drawNick(c,x,y,size){const n=getNick();c.save();c.textAlign='right';c.font=FT(800,size||30);c.fillStyle=n?'#0B0B0B':'#B5B5AE';c.fillText(n?n+'님의 미션':'닉네임을 넣어 주세요',x,y);c.restore()}
+
 (function(){
 const KEY='mfl-flow14-v1',TTL=60*24*3600*1000;
 const D13=(loadKey('mfl-flow13-v1',TTL)||{}).out||null;
@@ -291,7 +299,7 @@ ${pf('y1','1년','예: 2.40')}
 <p class="eyebrow">인증</p><h2 id="h4">인증 이미지 1장</h2>
 <p class="lead">아래 인증 이미지를 저장해서 미션방에 1장만 올려주시면 돼요. 이미지 저장이 안 되면 완성 문장(예금 금리, 내 작전과 이유)을 타이핑, 손글씨, 녹음 중 편한 방법으로 올려도 괜찮아요.</p>
 <div class="card">
-<div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1560" aria-label="인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
+${nickField()}<div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1560" aria-label="인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
 <div class="actions"><button type="button" class="btn primary" id="dl">인증 이미지 저장 ↓</button></div>
 <div class="saveimg" id="saveimgbox" hidden><img id="saveimg" alt="저장용 인증 이미지"><p>이미지를 길게 눌러 저장해 주세요</p></div>
 </div>
@@ -348,10 +356,11 @@ function bind(){
   if(b.dataset.why){S.why=b.dataset.why;update();return}
   if(b.id==='reset'){if(!confirmReset())return;S=blank();try{localStorage.removeItem(KEY)}catch(_){}render();window.scrollTo({top:0,behavior:'smooth'});toast('처음 상태로 돌렸어요');return}
   if(b.id==='ext'){openExternal();return}
-  if(b.id==='dl'){draw().then(()=>saveCanvas($('cv'),'MONEY_FREE_LAB_DAY14_내금리작전.png','DAY 14 내 금리 작전'));return}
+  if(b.id==='dl'){if(!nickOk())return;draw().then(()=>saveCanvas($('cv'),'MONEY_FREE_LAB_DAY14_내금리작전.png','DAY 14 내 금리 작전'));return}
  });
 }
 let dt;function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,150)}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='f-nick'){setNick(e.target.value.trim().slice(0,12));drawSoon()}});
 async function draw(){
  const cv=$('cv');if(!cv)return;const c=cv.getContext('2d');try{await Promise.all([document.fonts.load(FT(800,40)),document.fonts.load(FT(600,30))])}catch(e){}
  const R=calc(),W=1080,H=1560,P=72;const LS=v=>{if('letterSpacing' in c)c.letterSpacing=v};
@@ -359,7 +368,7 @@ async function draw(){
  const lab=(tx,x,yy)=>{c.font=FT(800,22);const w=c.measureText(tx).width;c.fillStyle='#14FA32';rr(c,x-12,yy-28,w+24,38,19);c.fill();c.fillStyle='#0B0B0B';c.fillText(tx,x,yy)};
  const card=(x,yy,w,h,strong)=>{c.fillStyle='#FFFFFF';rr(c,x,yy,w,h,28);c.fill();c.strokeStyle=strong?'#0B0B0B':'#E2E2DC';c.lineWidth=strong?3:2;c.stroke()};
  c.fillStyle='#111111';c.font=FT(800,26);c.fillText('MONEY FREE LAB',P,92);
- c.fillStyle='#5F5F59';c.font=FT(600,24);c.textAlign='right';c.fillText('DAY 14 / MISSION',W-P,92);c.textAlign='left';
+ drawNick(c,W-P,94,30);
  c.fillStyle='#DDDDD6';c.fillRect(P,118,W-P*2,2);
  LS('-3px');c.fillStyle='#111111';c.font=FT(800,76);c.fillText('내 금리 작전',P,222);{const rw=c.measureText('한 줄 세우기').width;c.fillStyle='#14FA32';c.fillRect(P-4,272,rw+12,36)}c.fillStyle='#111111';c.fillText('한 줄 세우기',P,302);LS('-1px');
  c.fillStyle='#5F5F59';c.font=FT(600,24);c.fillText('DAY 14. 금리, 내 편으로 만들기 · '+today(),P,352);
@@ -387,7 +396,7 @@ async function draw(){
  c.fillStyle='#111111';rr(c,P,y,W-P*2,190,28);c.fill();
  c.fillStyle='#14FA32';c.font=FT(800,22);c.fillText('05 한 문장으로'+(S.why?'  ·  이유: '+WHY[S.why]:''),P+40,y+56);
  c.fillStyle='#FFFFFF';c.font=FT(800,36);c.fillText('시장은 “'+DIR[S.dir]+'” '+link(),P+40,y+110);c.fillText('나는 '+PLAN[S.plan].s,P+40,y+158);
- c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('공부를 위한 연습 · 은행, 상품 추천 아님',P,H-56);c.textAlign='right';c.fillText('MONEY FREE LAB',W-P,H-56);c.textAlign='left';
+ c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('공부를 위한 연습 · 은행, 상품 추천 아님',P,H-56);c.textAlign='right';c.fillText('만든 시간 '+stamp(),W-P,H-56);c.textAlign='left';
 }
 render();
 })();
