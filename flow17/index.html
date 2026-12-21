@@ -280,7 +280,7 @@ ${inappBox('DAY 19에서 오늘 경고등을 그대로 불러오려면 같은 �
 <a class="go" href="https://www.kofiabond.or.kr" target="_blank" rel="noopener">금융투자협회 채권정보센터 열기 ↗</a>
 <p class="help" style="margin-top:8px">들어가는 길은 강의노트 미션 가이드에 사진으로 정리해 뒀어요.</p>
 <div class="path"><span>국고채권(3년)</span><span>국고채권(10년)</span><span>회사채(무보증3년)AA-</span></div>
-<p class="help">세 줄의 <b>당일 ‘오후’ 칸</b> 숫자를 적어요. 오후 3시 반 전이라 오후 칸이 비어 있으면 ‘오전’ 칸을 적어도 돼요.</p>
+<p class="help">세 줄의 <b>당일</b> 숫자를 적어요. 오전이든 오후든 괜찮아요. 다만 <b>세 숫자는 같은 칸</b>에서 가져와 주세요.</p>
 <div class="grid2" style="margin-top:18px">
 ${pf('kt3','국고채 3년','예: 3.558')}
 ${pf('kt10','국고채 10년','예: 3.623')}
@@ -329,7 +329,7 @@ function update(){
  if(!R.ok){o.innerHTML='<p class="empty">STEP 01 숫자 세 개를 넣으면<br>경고등 두 개의 색이 나와요.</p>'}
  else{o.innerHTML=lightBox('①','장단기 금리차',`국고채 10년 ${f3(R.b)} − 3년 ${f3(R.a)}`,R.d1,R.l1,Z1)
   +lightBox('②','신용스프레드',`회사채 AA- ${f3(R.c)} − 국고채 3년 ${f3(R.a)}`,R.d2,R.l2,Z2)
-  +`<div class="sentence">오늘 경고등은 ① <span class="mk">${LN[R.l1]}</span>, ② <span class="mk">${LN[R.l2]}</span>.<br><span style="font-size:16px;color:var(--muted)">${mood(R)}</span></div>
+  +`<div class="sentence">오늘 경고등은 장단기 금리차 <span class="mk">${LN[R.l1]}</span>, 신용스프레드 <span class="mk">${LN[R.l2]}</span>.<br><span style="font-size:16px;color:var(--muted)">${mood(R)}</span></div>
   <div class="check ${R.lv==='g'?'ok':'no'}">${LVTXT[R.lv]}<small>머프랩 눈금은 공부를 위한 대략적인 기준이에요.</small></div>`}
  document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(S.pick===b.dataset.pick)));
  const po=$('pickOut');
