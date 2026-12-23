@@ -358,7 +358,7 @@ function renderWords(){
 }
 function renderQuiz(){
  $('qz').innerHTML=Q.map((q,i)=>{const p=S.ans[i],done=p!=null;
-  return `<div class="q"><p class="qh">Q${i+1} · DAY ${q.d}</p><p class="qt">${esc(q.q)}</p><div class="op">${q.o.map((o,j)=>`<button type="button" data-q="${i}:${j}" ${done?'disabled':''} class="${done&&j===q.a?'ok':done&&j===p?'no':''}">${done&&j===q.a?'✓ ':done&&j===p?'✗ ':''}${esc(o)}</button>`).join('')}</div>${done?`<div class="fb">${p===q.a?'<b class="r">정답이에요.</b>':'<b class="w">아쉬워요.</b>'} ${esc(q.e)}${q.w.length?`<br><span style="color:var(--muted)">관련 단어: ${q.w.map(id=>WT[id].t).join(', ')}</span>`:''}</div>`:''}</div>`}).join('');
+  return `<div class="q"><p class="qh">Q${i+1} · DAY ${q.d}</p><p class="qt">${esc(q.q)}</p><div class="op">${q.o.map((o,j)=>`<button type="button" data-q="${i}:${j}" ${done?'disabled':''} class="${done&&j===q.a?'ok':done&&j===p?'no':''}">${done&&j===q.a?'✓ ':done&&j===p?'✗ ':''}${esc(o)}</button>`).join('')}</div>${done?`<div class="fb">${p===q.a?'<b class="r">정답이에요.</b>':'<b class="w">앗, 다시 볼까요?</b>'} ${esc(q.e)}${q.w.length?`<br><span style="color:var(--muted)">관련 단어: ${q.w.map(id=>WT[id].t).join(', ')}</span>`:''}</div>`:''}</div>`}).join('');
  const n=answered(),c=correct();
  $('qsum').innerHTML=n<Q.length?`<p class="kline">${n} / ${Q.length}문제 풀었어요</p><p class="help" style="margin-top:6px">다 풀면 점수가 나와요.</p>`
   :`<p class="kline">내 점수</p><p class="score">${c} <span style="font-size:.5em;color:var(--muted)">/ ${Q.length}</span></p><p style="margin-top:10px;font-weight:700">${c===Q.length?'4주차 위기, 완벽하게 따라오셨어요.':c>=8?'거의 다 잡았어요. 틀린 문제 풀이만 한 번 더 읽어 봐요.':c>=5?'절반 넘게 맞혔어요. 틀린 문제의 관련 단어를 STEP 01에서 다시 펼쳐 봐요.':'위기는 처음 보는 단어가 많은 주였어요. 틀린 문제의 관련 단어부터 다시 봐요.'}</p><div class="actions"><button type="button" class="btn" id="retry">퀴즈 다시 풀기</button></div>`;
@@ -422,7 +422,7 @@ async function draw(){
  c.font=FT(600,28);c.fillStyle='#CFCFC8';lines.forEach((l,i)=>c.fillText(fit(c,l,Wd-2*P-80),P+40,y+170+i*48));
  y+=bh+30;
  c.font=FT(800,22);const bt='20 DAYS COMPLETE';const btw=c.measureText(bt).width+40;c.fillStyle='#0B0B0B';rr(c,P,y,btw,48,24);c.fill();c.fillStyle='#14FA32';c.fillText(bt,P+20,y+32);
- c.fillStyle='#8C8C85';c.font=FT(600,22);c.fillText('공부를 위한 복습, 은행이나 상품 추천 아님',P,H-56);c.textAlign='right';c.font=FT(800,22);c.fillText('만든 날 '+today(),Wd-P,H-56);c.textAlign='left';
+ c.fillStyle='#8C8C85';c.font=FT(600,22);c.fillText('공부를 위한 복습, 은행이나 상품 추천 아님',P,H-56);c.textAlign='right';c.font=FT(800,22);c.fillText('만든 시간 '+stamp(),Wd-P,H-56);c.textAlign='left';
 }
 
 /* ---------- 수료증 ---------- */
