@@ -150,6 +150,17 @@ footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint);line-heig
 <footer><div class="wrap">© MONEY FREE LAB | 머니프리랩 제작<br>교육용 단순 계산이라 실제 은행 심사와 다를 수 있어요. 집을 살 땐 계약 전에 은행 상담을 꼭 먼저 받으세요.<br>입력한 숫자는 서버로 보내지 않고 이 기기에만 저장되며, 30일이 지나면 자동으로 지워져요.</div></footer>
 
 <script>
+/* ---------- 닉네임 + 만든 시간 (흐름반 13일차 이후 미션 페이지와 같은 방식) ---------- */
+const NICK_KEY='mfl-nick';
+function getNick(){try{return (localStorage.getItem(NICK_KEY)||'').trim()}catch(e){return ''}}
+function setNick(v){try{localStorage.setItem(NICK_KEY,v)}catch(e){}}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function nickEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nickField(){return `<div class="field" style="margin:0 0 18px;border-bottom:none;padding-bottom:0"><label class="label" for="f-nick">닉네임 <small>톡방에서 쓰는 이름, 인증 이미지에 들어가요</small></label><input id="f-nick" class="input" maxlength="12" value="${nickEsc(getNick())}" placeholder="예: 래빗해빛" autocomplete="nickname" style="text-align:left"></div>`}
+function nickToast(m){let t=document.getElementById('nick-toast');if(!t){t=document.createElement('div');t.id='nick-toast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0B0B0B;color:#14FA32;font-weight:800;padding:12px 20px;border-radius:999px;z-index:9999;font-size:15px';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(nickToast.h);nickToast.h=setTimeout(()=>{t.style.display='none'},1800)}
+function nickOk(){if(getNick())return true;nickToast('닉네임을 먼저 넣어 주세요');const i=document.getElementById('f-nick');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}return false}
+function drawNick(c,x,y,font){const n=getNick();c.save();c.textAlign='right';c.font=font;c.fillStyle=n?'#0B0B0B':'#B5B5AE';c.fillText(n?n+'님의 미션':'닉네임을 넣어 주세요',x,y);c.restore()}
+
 (function(){
 /* ---------- 기준 숫자 (2026년 11월 확인) ---------- */
 const RULE={
@@ -290,7 +301,7 @@ ${moneyField('seed','지금 모아둔 종잣돈','예: 30,000','예금·적금·
 <div class="card">
 <label class="mask"><input type="checkbox" data-f="mask" ${S.mask?'checked':''}> 금액은 "○억대"로 가려서 올릴게요</label>
 <p class="help" style="margin-top:4px">가려도 인증 인정이에요. 대신 계산은 꼭 내 진짜 숫자로 해주세요.</p>
-<div class="preview"><canvas id="cv" width="1080" height="1490" aria-label="대출 한도 인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
+${nickField()}<div class="preview"><canvas id="cv" width="1080" height="1490" aria-label="대출 한도 인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
 <div class="actions"><button type="button" class="btn primary" id="dl">인증 이미지 저장 ↓</button></div>
 <div class="saveimg" id="saveimgbox" hidden><img id="saveimg" alt="저장용 인증 이미지"><p>이미지를 길게 눌러 저장해 주세요</p></div>
 </div>
@@ -396,7 +407,7 @@ function bind(){
   if(b.id==='copy'){const ok=await copyText(S.line||'');toast(ok?'한 줄을 복사했어요':'복사가 안 되면 길게 눌러 복사해 주세요');return}
   if(b.id==='reset'){if(!confirmReset())return;S=blank();try{localStorage.removeItem(KEY)}catch(_){}render();window.scrollTo({top:0,behavior:'smooth'});toast('처음 상태로 돌렸어요');return}
   if(b.id==='ext'){openExternal();return}
-  if(b.id==='dl'){saveImage();return}
+  if(b.id==='dl'){if(!nickOk())return;saveImage();return}
  });
 }
 let resetArm=0;function confirmReset(){const now=Date.now();if(now-resetArm<4000){resetArm=0;return true}resetArm=now;toast('한 번 더 누르면 입력한 숫자가 모두 지워져요');return false}
@@ -409,7 +420,7 @@ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObje
 /* ---------- 인증 이미지 ---------- */
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 const FT=(w,s)=>`${w} ${s}px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif`;
-let dt;function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,150)}
+let dt;document.addEventListener('input',e=>{if(e.target&&e.target.id==='f-nick'){setNick(e.target.value.trim().slice(0,12));drawSoon()}});function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,150)}
 async function draw(){
  const cv=$('cv');if(!cv)return;const c=cv.getContext('2d');try{await Promise.all([document.fonts.load(FT(800,40)),document.fonts.load(FT(600,30))])}catch(e){}
  const R=calc(),m=S.mask,W=1080,H=1490,P=72;
@@ -419,7 +430,7 @@ async function draw(){
  const lab=(tx,x,yy)=>{c.font=FT(800,22);const w=c.measureText(tx).width;c.fillStyle='#14FA32';rr(c,x-12,yy-28,w+24,38,19);c.fill();c.fillStyle='#0B0B0B';c.fillText(tx,x,yy)};
  const card=(x,yy,w,h,strong)=>{c.fillStyle='#FFFFFF';rr(c,x,yy,w,h,28);c.fill();c.strokeStyle=strong?'#0B0B0B':'#E2E2DC';c.lineWidth=strong?3:2;c.stroke()};
  c.fillStyle='#111111';c.font=FT(800,26);c.fillText('MONEY FREE LAB',P,92);
- c.fillStyle='#5F5F59';c.font=FT(600,24);c.textAlign='right';c.fillText('DAY 19 / MISSION',W-P,92);c.textAlign='left';
+ drawNick(c,W-P,94,FT(800,30));
  c.fillStyle='#DDDDD6';c.fillRect(P,118,W-P*2,2);
  LS('-4px');c.fillStyle='#111111';c.font=FT(800,76);c.fillText('MY LOAN',P,222);{const rw=c.measureText('LIMIT').width;c.fillStyle='#14FA32';c.fillRect(P-4,272,rw+12,36)}c.fillStyle='#111111';c.fillText('LIMIT',P,302);LS('-1px');
  c.fillStyle='#5F5F59';c.font=FT(600,24);c.fillText('DAY 19. 대출 용어와 전략 · 내 첫 집 계획표 ④',P,352);
@@ -455,7 +466,7 @@ async function draw(){
  // 05 내 진짜 예산
  card(P,y,W-P*2,132,true);lab('05 내 진짜 예산',P+40,y+58);
  c.fillStyle='#0B0B0B';c.font=FT(800,44);c.fillText((m?band(R.maxPrice):'약 '+eok(R.maxPrice))+'까지의 집',P+40,y+112);
- c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('교육용 단순 계산 · '+RULE.asOf+' · 금리 '+R.rate+'% '+R.years+'년',P,H-56);c.textAlign='right';c.fillText('MONEY FREE LAB',W-P,H-56);c.textAlign='left';
+ c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('교육용 단순 계산 · '+RULE.asOf+' · 금리 '+R.rate+'% '+R.years+'년',P,H-56);c.textAlign='right';c.font=FT(800,20);c.fillText('만든 시간 '+stamp(),W-P,H-56);c.textAlign='left';
 }
 async function saveImage(){await draw();const cv=$('cv');
  if(IN_APP){$('saveimg').src=cv.toDataURL('image/png');$('saveimgbox').hidden=false;$('saveimgbox').scrollIntoView({behavior:'smooth',block:'center'});return}

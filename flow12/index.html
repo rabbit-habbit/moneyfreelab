@@ -190,6 +190,17 @@ footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint);line-heig
 <footer><div class="wrap">© MONEY FREE LAB | 머니프리랩 제작<br>예시와 화면 속 은행은 설명을 위한 것이며 추천이 아니에요.<br>입력한 숫자는 서버로 보내지 않고 이 기기에만 저장되며, 60일이 지나면 자동으로 지워져요.</div></footer>
 <datalist id="banks"><option value="KB국민은행"><option value="신한은행"><option value="하나은행"><option value="우리은행"><option value="NH농협은행"><option value="IBK기업은행"><option value="SC제일은행"><option value="카카오뱅크"><option value="케이뱅크"><option value="토스뱅크"><option value="iM뱅크"><option value="부산은행"><option value="경남은행"><option value="광주은행"><option value="전북은행"><option value="제주은행"><option value="수협은행"></datalist>
 <script>
+/* ---------- 닉네임 + 만든 시간 (흐름반 13일차 이후 미션 페이지와 같은 방식) ---------- */
+const NICK_KEY='mfl-nick';
+function getNick(){try{return (localStorage.getItem(NICK_KEY)||'').trim()}catch(e){return ''}}
+function setNick(v){try{localStorage.setItem(NICK_KEY,v)}catch(e){}}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function nickEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nickField(){return `<div class="field" style="margin:0 0 18px;border-bottom:none;padding-bottom:0"><label class="label" for="f-nick">닉네임 <small>톡방에서 쓰는 이름, 인증 이미지에 들어가요</small></label><input id="f-nick" class="input" maxlength="12" value="${nickEsc(getNick())}" placeholder="예: 래빗해빛" autocomplete="nickname" style="text-align:left"></div>`}
+function nickToast(m){let t=document.getElementById('nick-toast');if(!t){t=document.createElement('div');t.id='nick-toast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0B0B0B;color:#14FA32;font-weight:800;padding:12px 20px;border-radius:999px;z-index:9999;font-size:15px';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(nickToast.h);nickToast.h=setTimeout(()=>{t.style.display='none'},1800)}
+function nickOk(){if(getNick())return true;nickToast('닉네임을 먼저 넣어 주세요');const i=document.getElementById('f-nick');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}return false}
+function drawNick(c,x,y,font){const n=getNick();c.save();c.textAlign='right';c.font=font;c.fillStyle=n?'#0B0B0B':'#B5B5AE';c.fillText(n?n+'님의 미션':'닉네임을 넣어 주세요',x,y);c.restore()}
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const UA=navigator.userAgent||'';
@@ -289,7 +300,7 @@ ${pf('adj','④ 가감조정금리','예: 1.35','은행이 깎아 주는 몫')}
 <p class="eyebrow">인증</p><h2 id="h4">인증 이미지 1장</h2>
 <p class="lead">아래 인증 이미지를 저장해서 미션방에 1장만 올려주시면 돼요. 이미지 저장이 안 되면 완성 문장을 타이핑, 손글씨, 녹음 중 편한 방법으로 올려도 괜찮아요.</p>
 <div class="card">
-<div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1250" aria-label="인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
+${nickField()}<div class="preview" style="margin-top:0"><canvas id="cv" width="1080" height="1250" aria-label="인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
 <div class="actions"><button type="button" class="btn primary" id="dl">인증 이미지 저장 ↓</button></div>
 <div class="saveimg" id="saveimgbox" hidden><img id="saveimg" alt="저장용 인증 이미지"><p>이미지를 길게 눌러 저장해 주세요</p></div>
 </div>
@@ -322,11 +333,11 @@ function bind(){
  app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='reset'){if(!confirmReset())return;S=blank();try{localStorage.removeItem(KEY)}catch(_){}render();window.scrollTo({top:0,behavior:'smooth'});toast('처음 상태로 돌렸어요');return}
   if(b.id==='ext'){openExternal();return}
-  if(b.id==='dl'){draw().then(()=>saveCanvas($('cv'),'MONEY_FREE_LAB_DAY12_내금리쪼개기.png','DAY 12 내 금리 쪼개기'));return}
+  if(b.id==='dl'){if(!nickOk())return;draw().then(()=>saveCanvas($('cv'),'MONEY_FREE_LAB_DAY12_내금리쪼개기.png','DAY 12 내 금리 쪼개기'));return}
  });
 }
 
-let dt;function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,150)}
+let dt;document.addEventListener('input',e=>{if(e.target&&e.target.id==='f-nick'){setNick(e.target.value.trim().slice(0,12));drawSoon()}});function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,150)}
 async function draw(){
  const cv=$('cv');if(!cv)return;const c=cv.getContext('2d');try{await Promise.all([document.fonts.load(FT(800,40)),document.fonts.load(FT(600,30))])}catch(e){}
  const R=calc(),W=1080,H=1250,P=72;const LS=v=>{if('letterSpacing' in c)c.letterSpacing=v};
@@ -334,7 +345,7 @@ async function draw(){
  const lab=(tx,x,yy)=>{c.font=FT(800,22);const w=c.measureText(tx).width;c.fillStyle='#14FA32';rr(c,x-12,yy-28,w+24,38,19);c.fill();c.fillStyle='#0B0B0B';c.fillText(tx,x,yy)};
  const card=(x,yy,w,h,strong)=>{c.fillStyle='#FFFFFF';rr(c,x,yy,w,h,28);c.fill();c.strokeStyle=strong?'#0B0B0B':'#E2E2DC';c.lineWidth=strong?3:2;c.stroke()};
  c.fillStyle='#111111';c.font=FT(800,26);c.fillText('MONEY FREE LAB',P,92);
- c.fillStyle='#5F5F59';c.font=FT(600,24);c.textAlign='right';c.fillText('DAY 12 / MISSION',W-P,92);c.textAlign='left';
+ drawNick(c,W-P,94,FT(800,30));
  c.fillStyle='#DDDDD6';c.fillRect(P,118,W-P*2,2);
  LS('-3px');c.fillStyle='#111111';c.font=FT(800,76);c.fillText('내 대출금리',P,222);{const rw=c.measureText('쪼개 보기').width;c.fillStyle='#14FA32';c.fillRect(P-4,272,rw+12,36)}c.fillStyle='#111111';c.fillText('쪼개 보기',P,302);LS('-1px');
  c.fillStyle='#5F5F59';c.font=FT(600,24);c.fillText('DAY 12. 내 대출금리의 출발점 · '+today(),P,352);
@@ -363,7 +374,7 @@ async function draw(){
  c.fillStyle='#FFFFFF';c.font=FT(800,36);
  if(R.ok){const l1=bankName()+' 주담대는 출발점 '+f2(R.b)+'%에',l2='은행 몫 '+f2(R.share)+'%를 더해 '+f2(R.r)+'%다.';c.fillText(l1,P+40,y+112);c.fillText(l2,P+40,y+162)}
  else{c.fillStyle='#8C8C85';c.font=FT(700,28);c.fillText('숫자를 넣으면 문장이 완성돼요',P+40,y+130)}
- c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('은행연합회 소비자포털 공시 기준 · 은행 추천 아님',P,H-56);c.textAlign='right';c.fillText('MONEY FREE LAB',W-P,H-56);c.textAlign='left';
+ c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('은행연합회 소비자포털 공시 기준 · 은행 추천 아님',P,H-56);c.textAlign='right';c.font=FT(800,20);c.fillText('만든 시간 '+stamp(),W-P,H-56);c.textAlign='left';
 }
 render();
 })();

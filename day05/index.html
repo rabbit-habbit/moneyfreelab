@@ -303,6 +303,7 @@ footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint);line-heig
       <div class="f" style="margin-top:22px"><label class="label" for="rup">다음 달 늘릴 소비</label><input class="input" id="rup" maxlength="30" placeholder="예) 주 2회 운동"></div>
       <div class="f"><label class="label" for="rdown">다음 달 줄일 소비</label><input class="input" id="rdown" maxlength="30" placeholder="예) 밤 11시 이후 배달"></div>
       <label class="check"><input type="checkbox" id="rshow"> 결산 이미지에 금액도 표시하기</label>
+      <div class="f" style="margin-top:14px"><label class="label" for="f-nick">닉네임 <small>톡방에서 쓰는 이름, 인증 이미지에 들어가요</small></label><input class="input" id="f-nick" maxlength="12" placeholder="예: 래빗해빛" autocomplete="nickname"></div>
       <div class="preview"><canvas id="cv" width="1080" height="1350" role="img" aria-label="한 달 결산 이미지 미리보기"></canvas></div>
       <div class="btns"><button type="button" class="btn primary" id="dl">결산 이미지 저장하기</button></div>
       <div class="saveimg" id="saveimgbox" hidden><img id="saveimg" alt="한 달 결산 이미지"><p>👆 이미지를 길게 눌러 저장해 주세요</p></div>
@@ -338,6 +339,17 @@ footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint);line-heig
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button type="button" id="tundo" hidden>되돌리기</button></div>
 
 <script>
+/* ---------- 닉네임 + 만든 시간 (흐름반 13일차 이후 미션 페이지와 같은 방식) ---------- */
+const NICK_KEY='mfl-nick';
+function getNick(){try{return (localStorage.getItem(NICK_KEY)||'').trim()}catch(e){return ''}}
+function setNick(v){try{localStorage.setItem(NICK_KEY,v)}catch(e){}}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function nickEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nickField(){return `<div class="field" style="margin:0 0 18px;border-bottom:none;padding-bottom:0"><label class="label" for="f-nick">닉네임 <small>톡방에서 쓰는 이름, 인증 이미지에 들어가요</small></label><input id="f-nick" class="input" maxlength="12" value="${nickEsc(getNick())}" placeholder="예: 래빗해빛" autocomplete="nickname" style="text-align:left"></div>`}
+function nickToast(m){let t=document.getElementById('nick-toast');if(!t){t=document.createElement('div');t.id='nick-toast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0B0B0B;color:#14FA32;font-weight:800;padding:12px 20px;border-radius:999px;z-index:9999;font-size:15px';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(nickToast.h);nickToast.h=setTimeout(()=>{t.style.display='none'},1800)}
+function nickOk(){if(getNick())return true;nickToast('닉네임을 먼저 넣어 주세요');const i=document.getElementById('f-nick');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}return false}
+function drawNick(c,x,y,font){const n=getNick();c.save();c.textAlign='right';c.font=font;c.fillStyle=n?'#0B0B0B':'#B5B5AE';c.fillText(n?n+'님의 미션':'닉네임을 넣어 주세요',x,y);c.restore()}
+
 (function(){
 const KEY='mfl-ledger-v1';
 const TYPES=[
@@ -663,7 +675,7 @@ $('clear').addEventListener('click',()=>{if(SD()>1){const E=pEnt(DB.cur);if(!E.l
 function wrapT(ctx,text,maxW){const out=[];let line='';for(const w of String(text).split(' ')){const t=line?line+' '+w:w;if(ctx.measureText(t).width<=maxW){line=t;continue}if(line)out.push(line);if(ctx.measureText(w).width<=maxW)line=w;else{let c='';for(const ch of w){if(ctx.measureText(c+ch).width>maxW){out.push(c);c=ch}else c+=ch}line=c}}if(line)out.push(line);return out}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 const FT=(w,s)=>`${w} ${s}px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif`;
-let dt;function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,120)}
+let dt;(()=>{const i=document.getElementById('f-nick');if(i)i.value=getNick()})();document.addEventListener('input',e=>{if(e.target&&e.target.id==='f-nick'){setNick(e.target.value.trim().slice(0,12));drawSoon()}});function drawSoon(){clearTimeout(dt);dt=setTimeout(draw,120)}
 async function draw(){
   const cv=$('cv'),c=cv.getContext('2d');try{await Promise.all([document.fonts.load(FT(800,40)),document.fonts.load(FT(600,30))])}catch(e){}
   const W=1080,H=1350,P=72,o=M(),s=stats(DB.cur),show=$('rshow').checked,t=DB.target;
@@ -672,7 +684,7 @@ async function draw(){
   const lab=(tx,x,yy)=>{c.font=FT(800,22);const w=c.measureText(tx).width;c.fillStyle='#14FA32';rr(c,x-12,yy-28,w+24,38,19);c.fill();c.fillStyle='#0B0B0B';c.fillText(tx,x,yy)};
   const card=(x,yy,w,h)=>{c.fillStyle='#FFFFFF';rr(c,x,yy,w,h,28);c.fill();c.strokeStyle='#E2E2DC';c.lineWidth=2;c.stroke()};
   c.fillStyle='#111111';c.font=FT(800,26);c.fillText('MONEY FREE LAB',P,92);
-  c.fillStyle='#5F5F59';c.font=FT(600,24);c.textAlign='right';c.fillText(pLabel(DB.cur)+' 결산',W-P,92);c.textAlign='left';
+  drawNick(c,W-P,94,FT(800,30));
   c.fillStyle='#DDDDD6';c.fillRect(P,118,W-P*2,2);
   LS('-4px');c.fillStyle='#111111';c.font=FT(800,76);c.fillText('MY MONEY',P,222);{const rw=c.measureText('REPORT').width;c.fillStyle='#14FA32';c.fillRect(P-4,272,rw+12,36)}c.fillStyle='#111111';c.fillText('REPORT',P,302);LS('-1px');
   // 과소비 지수
@@ -698,9 +710,9 @@ async function draw(){
   const cells=[['무지출 데이',cs.zero+'일'],['기록',s.count+'건'],show&&s.spent?['하루 평균',won(s.spent/Math.max(1,cs.days))+'원']:['감정+습관',(s.spent?Math.round((s.by.feel+s.by.auto)/s.spent*100):0)+'%']];
   const cw3=(W-P*2-80)/3;cells.forEach(([k,v],i)=>{const x=P+40+i*cw3;c.fillStyle='#6B6B66';c.font=FT(700,24);c.fillText(k,x,y+104);c.font=FT(800,52);if(i===0){const vw=c.measureText(v).width;c.fillStyle='#14FA32';c.fillRect(x-4,y+152,vw+8,18)}c.fillStyle='#0B0B0B';c.fillText(v,x,y+166)});
   c.fillStyle='#4A4A47';c.font=FT(600,26);nx.forEach((l,i)=>c.fillText(wrapT(c,l,W-P*2-80)[0],P+40,y+222+i*40));
-  c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('MONEY FREE LAB · 머니프리랩',P,H-56);c.textAlign='right';c.fillText('한 달 가계부',W-P,H-56);c.textAlign='left';
+  c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText(pLabel(DB.cur)+' 결산 · 한 달 가계부',P,H-56);c.textAlign='right';c.font=FT(800,20);c.fillText('만든 시간 '+stamp(),W-P,H-56);c.textAlign='left';
 }
-$('dl').addEventListener('click',async()=>{await draw();
+$('dl').addEventListener('click',async()=>{if(!nickOk())return;await draw();
   if(IN_APP){$('saveimg').src=$('cv').toDataURL('image/png');$('saveimgbox').hidden=false;$('saveimgbox').scrollIntoView({behavior:'smooth',block:'center'});return}
   $('cv').toBlob(async blob=>{if(!blob)return;const name='MONEY_FREE_LAB_'+DB.cur+'_결산.png';const file=new File([blob],name,{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[file],title:'한 달 결산'});return}catch(e){if(e&&e.name==='AbortError')return}}

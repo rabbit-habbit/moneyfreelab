@@ -136,6 +136,17 @@ footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint)}
 <footer><div class="wrap">© MONEY FREE LAB | 머니프리랩 제작<br>입력한 내용은 서버로 보내지 않고 이 기기에만 저장되며, 3일이 지나면 자동으로 지워져요.</div></footer>
 
 <script>
+/* ---------- 닉네임 + 만든 시간 (흐름반 13일차 이후 미션 페이지와 같은 방식) ---------- */
+const NICK_KEY='mfl-nick';
+function getNick(){try{return (localStorage.getItem(NICK_KEY)||'').trim()}catch(e){return ''}}
+function setNick(v){try{localStorage.setItem(NICK_KEY,v)}catch(e){}}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function nickEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nickField(){return `<div class="field" style="margin:0 0 18px;border-bottom:none;padding-bottom:0"><label class="label" for="f-nick">닉네임 <small>톡방에서 쓰는 이름, 인증 이미지에 들어가요</small></label><input id="f-nick" class="input" maxlength="12" value="${nickEsc(getNick())}" placeholder="예: 래빗해빛" autocomplete="nickname" style="text-align:left"></div>`}
+function nickToast(m){let t=document.getElementById('nick-toast');if(!t){t=document.createElement('div');t.id='nick-toast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0B0B0B;color:#14FA32;font-weight:800;padding:12px 20px;border-radius:999px;z-index:9999;font-size:15px';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(nickToast.h);nickToast.h=setTimeout(()=>{t.style.display='none'},1800)}
+function nickOk(){if(getNick())return true;nickToast('닉네임을 먼저 넣어 주세요');const i=document.getElementById('f-nick');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}return false}
+function drawNick(c,x,y,font){const n=getNick();c.save();c.textAlign='right';c.font=font;c.fillStyle=n?'#0B0B0B':'#B5B5AE';c.fillText(n?n+'님의 미션':'닉네임을 넣어 주세요',x,y);c.restore()}
+
 (function(){
 const KEY='mfl-day04-diary-v2', TTL=3*24*3600*1000;
 const FEELINGS=['지침·피곤','스트레스','심심함','불안·조급','외로움','신남·설렘','뿌듯함','비교·부러움'];
@@ -225,7 +236,7 @@ ${sg.length?`<p class="sugg">고른 기분으로 만든 예시예요. 눌러서 
 </div></section>`}
 function result(){return `<section class="step"><p class="eyebrow">RESULT</p><h2>나의 DAY 04 소비일기</h2>
 <p class="lead">인증 이미지를 저장해서 톡방에 올려주세요. 계속 기록하고 싶다면 소비일기 양식도 받아가세요.</p>
-<div class="preview"><canvas id="cv" width="1080" height="1350" aria-label="소비일기 인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
+${nickField()}<div class="preview"><canvas id="cv" width="1080" height="1350" aria-label="소비일기 인증 이미지 미리보기"></canvas><p>1080px 너비 PNG · 사진 앱에 저장하거나 톡방에 바로 올려요.</p></div>
 <div class="actions">
 <button type="button" class="btn primary" id="dl">인증 이미지 저장 ↓</button>
 <a class="btn outline" href="spending-diary.pdf" download="MONEY_FREE_LAB_소비일기_양식.pdf">소비일기 PDF 양식 받기 (인쇄·아이패드용)</a>
@@ -260,7 +271,7 @@ app.addEventListener('click',e=>{
  if(b.dataset.type){S.type=S.type===b.dataset.type?'':b.dataset.type;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(b.dataset.worth){S.worth=b.dataset.worth;save();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.worth===S.worth)));return}
  if(b.dataset.sugg){S.trigger=b.dataset.sugg;save();const inp=app.querySelector('[data-f="trigger"]');inp.value=S.trigger;inp.focus();return}
- if(b.id==='dl'){download();return}
+ if(b.id==='dl'){if(!nickOk())return;download();return}
  if(b.id==='reset'){reset();return}
 });
 
@@ -277,7 +288,7 @@ async function draw(){
  const card=(x,yy,w,h)=>{c.fillStyle='#FFFFFF';rr(c,x,yy,w,h,28);c.fill();c.strokeStyle='#E2E2DC';c.lineWidth=2;c.stroke()};
  c.textBaseline='alphabetic';if('letterSpacing' in c)c.letterSpacing='-1px';
  c.fillStyle='#111111';c.font=F(800,26);c.fillText('MONEY FREE LAB',P,92);
- c.fillStyle='#5F5F59';c.font=F(600,24);c.textAlign='right';c.fillText('DAY 04 / MISSION',W-P,92);c.textAlign='left';
+ drawNick(c,W-P,94,F(800,30));
  c.fillStyle='#DDDDD6';c.fillRect(P,118,W-P*2,2);
  c.fillStyle='#111111';c.font=F(800,76);if('letterSpacing' in c)c.letterSpacing='-4px';c.fillText('MY SPENDING',P,222);
  {const dw=c.measureText('DIARY').width;c.fillStyle='#14FA32';c.fillRect(P-4,302-30,dw+12,36)}c.fillStyle='#111111';c.fillText('DIARY',P,302);if('letterSpacing' in c)c.letterSpacing='-1px';
@@ -334,11 +345,11 @@ async function draw(){
  c.fillStyle='#4A4A47';c.font=F(600,26);nx.forEach((l,i)=>c.fillText(l,P+40,y+56+24+trig.length*60+30+i*38));
  y+=h4;
  // footer
- c.fillStyle='#8C8C85';c.font=F(600,20);c.fillText('MONEY FREE LAB · 머니프리랩',P,H-56);c.textAlign='right';c.fillText('소비는 감정이다',W-P,H-56);c.textAlign='left';
+ c.fillStyle='#8C8C85';c.font=F(600,20);c.fillText('MONEY FREE LAB · 머니프리랩',P,H-56);c.textAlign='right';c.font=F(800,20);c.fillText('만든 시간 '+stamp(),W-P,H-56);c.textAlign='left';
  // 높이 넘치면 캔버스 늘리기
  if(y>H-100&&!cv.dataset.grown){cv.dataset.grown='1';cv.height=Math.ceil((y+140)/10)*10;return draw()}
 }
-async function download(){
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='f-nick'){setNick(e.target.value.trim().slice(0,12));draw()}});async function download(){
  const cv=document.getElementById('cv');await draw();
  cv.toBlob(async blob=>{if(!blob)return;const name='MONEY_FREE_LAB_DAY04_MISSION.png';const file=new File([blob],name,{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[file],title:'DAY 04 소비일기'});return}catch(e){if(e&&e.name==='AbortError')return}}

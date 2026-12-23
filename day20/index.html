@@ -213,6 +213,17 @@ footer .wrap{padding-block:22px 40px;font-size:13px;color:var(--faint);line-heig
 <footer><div class="wrap">© MONEY FREE LAB | 머니프리랩 제작<br>교육용 단순 계산이에요. 특정 종목·단지·상품을 권하지 않아요. 집을 살 땐 계약 전에 은행 상담을 꼭 먼저 받으세요.</div></footer>
 
 <script>
+/* ---------- 닉네임 + 만든 시간 (흐름반 13일차 이후 미션 페이지와 같은 방식) ---------- */
+const NICK_KEY='mfl-nick';
+function getNick(){try{return (localStorage.getItem(NICK_KEY)||'').trim()}catch(e){return ''}}
+function setNick(v){try{localStorage.setItem(NICK_KEY,v)}catch(e){}}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function nickEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nickField(){return `<div class="field" style="margin:0 0 18px;border-bottom:none;padding-bottom:0"><label class="label" for="f-nick">닉네임 <small>톡방에서 쓰는 이름, 인증 이미지에 들어가요</small></label><input id="f-nick" class="input" maxlength="12" value="${nickEsc(getNick())}" placeholder="예: 래빗해빛" autocomplete="nickname" style="text-align:left"></div>`}
+function nickToast(m){let t=document.getElementById('nick-toast');if(!t){t=document.createElement('div');t.id='nick-toast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0B0B0B;color:#14FA32;font-weight:800;padding:12px 20px;border-radius:999px;z-index:9999;font-size:15px';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(nickToast.h);nickToast.h=setTimeout(()=>{t.style.display='none'},1800)}
+function nickOk(){if(getNick())return true;nickToast('닉네임을 먼저 넣어 주세요');const i=document.getElementById('f-nick');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}return false}
+function drawNick(c,x,y,font){const n=getNick();c.save();c.textAlign='right';c.font=font;c.fillStyle=n?'#0B0B0B':'#B5B5AE';c.fillText(n?n+'님의 미션':'닉네임을 넣어 주세요',x,y);c.restore()}
+
 (function(){
 const KEY='mfl-day20-roadmap-v1';
 const NOW=new Date(),Y0=NOW.getFullYear();
@@ -221,7 +232,7 @@ const blank=()=>({v:1,name:'',real:'',age:'',seedNow:'',living:'',save:'',debtRu
  emerg:'',goal:'',long:'',quiz:{},brate:'3',grate:'5',emergGoal:'',emergHave:'',goalWhat:'',goalAmt:'',goalHave:'',longHave:'',core:'',coreIdx:'',sat:'',rule:'',
  apt1:'',apt1Price:'',apt2:'',apt2Price:'',methods:[],score:'',limit:'',maxPrice:'',need:'',
  route:'',years:'',tl:['','','',''],pledge:'',pledgeEdited:false,before:'',after:'',best:'',mask:false,line:'',lineEdited:false,imported:false});
-let S=load();
+let S=load();if(!S.name)S.name=getNick();
 function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.v===1){const b=blank();const o=Object.assign(b,r);if(!Array.isArray(o.tl)||o.tl.length!==4)o.tl=['','','',''];if(!Array.isArray(o.methods))o.methods=[];return o}}catch(e){}return blank()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
@@ -534,7 +545,7 @@ function bind(){
   if(b.id==='relines'){S.lineEdited=false;update();toast('자동 문장으로 되돌렸어요');return}
   if(b.id==='copy'){const ok=await copyText(S.line||'');toast(ok?'한 줄을 복사했어요':'복사가 안 되면 길게 눌러 복사해 주세요');return}
   if(b.id==='ics'){makeIcs();return}
-  if(b.id==='dl'){saveImage();return}
+  if(b.id==='dl'){if(!(S.name||'').trim()){nickToast('이미지에 들어갈 이름을 먼저 넣어 주세요');const i=document.getElementById('f-name');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'})}return}saveImage();return}
   if(b.id==='dl2'){saveCert();return}
   if(d.q!=null){const i=+d.q,q=QUIZ[i];if((S.quiz||{})[i]!=null)return;S.quiz=Object.assign({},S.quiz||{});S.quiz[i]=q.t==='ox'?d.qv:+d.qv;update();return}
   if(b.id==='qreset'){S.quiz={};update();return}
@@ -621,7 +632,7 @@ async function draw(){
  // 07 돌아보기
  if(S.before||S.after){card(P,y,IW,150);lab('07 20일 돌아보기',P+36,y+54);if(S.best){const lw=c.measureText('07 20일 돌아보기').width;c.font=FT(700,22);c.fillStyle='#111111';c.fillText(fit(c,'♥ '+bestTxt(),IW-72-lw-40),P+36+lw+30,y+54)}c.font=FT(600,24);c.fillStyle='#5F5F59';c.fillText(fit(c,'4주 전 '+(S.before||'—'),IW-72),P+36,y+96);c.fillStyle='#111111';c.font=FT(700,24);c.fillText(fit(c,'지금 '+(S.after||'—'),IW-72),P+36,y+132);y+=170}
  drawCert();
- c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('4주 · 20일 완주 · 교육용 단순 계산 · 특정 단지·종목 추천 아님',P,H-48);c.textAlign='right';c.fillText('MONEY FREE LAB',W-P,H-48);c.textAlign='left';
+ c.fillStyle='#8C8C85';c.font=FT(600,20);c.fillText('4주 · 20일 완주 · 교육용 단순 계산 · 특정 단지·종목 추천 아님',P,H-48);c.textAlign='right';c.font=FT(800,20);c.fillText('만든 시간 '+stamp(),W-P,H-48);c.textAlign='left';
 }
 /* ---------- 수료증 ---------- */
 const COHORT={n:'1기',period:'2026. 11. 2 – 11. 27'};
